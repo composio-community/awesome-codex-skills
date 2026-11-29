@@ -142,6 +142,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [raffle-winner-picker/](./raffle-winner-picker/) - Randomly select winners with audit-friendly logs.
 - [langsmith-fetch/](./langsmith-fetch/) - Pull LangSmith project/test data for analysis.
 - [helium-mcp/](./helium-mcp/) - Search real-time news with bias scoring, get live market data, ML options pricing, and balanced news synthesis via MCP.
+- [dealport](https://github.com/Dealport-HQ/dealport) - External repo: Codex skill, CLI, and 47-tool Streamable HTTP MCP server (`https://app.dealport.com/api/mcp`) for cited Records across 28M+ US private companies, 3.52M commercial properties, 13M state registry filings, and verified owner lookups ($0.00 search and market sizing, $5.00 free starting balance).
 
 ### Meta & Utilities
 
