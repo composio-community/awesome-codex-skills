@@ -99,6 +99,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [AuraKit](https://github.com/smorky850612/Aurakit) - All-in-one skill framework: 46 modes, 23 sub-agents, 6-layer OWASP security, 10 lifecycle hooks, ~55% token savings. Install: `npx @smorky85/aurakit`
 - [Vibe-Skills](https://github.com/foryourhealth111-pixel/Vibe-Skills) - Governed Codex skill harness for staged, test-driven work: routes 340+ skills through requirement freeze, plan approval, execution, verification evidence, and cross-session memory.
 - [polywave](https://github.com/blackwell-systems/polywave-codex) - Parallel agent coordination with structural merge safety. Scout decomposes, Wave agents implement in isolated worktrees with disjoint file ownership. Same protocol on Claude Code and Codex.
+- [share-codex-chat](https://github.com/blockdancez/PreviewShip/tree/main/skills/share-codex-chat) - Export OpenAI Codex CLI chat sessions into standalone HTML pages and deploy HTML, Markdown, PDF, or static build output (`dist`/`build`/`out`) to fixed shareable [PreviewShip](https://previewship.com/guides/share-claude-html-artifacts) HTTPS preview URLs. Install: `npx skills add blockdancez/PreviewShip@share-codex-chat`
 
 ### Productivity & Collaboration
 
