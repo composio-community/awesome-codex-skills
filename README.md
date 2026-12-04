@@ -142,6 +142,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [raffle-winner-picker/](./raffle-winner-picker/) - Randomly select winners with audit-friendly logs.
 - [langsmith-fetch/](./langsmith-fetch/) - Pull LangSmith project/test data for analysis.
 - [helium-mcp/](./helium-mcp/) - Search real-time news with bias scoring, get live market data, ML options pricing, and balanced news synthesis via MCP.
+- [groundsocial-skills](https://github.com/shivanshmehendiratta/groundsocial-skills) - Social media research skills (brand mentions, creator vetting, competitor audits, Reddit pain points, trend scans, YouTube transcripts) on public data from 77 platforms via the Groundsocial API or remote MCP server. Ships a Codex plugin manifest.
 
 ### Meta & Utilities
 
