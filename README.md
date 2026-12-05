@@ -155,6 +155,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [template-skill/](./template-skill/) - Starter template for building new skills.
 - [skill-installer/](./skill-installer/) - Helper scripts to install skills from curated lists or GitHub paths.
 - [skill-creator/](./skill-creator/) - Guidance for building effective Codex skills with progressive disclosure.
+- [context-hygiene/](./context-hygiene/) - Read-only Turn-1 X-ray, Codex remote skill-pack detector (`~/.codex/plugins/cache`), safe archival with symlink protection, and ~63-token hygiene wrapper ([repo](https://github.com/epoko77-ai/context-hygiene)).
 
 ## Using Skills in Codex
 
