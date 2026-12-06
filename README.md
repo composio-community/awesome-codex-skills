@@ -99,6 +99,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [AuraKit](https://github.com/smorky850612/Aurakit) - All-in-one skill framework: 46 modes, 23 sub-agents, 6-layer OWASP security, 10 lifecycle hooks, ~55% token savings. Install: `npx @smorky85/aurakit`
 - [Vibe-Skills](https://github.com/foryourhealth111-pixel/Vibe-Skills) - Governed Codex skill harness for staged, test-driven work: routes 340+ skills through requirement freeze, plan approval, execution, verification evidence, and cross-session memory.
 - [polywave](https://github.com/blackwell-systems/polywave-codex) - Parallel agent coordination with structural merge safety. Scout decomposes, Wave agents implement in isolated worktrees with disjoint file ownership. Same protocol on Claude Code and Codex.
+- [orca-flow](https://github.com/Gressi-177/orca-flow) - Zero-dependency CLI and 11-skill workflow kit for Codex and Claude Code: audits local `~/.codex/sessions` and `~/.claude/projects` JSONL logs for context peaks and prompt-cache hit rates, runs parallel worktree waves, and seals PRs with rebase-safe `git patch-id` checks. Install: `npx orca-flow@latest stats`
 
 ### Productivity & Collaboration
 
