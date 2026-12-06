@@ -122,6 +122,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 
 ### Communication & Writing
 - [codex-sms-verification](https://github.com/virtualsms-io/codex-sms-verification) - External repo: real-SIM SMS verification for AI agents via VirtualSMS MCP. 145+ countries, 2000+ services, both hosted (mcp.virtualsms.io) and local stdio transports.
+- [sendpaper send-mail](https://github.com/ryan-tish/sendpaper-plugin/tree/main/plugins/sendpaper/skills/send-mail) - External repo: print and mail real postcards, letters and USPS Certified Mail to US addresses via Sendpaper's hosted MCP server (`codex mcp add sendpaper --url https://sendmypaper.com/mcp`, no API key). Shows the exact print preview; nothing is mailed until the user pays.
 
 - [email-draft-polish/](./email-draft-polish/) - Draft, rewrite, or condense emails for the right tone and audience.
 - [changelog-generator/](./changelog-generator/) - Create clear changelogs from commits or summaries.
