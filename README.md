@@ -99,6 +99,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [AuraKit](https://github.com/smorky850612/Aurakit) - All-in-one skill framework: 46 modes, 23 sub-agents, 6-layer OWASP security, 10 lifecycle hooks, ~55% token savings. Install: `npx @smorky85/aurakit`
 - [Vibe-Skills](https://github.com/foryourhealth111-pixel/Vibe-Skills) - Governed Codex skill harness for staged, test-driven work: routes 340+ skills through requirement freeze, plan approval, execution, verification evidence, and cross-session memory.
 - [polywave](https://github.com/blackwell-systems/polywave-codex) - Parallel agent coordination with structural merge safety. Scout decomposes, Wave agents implement in isolated worktrees with disjoint file ownership. Same protocol on Claude Code and Codex.
+- [mint-threejs-skills](https://github.com/mintdotgg/mint-threejs-skills) - Open-source (MIT) Three.js and WebGL/WebGPU agent skills covering scene architecture, PBR lighting, camera rigs, shaders, physics, animation, GLTF/GLB loading, and ~5,470 free CC0 3D models from mint.gg. Install: `npx skills add mintdotgg/mint-threejs-skills`
 
 ### Productivity & Collaboration
 
