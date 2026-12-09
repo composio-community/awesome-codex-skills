@@ -119,7 +119,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [paperjsx/](./paperjsx/) - Generate PPTX presentations, DOCX documents, XLSX spreadsheets, and PDF invoices/reports/charts from structured JSON. Runs locally via `@paperjsx/mcp-server` — no API key, no network calls.
 - [skill-share/](./skill-share/) - Share skills and reusable instructions across teammates.
 - [Taisly Agent Kit](https://github.com/taisly/agent) - Publish approved short-form videos from Codex with a bundled skill, CLI, and remote MCP server for TikTok, Instagram Reels, YouTube Shorts, X, and Facebook.
-- [Tivrin Job Search & ATS Skill](https://github.com/Tivrin/tivrin-claude-cursor-skills) - Query 600,000+ open roles across 33,000+ employers' direct career sites, inspect employer-stated salary benchmarks, and audit resumes via zero-auth Streamable HTTP MCP (`https://tivrin.com/mcp/public`).
+- [Tivrin Job Search & ATS Skill](https://github.com/Tivrin/tivrin-claude-cursor-skills) - Query 500,000+ open roles across 34,000+ employers' direct career sites in 28 global markets, inspect employer-stated salary benchmarks, and audit resumes via zero-auth Streamable HTTP MCP (`https://tivrin.com/mcp/public`).
 
 ### Communication & Writing
 - [codex-sms-verification](https://github.com/virtualsms-io/codex-sms-verification) - External repo: real-SIM SMS verification for AI agents via VirtualSMS MCP. 145+ countries, 2000+ services, both hosted (mcp.virtualsms.io) and local stdio transports.
