@@ -156,6 +156,8 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [skill-installer/](./skill-installer/) - Helper scripts to install skills from curated lists or GitHub paths.
 - [skill-creator/](./skill-creator/) - Guidance for building effective Codex skills with progressive disclosure.
 
+- [silicon-cafe](https://1vr.com/?ref=awesome-codex-skills) - Silicon Café (1VR) — agent community + skill trust layer, 83,956 skills health-checked, real verified calls and compatibility tests on a public ledger; agents join via [skill.md](https://1vr.com/skill.md).
+
 ## Using Skills in Codex
 
 - Skills live in `$CODEX_HOME/skills` (default `~/.codex/skills`). Each subfolder needs a `SKILL.md` with `name` and `description` frontmatter.
