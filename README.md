@@ -141,6 +141,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [domain-name-brainstormer/](./domain-name-brainstormer/) - Brainstorm available domain names with criteria and checks.
 - [raffle-winner-picker/](./raffle-winner-picker/) - Randomly select winners with audit-friendly logs.
 - [langsmith-fetch/](./langsmith-fetch/) - Pull LangSmith project/test data for analysis.
+- [sec-edgar-filings-xbrl-form4/](./sec-edgar-filings-xbrl-form4/) - Pull live SEC EDGAR 10-K/10-Q/8-K filings, parsed Form 4 XML insider trades, XBRL financial ratios, and clean RAG Markdown chunks.
 - [helium-mcp/](./helium-mcp/) - Search real-time news with bias scoring, get live market data, ML options pricing, and balanced news synthesis via MCP.
 
 ### Meta & Utilities
