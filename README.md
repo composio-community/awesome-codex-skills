@@ -208,6 +208,7 @@ PRs welcome. Add real, reusable skills, keep descriptions precise, and include a
 ## Resources
 
 - [Top Codex Skills](https://composio.dev/content/top-codex-skills)
+- [Skillab](https://skillab.online/) - Free library of 34 open-source AI agent skills and templates with live output previews and downloadable ZIP kits
 
 ---
 
