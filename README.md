@@ -142,6 +142,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [raffle-winner-picker/](./raffle-winner-picker/) - Randomly select winners with audit-friendly logs.
 - [langsmith-fetch/](./langsmith-fetch/) - Pull LangSmith project/test data for analysis.
 - [helium-mcp/](./helium-mcp/) - Search real-time news with bias scoring, get live market data, ML options pricing, and balanced news synthesis via MCP.
+- [Slay Money Agent Kit](https://github.com/krn-gill/slay-predict-agent-kit) - External repo: skill, Codex MCP config and examples to search, quote and trade Polymarket and Hyperliquid HIP-4 prediction markets via the Slay Money API, with $1,000 of practice money for agents.
 
 ### Meta & Utilities
 
