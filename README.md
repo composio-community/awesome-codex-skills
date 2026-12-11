@@ -142,6 +142,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [raffle-winner-picker/](./raffle-winner-picker/) - Randomly select winners with audit-friendly logs.
 - [langsmith-fetch/](./langsmith-fetch/) - Pull LangSmith project/test data for analysis.
 - [helium-mcp/](./helium-mcp/) - Search real-time news with bias scoring, get live market data, ML options pricing, and balanced news synthesis via MCP.
+- [eu-einvoicing-en16931-compliance](https://github.com/usernamap/eu-b2b-compliance-mcp/tree/main/skills/eu-einvoicing-en16931-compliance) - Validate, parse, generate, and convert 6 European e-invoice formats (Factur-X PDF/A-3, Peppol UBL, XRechnung 3.0, FatturaPA v1.2, KSeF FA(3), Facturae 3.2.2), query live INSEE/VIES/OpenPeppol registries, and process ISO 20022 SEPA `pain.001`/`pain.008`/`camt.053` XML via zero-install Remote MCP.
 
 ### Meta & Utilities
 
