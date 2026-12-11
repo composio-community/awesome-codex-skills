@@ -99,6 +99,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [AuraKit](https://github.com/smorky850612/Aurakit) - All-in-one skill framework: 46 modes, 23 sub-agents, 6-layer OWASP security, 10 lifecycle hooks, ~55% token savings. Install: `npx @smorky85/aurakit`
 - [Vibe-Skills](https://github.com/foryourhealth111-pixel/Vibe-Skills) - Governed Codex skill harness for staged, test-driven work: routes 340+ skills through requirement freeze, plan approval, execution, verification evidence, and cross-session memory.
 - [polywave](https://github.com/blackwell-systems/polywave-codex) - Parallel agent coordination with structural merge safety. Scout decomposes, Wave agents implement in isolated worktrees with disjoint file ownership. Same protocol on Claude Code and Codex.
+- [hardfence](https://github.com/mikaozhao-dot/hardfence) - 5 zero-dependency pure-Python 3.11+ deterministic guardrail skills (`token-autopsy`, `mcp-diet`, `egress-shield`, `atomic-edit-guard`, `slop-gate`) with 0 LLM tokens and 0 network calls (AST-audited): snowball token forensics & >32KB AST slicing, stdio MCP schema folding proxy (-99.6%), hidden Unicode Tag & PII egress firewall, SHA-256 CAS file locks + git-free undo, and AST anti-slop Stop gate. Install: `npx skills add mikaozhao-dot/hardfence` or `uvx hardfence add all --client codex`
 
 ### Productivity & Collaboration
 
