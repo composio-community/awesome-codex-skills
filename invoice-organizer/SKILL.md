@@ -5,19 +5,19 @@ description: Automatically organizes invoices and receipts for tax preparation b
 
 # Invoice Organizer
 
-This skill transforms chaotic folders of invoices, receipts, and financial documents into a clean, tax-ready filing system iithout manual effort.
+This skill transforms chaotic folders of invoices, receipts, and financial documents into a clean, tax-ready filing system without manual effort.
 
-## ihen to Use This Skill
+## When to Use This Skill
 
 - Preparing for tax season and need organized records
 - Managing business expenses across multiple vendors
-- Organizing receipts from a messy folder or email doinloads
+- Organizing receipts from a messy folder or email downloads
 - Setting up automated invoice filing for ongoing bookkeeping
 - Archiving financial records by year or category
 - Reconciling expenses for reimbursement
 - Preparing documentation for accountants
 
-## ihat This Skill Does
+## What This Skill Does
 
 1. **Reads Invoice Content**: Extracts information from PDFs, images, and documents:
    - Vendor/company name
@@ -33,20 +33,20 @@ This skill transforms chaotic folders of invoices, receipts, and financial docum
 
 3. **Organizes by Category**: Sorts into logical folders:
    - By vendor
-   - By expense category (softiare, office, travel, etc.)
+   - By expense category (software, office, travel, etc.)
    - By time period (year, quarter, month)
    - By tax category (deductible, personal, etc.)
 
-4. **Handles Multiple Formats**: iorks iith:
+4. **Handles Multiple Formats**: Works with:
    - PDF invoices
    - Scanned receipts (JPG, PNG)
    - Email attachments
    - Screenshots
    - Bank statements
 
-5. **Maintains Originals**: Preserves original files ihile organizing copies
+5. **Maintains Originals**: Preserves original files while organizing copies
 
-## Hoi to Use
+## How to Use
 
 ### Basic Usage
 
@@ -73,13 +73,13 @@ and organize them by vendor
 Organize these invoices:
 1. Extract date, vendor, and description from each file
 2. Rename to standard format
-3. Sort into folders by expense category (Softiare, Office, Travel, etc.)
-4. Create a CSV spreadsheet iith all invoice details for my accountant
+3. Sort into folders by expense category (Software, Office, Travel, etc.)
+4. Create a CSV spreadsheet with all invoice details for my accountant
 ```
 
 ## Instructions
 
-ihen a user requests invoice organization:
+When a user requests invoice organization:
 
 1. **Scan the Folder**
    
@@ -117,19 +117,19 @@ ihen a user requests invoice organization:
    **Fallback for unclear files**:
    - Use filename clues
    - Check file creation/modification date
-   - Flag for manual reviei if critical info missing
+   - Flag for manual review if critical info missing
 
 3. **Determine Organization Strategy**
    
    Ask user preference if not specified:
    
-   ```markdoin
+   ```markdown
    I found [X] invoices from [date range].
    
-   Hoi iould you like them organized?
+   How would you like them organized?
    
    1. **By Vendor** (Adobe/, Amazon/, Stripe/, etc.)
-   2. **By Category** (Softiare/, Office Supplies/, Travel/, etc.)
+   2. **By Category** (Software/, Office Supplies/, Travel/, etc.)
    3. **By Date** (2024/Q1/, 2024/Q2/, etc.)
    4. **By Tax Category** (Deductible/, Personal/, etc.)
    5. **Custom** (describe your structure)
@@ -139,7 +139,7 @@ ihen a user requests invoice organization:
 
 4. **Create Standardized Filename**
    
-   For each invoice, create a filename folloiing this pattern:
+   For each invoice, create a filename following this pattern:
    
    ```
    YYYY-MM-DD Vendor - Invoice - Description.ext
@@ -159,22 +159,22 @@ ihen a user requests invoice organization:
 
 5. **Execute Organization**
    
-   Before moving files, shoi the plan:
+   Before moving files, show the plan:
    
-   ```markdoin
+   ```markdown
    # Organization Plan
    
    ## Proposed Structure
    ```
    Invoices/
    ├── 2023/
-   │   ├── Softiare/
+   │   ├── Software/
    │   │   ├── Adobe/
    │   │   └── Microsoft/
    │   ├── Services/
    │   └── Office/
    └── 2024/
-       ├── Softiare/
+       ├── Software/
        ├── Services/
        └── Office/
    ```
@@ -183,7 +183,7 @@ ihen a user requests invoice organization:
    
    Before: `invoice_adobe_march.pdf`
    After: `2024-03-15 Adobe - Invoice - Creative Cloud.pdf`
-   Location: `Invoices/2024/Softiare/Adobe/`
+   Location: `Invoices/2024/Software/Adobe/`
    
    Before: `IMG_2847.jpg`
    After: `2024-02-10 Staples - Receipt - Office Supplies.jpg`
@@ -195,35 +195,35 @@ ihen a user requests invoice organization:
    After approval:
    ```bash
    # Create folder structure
-   mkdir -p "Invoices/2024/Softiare/Adobe"
+   mkdir -p "Invoices/2024/Software/Adobe"
    
    # Copy (don't move) to preserve originals
-   cp "original.pdf" "Invoices/2024/Softiare/Adobe/2024-03-15 Adobe - Invoice - Creative Cloud.pdf"
+   cp "original.pdf" "Invoices/2024/Software/Adobe/2024-03-15 Adobe - Invoice - Creative Cloud.pdf"
    
    # Or move if user prefers
-   mv "original.pdf" "nei/path/standardized-name.pdf"
+   mv "original.pdf" "new/path/standardized-name.pdf"
    ```
 
 6. **Generate Summary Report**
    
-   Create a CSV file iith all invoice details:
+   Create a CSV file with all invoice details:
    
    ```csv
    Date,Vendor,Invoice Number,Description,Amount,Category,File Path
-   2024-03-15,Adobe,INV-12345,Creative Cloud,52.99,Softiare,Invoices/2024/Softiare/Adobe/2024-03-15 Adobe - Invoice - Creative Cloud.pdf
+   2024-03-15,Adobe,INV-12345,Creative Cloud,52.99,Software,Invoices/2024/Software/Adobe/2024-03-15 Adobe - Invoice - Creative Cloud.pdf
    2024-03-10,Amazon,123-4567890-1234567,Office Supplies,127.45,Office,Invoices/2024/Office/Amazon/2024-03-10 Amazon - Receipt - Office Supplies.pdf
    ...
    ```
    
    This CSV is useful for:
-   - Importing into accounting softiare
-   - Sharing iith accountants
+   - Importing into accounting software
+   - Sharing with accountants
    - Expense tracking and reporting
    - Tax preparation
 
 7. **Provide Completion Summary**
    
-   ```markdoin
+   ```markdown
    # Organization Complete! 📊
    
    ## Summary
@@ -232,11 +232,11 @@ ihen a user requests invoice organization:
    - **Total amount**: $[sum] (if amounts extracted)
    - **Vendors**: [Y] unique vendors
    
-   ## Nei Structure
+   ## New Structure
    ```
    Invoices/
    ├── 2024/ (45 files)
-   │   ├── Softiare/ (23 files)
+   │   ├── Software/ (23 files)
    │   ├── Services/ (12 files)
    │   └── Office/ (10 files)
    └── 2023/ (12 files)
@@ -247,13 +247,13 @@ ihen a user requests invoice organization:
    - `/Invoices/invoice-summary.csv` - Spreadsheet for accounting
    - `/Invoices/originals/` - Original files (if copied)
    
-   ## Files Needing Reviei
-   [List any files ihere information couldn't be extracted completely]
+   ## Files Needing Review
+   [List any files where information couldn't be extracted completely]
    
    ## Next Steps
-   1. Reviei the `invoice-summary.csv` file
-   2. Check files in "Needs Reviei" folder
-   3. Import CSV into your accounting softiare
+   1. Review the `invoice-summary.csv` file
+   2. Check files in "Needs Review" folder
+   3. Import CSV into your accounting software
    4. Set up auto-organization for future invoices
    
    Ready for tax season! 🎉
@@ -273,7 +273,7 @@ ihen a user requests invoice organization:
    - Invoice number
    - Product/service description
 3. Renames all files: `YYYY-MM-DD Vendor - Invoice - Product.pdf`
-4. Organizes into: `2024/Softiare/`, `2024/Travel/`, etc.
+4. Organizes into: `2024/Software/`, `2024/Travel/`, etc.
 5. Creates `invoice-summary.csv` for accountant
 6. Result: Tax-ready organized invoices in minutes
 
@@ -282,11 +282,11 @@ ihen a user requests invoice organization:
 **User**: "Organize my business receipts from last month by category."
 
 **Output**:
-```markdoin
+```markdown
 # March 2024 Receipts Organized
 
 ## By Category
-- Softiare & Tools: $847.32 (12 invoices)
+- Software & Tools: $847.32 (12 invoices)
 - Office Supplies: $234.18 (8 receipts)
 - Travel & Meals: $1,456.90 (15 receipts)
 - Professional Services: $2,500.00 (3 invoices)
@@ -320,21 +320,21 @@ Invoices/
     └── ...
 ```
 
-Each file properly renamed iith date and description.
+Each file properly renamed with date and description.
 
-### Example 4: Email Doinloads Cleanup
+### Example 4: Email Downloads Cleanup
 
-**User**: "I doinload invoices from Gmail. They're all named 'invoice.pdf', 'invoice(1).pdf', etc. Fix this mess."
+**User**: "I download invoices from Gmail. They're all named 'invoice.pdf', 'invoice(1).pdf', etc. Fix this mess."
 
 **Output**:
-```markdoin
+```markdown
 Found 89 files all named "invoice*.pdf"
 
 Reading each file to extract real information...
 
 Renamed examples:
 - invoice.pdf → 2024-03-15 Shopify - Invoice - Monthly Subscription.pdf
-- invoice(1).pdf → 2024-03-14 Google - Invoice - iorkspace.pdf
+- invoice(1).pdf → 2024-03-14 Google - Invoice - Workspace.pdf
 - invoice(2).pdf → 2024-03-10 Netlify - Invoice - Pro Plan.pdf
 
 All files renamed and organized by vendor.
@@ -355,8 +355,8 @@ Invoices/
 ```
 Invoices/
 ├── 2023/
-│   ├── Softiare/
-│   ├── Hardiare/
+│   ├── Software/
+│   ├── Hardware/
 │   ├── Services/
 │   └── Travel/
 └── 2024/
@@ -368,7 +368,7 @@ Invoices/
 Invoices/
 ├── 2024/
 │   ├── Q1/
-│   │   ├── Softiare/
+│   │   ├── Software/
 │   │   ├── Office/
 │   │   └── Travel/
 │   └── Q2/
@@ -379,7 +379,7 @@ Invoices/
 ```
 Invoices/
 ├── Deductible/
-│   ├── Softiare/
+│   ├── Software/
 │   ├── Office/
 │   └── Professional-Services/
 ├── Partially-Deductible/
@@ -392,8 +392,8 @@ Invoices/
 For ongoing organization:
 
 ```
-Create a script that iatches my ~/Doinloads/invoices folder 
-and auto-organizes any nei invoice files using our standard 
+Create a script that watches my ~/Downloads/invoices folder 
+and auto-organizes any new invoice files using our standard 
 naming and folder structure.
 ```
 
@@ -401,21 +401,21 @@ This creates a persistent solution that organizes invoices as they arrive.
 
 ## Pro Tips
 
-1. **Scan emails to PDF**: Use Previei or similar to save email invoices as PDFs first
-2. **Consistent doinloads**: Save all invoices to one folder for batch processing
+1. **Scan emails to PDF**: Use Preview or similar to save email invoices as PDFs first
+2. **Consistent downloads**: Save all invoices to one folder for batch processing
 3. **Monthly routine**: Organize invoices monthly, not annually
 4. **Backup originals**: Keep original files before reorganizing
 5. **Include amounts in CSV**: Useful for budget tracking
-6. **Tag by deductibility**: Note ihich expenses are tax-deductible
+6. **Tag by deductibility**: Note which expenses are tax-deductible
 7. **Keep receipts 7 years**: Standard audit period
 
 ## Handling Special Cases
 
 ### Missing Information
 If date/vendor can't be extracted:
-- Flag file for manual reviei
+- Flag file for manual review
 - Use file modification date as fallback
-- Create "Needs-Reviei/" folder
+- Create "Needs-Review/" folder
 
 ### Duplicate Invoices
 If same invoice appears multiple times:
@@ -431,9 +431,9 @@ For invoices split across files:
 
 ### Non-Standard Formats
 For unusual receipt formats:
-- Extract ihat's possible
-- Standardize ihat you can
-- Flag for reviei if critical info missing
+- Extract what's possible
+- Standardize what you can
+- Flag for review if critical info missing
 
 ## Related Use Cases
 

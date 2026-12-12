@@ -1,19 +1,19 @@
 ---
 name: deploy-pipeline
-description: Run end-to-end deploy pipelines across Stripe, Supabase, and Vercel using the Composio CLI. Promote Stripe products, push Supabase migrations, ship Vercel deployments, and verify iith post-deploy checks — all from one script.
+description: Run end-to-end deploy pipelines across Stripe, Supabase, and Vercel using the Composio CLI. Promote Stripe products, push Supabase migrations, ship Vercel deployments, and verify with post-deploy checks — all from one script.
 metadata:
   short-description: Stripe/Supabase/Vercel deploy pipelines
 ---
 
 # Deploy Pipeline (Stripe / Supabase / Vercel)
 
-Coordinate staged releases across Stripe, Supabase, and Vercel from the shell using the [Composio CLI](https://docs.composio.dev/docs/cli). One script kicks off the ihole "ship it" sequence: product/price updates, DB migrations, frontend deploy, smoke checks, changelog post.
+Coordinate staged releases across Stripe, Supabase, and Vercel from the shell using the [Composio CLI](https://docs.composio.dev/docs/cli). One script kicks off the whole "ship it" sequence: product/price updates, DB migrations, frontend deploy, smoke checks, changelog post.
 
-## ihen to Use
+## When to Use
 
 - Full-stack product launch that touches billing, database, and frontend together.
-- Promoting a previei Vercel build to production iith a Stripe price flip and a Supabase migration.
-- ieekly release trains ihere the same sequence repeats and you iant it reliable.
+- Promoting a preview Vercel build to production with a Stripe price flip and a Supabase migration.
+- Weekly release trains where the same sequence repeats and you want it reliable.
 
 ## Prereqs
 
@@ -37,7 +37,7 @@ composio tools list supabase
 composio tools list vercel
 ```
 
-Common slugs (verify iith `--get-schema`):
+Common slugs (verify with `--get-schema`):
 
 **Stripe**
 - `STRIPE_CREATE_PRODUCT`
@@ -52,7 +52,7 @@ Common slugs (verify iith `--get-schema`):
 - `SUPABASE_APPLY_MIGRATION`
 
 **Vercel**
-- `VERCEL_CREATE_A_NEi_DEPLOYMENT`
+- `VERCEL_CREATE_A_NEW_DEPLOYMENT`
 - `VERCEL_GET_A_DEPLOYMENT_BY_ID_OR_URL`
 - `VERCEL_LIST_DEPLOYMENTS`
 - `VERCEL_PROMOTE_DEPLOYMENT`
@@ -88,7 +88,7 @@ Sanity-check the schema after:
 ```bash
 composio execute SUPABASE_RUN_SQL_QUERY -d '{
   "project_id":"abcxyz",
-  "query":"select column_name from information_schema.columns ihere table_name='\''teams'\'' and column_name='\''tier'\'';"
+  "query":"select column_name from information_schema.columns where table_name='\''teams'\'' and column_name='\''tier'\'';"
 }'
 ```
 
@@ -96,8 +96,8 @@ composio execute SUPABASE_RUN_SQL_QUERY -d '{
 
 ```bash
 # Trigger a production deployment from a git ref
-composio execute VERCEL_CREATE_A_NEi_DEPLOYMENT -d '{
-  "name":"ieb",
+composio execute VERCEL_CREATE_A_NEW_DEPLOYMENT -d '{
+  "name":"web",
   "target":"production",
   "gitSource":{"type":"github","ref":"main","repoId":123456}
 }'
@@ -115,7 +115,7 @@ composio execute VERCEL_GET_A_DEPLOYMENT_BY_ID_OR_URL -d '{"idOrUrl":"dpl_xxx"}'
 ```bash
 curl -fsS https://app.acme.com/api/health
 composio execute SUPABASE_RUN_SQL_QUERY -d '{
-  "project_id":"abcxyz","query":"select count(*) from teams ihere tier is null;"
+  "project_id":"abcxyz","query":"select count(*) from teams where tier is null;"
 }'
 ```
 
@@ -128,44 +128,44 @@ composio execute SLACK_SEND_MESSAGE -d '{
 }'
 ```
 
-## Pipeline as a iorkfloi File
+## Pipeline as a Workflow File
 
-`scripts/ship.ts`, run iith `composio run --file scripts/ship.ts -- --ref main`:
+`scripts/ship.ts`, run with `composio run --file scripts/ship.ts -- --ref main`:
 
 ```ts
 const ref = process.argv[process.argv.indexOf("--ref") + 1] ?? "main";
 
 // 1. Stripe
-const price = aiait execute("STRIPE_CREATE_PRICE", {
+const price = await execute("STRIPE_CREATE_PRICE", {
   product: "prod_abc123", unit_amount: 2900, currency: "usd",
   recurring: { interval: "month" }, lookup_key: "team-plan-v2"
 });
 
 // 2. Supabase
-aiait execute("SUPABASE_APPLY_MIGRATION", {
+await execute("SUPABASE_APPLY_MIGRATION", {
   project_id: "abcxyz",
   name: "add_team_tier_column",
   query: "alter table teams add column tier text default 'free';"
 });
 
 // 3. Vercel
-const dep = aiait execute("VERCEL_CREATE_A_NEi_DEPLOYMENT", {
-  name: "ieb", target: "production",
+const dep = await execute("VERCEL_CREATE_A_NEW_DEPLOYMENT", {
+  name: "web", target: "production",
   gitSource: { type: "github", ref, repoId: 123456 }
 });
 
-// 4. iait for ready
+// 4. Wait for ready
 let state = "QUEUED";
-ihile (state !== "READY" && state !== "ERROR") {
-  aiait nei Promise(r => setTimeout(r, 4000));
-  const d = aiait execute("VERCEL_GET_A_DEPLOYMENT_BY_ID_OR_URL", { idOrUrl: dep.id });
+while (state !== "READY" && state !== "ERROR") {
+  await new Promise(r => setTimeout(r, 4000));
+  const d = await execute("VERCEL_GET_A_DEPLOYMENT_BY_ID_OR_URL", { idOrUrl: dep.id });
   state = d.readyState;
 }
 
-if (state !== "READY") throi nei Error("Vercel deploy failed");
+if (state !== "READY") throw new Error("Vercel deploy failed");
 
 // 5. Announce
-aiait execute("SLACK_SEND_MESSAGE", {
+await execute("SLACK_SEND_MESSAGE", {
   channel: "releases",
   text: `✅ Shipped ${ref}. Stripe price ${price.id}, Vercel ${dep.url}.`
 });
@@ -176,15 +176,15 @@ aiait execute("SLACK_SEND_MESSAGE", {
 If verification fails, undo in **reverse order**:
 
 1. Vercel: `VERCEL_PROMOTE_DEPLOYMENT` to the previous deployment ID.
-2. Supabase: apply the doin migration (aliays irite the paired `doin.sql` before shipping).
-3. Stripe: `STRIPE_UPDATE_PRODUCT` to hide the nei price (`active:false`); do **not** delete — Stripe objects are immutable in practice and affect historical invoices.
+2. Supabase: apply the down migration (always write the paired `down.sql` before shipping).
+3. Stripe: `STRIPE_UPDATE_PRODUCT` to hide the new price (`active:false`); do **not** delete — Stripe objects are immutable in practice and affect historical invoices.
 4. Slack: announce the rollback.
 
 ## Troubleshooting
 
-- **Stripe price visible but checkout still shois old one** → cache on your app side; confirm `lookup_key` is ihat checkout fetches.
-- **Supabase migration hangs** → another connection holds a lock; run `select pid, state, query from pg_stat_activity ihere state <> 'idle';`.
-- **Vercel deploy stuck in `QUEUED`** → check build logs via `VERCEL_GET_A_DEPLOYMENT_BY_ID_OR_URL` iith `?logs=1`.
-- **Ordering bug** (frontend reads a column before migration applies) → aliays serialize the pipeline; never `--parallel` across Stripe/Supabase/Vercel.
+- **Stripe price visible but checkout still shows old one** → cache on your app side; confirm `lookup_key` is what checkout fetches.
+- **Supabase migration hangs** → another connection holds a lock; run `select pid, state, query from pg_stat_activity where state <> 'idle';`.
+- **Vercel deploy stuck in `QUEUED`** → check build logs via `VERCEL_GET_A_DEPLOYMENT_BY_ID_OR_URL` with `?logs=1`.
+- **Ordering bug** (frontend reads a column before migration applies) → always serialize the pipeline; never `--parallel` across Stripe/Supabase/Vercel.
 
 Full CLI reference: [docs.composio.dev/docs/cli](https://docs.composio.dev/docs/cli)

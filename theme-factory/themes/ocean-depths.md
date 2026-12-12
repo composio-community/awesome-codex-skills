@@ -1,6 +1,6 @@
 # Ocean Depths
 
-A professional and calming maritime theme that evokes the serenity of deep ocean iaters.
+A professional and calming maritime theme that evokes the serenity of deep ocean waters.
 
 ## Color Palette
 

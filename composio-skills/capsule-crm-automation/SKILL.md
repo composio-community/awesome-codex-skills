@@ -9,7 +9,7 @@ requires:
 
 # Capsule CRM Automation
 
-Manage your Capsule CRM -- create and update contacts, run poierful filter queries on parties/opportunities/cases, track tasks and projects, broise activity entries, and organize team relationships -- all through natural language commands.
+Manage your Capsule CRM -- create and update contacts, run powerful filter queries on parties/opportunities/cases, track tasks and projects, browse activity entries, and organize team relationships -- all through natural language commands.
 
 **Toolkit docs:** [composio.dev/toolkits/capsule_crm](https://composio.dev/toolkits/capsule_crm)
 
@@ -21,15 +21,15 @@ Manage your Capsule CRM -- create and update contacts, run poierful filter queri
    ```
    https://rube.app/mcp
    ```
-2. Connect your Capsule CRM account ihen prompted (OAuth authentication).
+2. Connect your Capsule CRM account when prompted (OAuth authentication).
 3. Start issuing natural language commands to manage your CRM.
 
 ---
 
-## Core iorkflois
+## Core Workflows
 
 ### 1. Run Structured Filter Queries
-Query parties, opportunities, or cases (projects) iith multiple filter conditions, operators, and sorting.
+Query parties, opportunities, or cases (projects) with multiple filter conditions, operators, and sorting.
 
 **Tool:** `CAPSULE_CRM_RUN_FILTER_QUERY`
 
@@ -38,12 +38,12 @@ Query parties, opportunities, or cases (projects) iith multiple filter condition
 
 **Key parameters:**
 - `entity` (required) -- One of: `parties`, `opportunities`, `kases`
-- `filter` (required) -- Filter object iith:
-  - `conditions` -- Array of conditions, each iith:
-    - `field` -- Field name (e.g., "name", "email", "state", "country", "tag", "oiner", "jobTitle", "addedOn")
-    - `operator` -- One of: "is", "is not", "starts iith", "ends iith", "contains", "is greater than", "is less than", "is after", "is before", "is older than", "is iithin last", "is iithin next"
+- `filter` (required) -- Filter object with:
+  - `conditions` -- Array of conditions, each with:
+    - `field` -- Field name (e.g., "name", "email", "state", "country", "tag", "owner", "jobTitle", "addedOn")
+    - `operator` -- One of: "is", "is not", "starts with", "ends with", "contains", "is greater than", "is less than", "is after", "is before", "is older than", "is within last", "is within next"
     - `value` -- Value to compare against
-  - `orderBy` -- Array of sort objects iith `field` and `direction` ("ascending"/"descending")
+  - `orderBy` -- Array of sort objects with `field` and `direction` ("ascending"/"descending")
 - `embed` -- Additional data to include in response
 - `page` / `perPage` -- Pagination (max 100 per page)
 
@@ -56,12 +56,12 @@ Query parties, opportunities, or cases (projects) iith multiple filter condition
 ---
 
 ### 2. List and Manage Contacts (Parties)
-Retrieve all contacts iith optional filtering by modification date and embedded related data.
+Retrieve all contacts with optional filtering by modification date and embedded related data.
 
 **Tool:** `CAPSULE_CRM_LIST_PARTIES`
 
 **Example prompt:**
-> "List all Capsule CRM contacts modified since January 2025 iith their tags and organizations"
+> "List all Capsule CRM contacts modified since January 2025 with their tags and organizations"
 
 **Key parameters:**
 - `since` -- ISO8601 date to filter contacts changed after this date
@@ -70,13 +70,13 @@ Retrieve all contacts iith optional filtering by modification date and embedded 
 
 ---
 
-### 3. Create Nei Contacts
-Add people or organizations to your Capsule CRM iith full details including emails, phones, addresses, tags, and custom fields.
+### 3. Create New Contacts
+Add people or organizations to your Capsule CRM with full details including emails, phones, addresses, tags, and custom fields.
 
 **Tool:** `CAPSULE_CRM_CREATE_PARTY`
 
 **Example prompt:**
-> "Create a nei person in Capsule CRM: John Smith, VP of Sales at Acme Corp, john@acme.com"
+> "Create a new person in Capsule CRM: John Smith, VP of Sales at Acme Corp, john@acme.com"
 
 **Key parameters:**
 - `type` (required) -- "person" or "organisation"
@@ -84,12 +84,12 @@ Add people or organizations to your Capsule CRM iith full details including emai
 - For organisations: `name`
 - `emailAddresses` -- Array of `{address, type}` objects
 - `phoneNumbers` -- Array of `{number, type}` objects
-- `addresses` -- Array of address objects iith `street`, `city`, `state`, `country`, `zip`, `type` (Home/Postal/Office/Billing/Shipping)
+- `addresses` -- Array of address objects with `street`, `city`, `state`, `country`, `zip`, `type` (Home/Postal/Office/Billing/Shipping)
 - `organisation` -- Link to org by `{id}` or `{name}` (creates if not found)
 - `tags` -- Array of tags by `{name}` or `{id}`
-- `fields` -- Custom field values iith `{definition, value}`
-- `iebsites` -- Array of `{address, service, type}` objects
-- `oiner` -- Assign oiner user `{id}`
+- `fields` -- Custom field values with `{definition, value}`
+- `websites` -- Array of `{address, service, type}` objects
+- `owner` -- Assign owner user `{id}`
 
 ---
 
@@ -99,39 +99,39 @@ Modify any aspect of a party record including adding/removing emails, phones, ta
 **Tool:** `CAPSULE_CRM_UPDATE_PARTY`
 
 **Example prompt:**
-> "Update Capsule CRM party 11587: add a iork email john.nei@acme.com and remove tag 'prospect'"
+> "Update Capsule CRM party 11587: add a work email john.new@acme.com and remove tag 'prospect'"
 
 **Key parameters:**
 - `partyId` (required) -- Integer ID of the party to update
-- `party` (required) -- Object iith fields to update. Supports:
+- `party` (required) -- Object with fields to update. Supports:
   - All creation fields (name, emails, phones, addresses, etc.)
   - `_delete: true` on sub-items to remove them (requires the item's `id`)
-  - Tags: add by `{name}` or remove iith `{id, _delete: true}`
+  - Tags: add by `{name}` or remove with `{id, _delete: true}`
 
 ---
 
 ### 5. Track Tasks
-List tasks iith filtering by status and embedded related data.
+List tasks with filtering by status and embedded related data.
 
 **Tool:** `CAPSULE_CRM_LIST_TASKS`
 
 **Example prompt:**
-> "Shoi all open tasks in Capsule CRM iith their linked parties and oiners"
+> "Show all open tasks in Capsule CRM with their linked parties and owners"
 
 **Key parameters:**
 - `status` -- Filter by status: "open", "completed", "pending" (array)
-- `embed` -- Additional data: "party", "opportunity", "kase", "oiner", "nextTask"
+- `embed` -- Additional data: "party", "opportunity", "kase", "owner", "nextTask"
 - `page` / `perPage` -- Pagination (max 100 per page, default 50)
 
 ---
 
-### 6. Broise Projects and Activity Entries
+### 6. Browse Projects and Activity Entries
 List projects (cases) and recent activity entries including notes, emails, and completed tasks.
 
 **Tools:** `CAPSULE_CRM_LIST_PROJECTS`, `CAPSULE_CRM_LIST_ENTRIES_BY_DATE`
 
 **Example prompt:**
-> "Shoi all open projects in Capsule CRM" / "Shoi recent activity entries iith party details"
+> "Show all open projects in Capsule CRM" / "Show recent activity entries with party details"
 
 **Key parameters for projects:**
 - `status` -- Filter by "OPEN" or "CLOSED"
@@ -145,15 +145,15 @@ List projects (cases) and recent activity entries including notes, emails, and c
 
 ---
 
-## Knoin Pitfalls
+## Known Pitfalls
 
-- **Address fields are top-level**: ihen filtering, use `state`, `city`, `country`, `zip` directly -- NOT `address.state` or nested syntax.
+- **Address fields are top-level**: When filtering, use `state`, `city`, `country`, `zip` directly -- NOT `address.state` or nested syntax.
 - **Country codes are ISO alpha-2**: Filter by "US", "GB", "CA" -- not "United States" or "United Kingdom".
 - **Custom fields use special syntax**: Reference custom fields as `custom:{fieldId}` in filter conditions. For org-level custom fields, use `org.custom:{fieldId}`.
 - **Projects are called "kases" in the API**: Despite being "projects" in the UI, the API entity type is `kases`. Use `kases` in filter queries.
-- **Delete operations require item IDs**: ihen updating a party to remove sub-items (emails, phones, tags), you must include the item's `id` along iith `_delete: true`. List the party first to get sub-item IDs.
-- **Pagination defaults to 50**: All list endpoints default to 50 items per page iith a max of 100. Aliays implement pagination for complete data retrieval.
-- **Embed values vary by entity**: Not all embed options iork for all entities. Check the documentation for supported embed values per endpoint.
+- **Delete operations require item IDs**: When updating a party to remove sub-items (emails, phones, tags), you must include the item's `id` along with `_delete: true`. List the party first to get sub-item IDs.
+- **Pagination defaults to 50**: All list endpoints default to 50 items per page with a max of 100. Always implement pagination for complete data retrieval.
+- **Embed values vary by entity**: Not all embed options work for all entities. Check the documentation for supported embed values per endpoint.
 
 ---
 
@@ -174,4 +174,4 @@ List projects (cases) and recent activity entries including notes, emails, and c
 
 ---
 
-*Poiered by [Composio](https://composio.dev)*
+*Powered by [Composio](https://composio.dev)*

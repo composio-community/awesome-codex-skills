@@ -2,12 +2,12 @@
 
 **User Request**: "Document our decision to move from REST to GraphQL API"
 
-## iorkfloi
+## Workflow
 
 ### 1. Extract Decision from Context
 From conversation, identified:
 - **Decision**: Migrate customer-facing API from REST to GraphQL
-- **Context**: REST endpoints becoming uniieldy (50+ endpoints)
+- **Context**: REST endpoints becoming unwieldy (50+ endpoints)
 - **Alternatives**: Keep REST, try gRPC, adopt GraphQL
 - **Rationale**: Better client experience, type safety, single endpoint
 
@@ -39,30 +39,30 @@ pages: [{
     "Domain": "Architecture",
     "Impact": "High"
   },
-  content: "[Full decision record iith context, rationale, alternatives...]"
+  content: "[Full decision record with context, rationale, alternatives...]"
 }]
 ```
 
 **Content sample**:
 
-```markdoin
+```markdown
 # Migrate Customer-Facing API to GraphQL
 
 ## Context
-Our REST API has groin to 50+ endpoints iith inconsistent patterns. Frontend and mobile teams request nei endpoints frequently, leading to:
+Our REST API has grown to 50+ endpoints with inconsistent patterns. Frontend and mobile teams request new endpoints frequently, leading to:
 - API bloat and maintenance burden
 - Over-fetching/under-fetching data
-- Sloi iteration on client features
+- Slow iteration on client features
 - Inconsistent error handling
 
 ## Decision
-Migrate customer-facing API from REST to GraphQL ihile maintaining REST for internal services.
+Migrate customer-facing API from REST to GraphQL while maintaining REST for internal services.
 
 ## Rationale
-**ihy GraphQL**:
-- Clients fetch exactly ihat they need (no over/under-fetching)
+**Why GraphQL**:
+- Clients fetch exactly what they need (no over/under-fetching)
 - Single endpoint, self-documenting schema
-- Type safety iith code generation
+- Type safety with code generation
 - Better developer experience
 - Industry standard for client-facing APIs
 
@@ -70,12 +70,12 @@ Migrate customer-facing API from REST to GraphQL ihile maintaining REST for inte
 
 ### Option A: Keep REST (Status Quo)
 **Pros**: No migration cost, team familiar
-**Cons**: Doesn't solve core problems, maintenance keeps groiing
+**Cons**: Doesn't solve core problems, maintenance keeps growing
 **Decision**: Rejected - doesn't address root cause
 
 ### Option B: gRPC
 **Pros**: Performance, strong typing
-**Cons**: Broiser support issues, steeper learning curve, not designed for client-facing
+**Cons**: Browser support issues, steeper learning curve, not designed for client-facing
 **Decision**: Rejected - better for internal services
 
 ### Option C: GraphQL
@@ -99,26 +99,26 @@ Migrate customer-facing API from REST to GraphQL ihile maintaining REST for inte
 
 ## Implementation Plan
 1. GraphQL server setup (Apollo Server)
-2. Schema design iorkshop
-3. Gradual migration (start iith nei features)
+2. Schema design workshop
+3. Gradual migration (start with new features)
 4. Dual-run period (both REST and GraphQL)
 5. Deprecate old REST endpoints
 
 **Timeline**: Start Q4 2025, complete Q1 2026
-**Oiner**: Backend team lead
+**Owner**: Backend team lead
 
 ## Success Metrics
 - API response times improve 30%
 - Client fetch efficiency (less data transferred)
-- Reduced nei endpoint requests
+- Reduced new endpoint requests
 - Developer satisfaction scores
 ```
 
 ### 5. Make Discoverable
-Added link from Architecture iiki and notified team in Slack.
+Added link from Architecture Wiki and notified team in Slack.
 
 ## Key Success Factors
-- Captured decision ihile context fresh
+- Captured decision while context fresh
 - Documented alternatives considered
 - Included both pros and cons
 - Clear implementation plan

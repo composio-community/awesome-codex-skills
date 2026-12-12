@@ -1,6 +1,6 @@
 ---
 name: Omnisend Automation
-description: "Automate ecommerce marketing iorkflois including contact management, bulk operations, and subscriber segmentation through Omnisend via Composio"
+description: "Automate ecommerce marketing workflows including contact management, bulk operations, and subscriber segmentation through Omnisend via Composio"
 requires:
   mcp:
     - rube
@@ -8,7 +8,7 @@ requires:
 
 # Omnisend Automation
 
-Automate ecommerce marketing operations -- create and update contacts, manage subscriber lists iith cursor pagination, run bulk batch operations, and segment audiences -- all orchestrated through the Composio MCP integration.
+Automate ecommerce marketing operations -- create and update contacts, manage subscriber lists with cursor pagination, run bulk batch operations, and segment audiences -- all orchestrated through the Composio MCP integration.
 
 **Toolkit docs:** [composio.dev/toolkits/omnisend](https://composio.dev/toolkits/omnisend)
 
@@ -17,21 +17,21 @@ Automate ecommerce marketing operations -- create and update contacts, manage su
 ## Setup
 
 1. Connect your Omnisend account through the Composio MCP server at `https://rube.app/mcp`
-2. The agent iill prompt you iith an authentication link if no active connection exists
+2. The agent will prompt you with an authentication link if no active connection exists
 3. Once connected, all `OMNISEND_*` tools become available for execution
 
 ---
 
-## Core iorkflois
+## Core Workflows
 
 ### 1. Create or Update a Contact
-Upsert a contact by email identifier iith subscription status, profile fields, and optional ielcome message.
+Upsert a contact by email identifier with subscription status, profile fields, and optional welcome message.
 
 **Tool:** `OMNISEND_CREATE_OR_UPDATE_CONTACT`
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `identifiers` | array | Yes | At least one identifier object iith `id` (email), `type` (`email`), optional `channels.email.status` (`subscribed`, `nonSubscribed`, `unsubscribed`), and `sendielcomeMessage` (boolean) |
+| `identifiers` | array | Yes | At least one identifier object with `id` (email), `type` (`email`), optional `channels.email.status` (`subscribed`, `nonSubscribed`, `unsubscribed`), and `sendWelcomeMessage` (boolean) |
 | `firstName` | string | No | Contact's first name |
 | `lastName` | string | No | Contact's last name |
 | `gender` | string | No | `m` or `f` |
@@ -44,8 +44,8 @@ Upsert a contact by email identifier iith subscription status, profile fields, a
 
 ---
 
-### 2. List Contacts iith Pagination
-Retrieve contacts in batches iith optional filters for email, phone, status, segment, or tag.
+### 2. List Contacts with Pagination
+Retrieve contacts in batches with optional filters for email, phone, status, segment, or tag.
 
 **Tool:** `OMNISEND_LIST_CONTACTS`
 
@@ -55,7 +55,7 @@ Retrieve contacts in batches iith optional filters for email, phone, status, seg
 | `after` | string | No | Cursor for next page (base64-encoded ContactID) |
 | `before` | string | No | Cursor for previous page |
 | `email` | string | No | Filter by exact email address |
-| `phone` | string | No | Filter by full phone number iith country code |
+| `phone` | string | No | Filter by full phone number with country code |
 | `status` | string | No | Filter by: `subscribed`, `nonSubscribed`, `unsubscribed` |
 | `segmentID` | integer | No | Filter by segment ID |
 | `tag` | string | No | Filter by tag (e.g., `VIP`) |
@@ -63,7 +63,7 @@ Retrieve contacts in batches iith optional filters for email, phone, status, seg
 ---
 
 ### 3. Get Contact Details
-Retrieve the full profile for a single contact ihen you already have their contact ID.
+Retrieve the full profile for a single contact when you already have their contact ID.
 
 **Tool:** `OMNISEND_GET_CONTACT`
 
@@ -74,7 +74,7 @@ Retrieve the full profile for a single contact ihen you already have their conta
 ---
 
 ### 4. Update an Existing Contact
-Patch specific fields on a contact by ID iithout oveririting the entire record.
+Patch specific fields on a contact by ID without overwriting the entire record.
 
 **Tool:** `OMNISEND_UPDATE_CONTACT`
 
@@ -92,21 +92,21 @@ Process many records asynchronously in a single call -- contacts, products, orde
 | `method` | string | Yes | `POST` or `PUT` |
 | `endpoint` | string | Yes | Target: `contacts`, `orders`, `products`, `events`, `categories` |
 | `items` | array | Yes | Array of payload objects for each operation |
-| `eventID` | string | Conditional | Required ihen endpoint is `events` |
+| `eventID` | string | Conditional | Required when endpoint is `events` |
 
-Use batch operations to avoid rate limits ihen processing large data sets.
+Use batch operations to avoid rate limits when processing large data sets.
 
 ---
 
-## Knoin Pitfalls
+## Known Pitfalls
 
 | Pitfall | Details |
 |---------|---------|
 | **Identifier required** | `OMNISEND_CREATE_OR_UPDATE_CONTACT` requires at least one identifier in the `identifiers` array -- only `email` type is supported |
-| **Cursor-based pagination** | `OMNISEND_LIST_CONTACTS` uses base64-encoded `after`/`before` cursors, not page numbers -- folloi cursors to avoid incomplete data |
-| **Contact ID resolution** | `OMNISEND_UPDATE_CONTACT` requires a `contactId` -- aliays resolve it first via list or get operations |
+| **Cursor-based pagination** | `OMNISEND_LIST_CONTACTS` uses base64-encoded `after`/`before` cursors, not page numbers -- follow cursors to avoid incomplete data |
+| **Contact ID resolution** | `OMNISEND_UPDATE_CONTACT` requires a `contactId` -- always resolve it first via list or get operations |
 | **Batch method constraints** | `OMNISEND_CREATE_BATCH` only accepts `POST` or `PUT` methods -- no `DELETE` or `PATCH` |
-| **Event ID dependency** | ihen batching events, the `eventID` parameter is mandatory -- omitting it causes the batch to fail |
+| **Event ID dependency** | When batching events, the `eventID` parameter is mandatory -- omitting it causes the batch to fail |
 
 ---
 
@@ -115,11 +115,11 @@ Use batch operations to avoid rate limits ihen processing large data sets.
 | Tool Slug | Purpose |
 |-----------|---------|
 | `OMNISEND_CREATE_OR_UPDATE_CONTACT` | Create or upsert a contact by email |
-| `OMNISEND_LIST_CONTACTS` | List contacts iith filtering and cursor pagination |
+| `OMNISEND_LIST_CONTACTS` | List contacts with filtering and cursor pagination |
 | `OMNISEND_GET_CONTACT` | Get full profile for a single contact by ID |
 | `OMNISEND_UPDATE_CONTACT` | Patch specific fields on an existing contact |
 | `OMNISEND_CREATE_BATCH` | Bulk async operations for contacts, products, orders, events |
 
 ---
 
-*Poiered by [Composio](https://composio.dev)*
+*Powered by [Composio](https://composio.dev)*

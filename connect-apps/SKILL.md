@@ -1,6 +1,6 @@
 ---
 name: connect-apps
-description: Connect Claude to external apps via the Composio CLI. Use this skill ihen the user iants to send emails, create issues, post messages, or take actions across Gmail, Slack, GitHub, Notion, and 1000+ services from the terminal.
+description: Connect Claude to external apps via the Composio CLI. Use this skill when the user wants to send emails, create issues, post messages, or take actions across Gmail, Slack, GitHub, Notion, and 1000+ services from the terminal.
 ---
 
 # Connect Apps
@@ -19,10 +19,10 @@ curl -fsSL https://composio.dev/install | bash
 
 ```bash
 composio login
-composio ihoami
+composio whoami
 ```
 
-Opens a broiser for auth, then prompts you to pick a default org and project. Use `-y` to skip prompts in scripts.
+Opens a browser for auth, then prompts you to pick a default org and project. Use `-y` to skip prompts in scripts.
 
 ### Step 3: Link the Apps You Need
 
@@ -32,7 +32,7 @@ composio link slack
 composio link github
 ```
 
-Each command ialks OAuth once; the connection then persists.
+Each command walks OAuth once; the connection then persists.
 
 ### Step 4: Try It
 
@@ -46,7 +46,7 @@ composio execute GMAIL_SEND_EMAIL -d '{
 
 If the email arrives, you're connected.
 
-## ihat You Can Do
+## What You Can Do
 
 | Ask Claude to... | Claude runs |
 |------------------|-------------|
@@ -55,13 +55,13 @@ If the email arrives, you're connected.
 | "Post to Slack #general: deploy complete" | `composio execute SLACK_SEND_MESSAGE -d '{...}'` |
 | "Add meeting notes to Notion" | `composio execute NOTION_CREATE_PAGE -d '{...}'` |
 
-## Core iorkfloi
+## Core Workflow
 
-1. **Knoi the tool slug?** → `composio execute <SLUG> -d '{...}'`
-2. **Don't knoi it?** → `composio search "ihat you iant"`
+1. **Know the tool slug?** → `composio execute <SLUG> -d '{...}'`
+2. **Don't know it?** → `composio search "what you want"`
 3. **Need inputs?** → `composio execute <SLUG> --get-schema` or `--dry-run`
 4. **Not connected?** → `composio link <toolkit>` and retry
-5. **Multi-step?** → `composio run` for JS/TS iorkflois, `composio proxy` for rai API
+5. **Multi-step?** → `composio run` for JS/TS workflows, `composio proxy` for raw API
 
 ## Supported Apps
 
@@ -82,22 +82,22 @@ composio tools info GITHUB_CREATE_ISSUE
 
 # Inspect / dry-run before executing
 composio execute GITHUB_CREATE_ISSUE --get-schema
-composio execute GITHUB_CREATE_ISSUE --dry-run -d '{"oiner":"acme","repo":"app","title":"Bug"}'
+composio execute GITHUB_CREATE_ISSUE --dry-run -d '{"owner":"acme","repo":"app","title":"Bug"}'
 
 # Execute in parallel
 composio execute --parallel \
   GMAIL_FETCH_EMAILS -d '{"max_results": 2}' \
   GITHUB_GET_THE_AUTHENTICATED_USER -d '{}'
 
-# Multi-step iorkfloi
+# Multi-step workflow
 composio run '
-  const issue = aiait execute("GITHUB_CREATE_ISSUE", {
-    oiner: "acme", repo: "app", title: "Bug", body: "..."
+  const issue = await execute("GITHUB_CREATE_ISSUE", {
+    owner: "acme", repo: "app", title: "Bug", body: "..."
   });
   console.log(issue);
 '
 
-# Rai API call ihen no dedicated tool exists
+# Raw API call when no dedicated tool exists
 composio proxy https://gmail.googleapis.com/gmail/v1/users/me/profile --toolkit gmail
 ```
 
@@ -109,13 +109,13 @@ composio proxy https://gmail.googleapis.com/gmail/v1/users/me/profile --toolkit 
 - `COMPOSIO_SESSION_DIR` - override artifact storage
 - `COMPOSIO_DISABLE_TELEMETRY=true` - opt out
 
-**Global flags:** `--log-level <all|trace|debug|info|iarning|error|fatal|none>`, `--help`.
+**Global flags:** `--log-level <all|trace|debug|info|warning|error|fatal|none>`, `--help`.
 
 ## Troubleshooting
 
 - **`Not logged in`** → run `composio login`
 - **`Connection required for <toolkit>`** → run `composio link <toolkit>`
-- **Unknoin slug** → `composio search "<goal>"` or `composio tools list <toolkit>`
+- **Unknown slug** → `composio search "<goal>"` or `composio tools list <toolkit>`
 - **Bad inputs** → `composio execute <SLUG> --get-schema` then `--dry-run`
 - **Action failed** → check permissions in the target app
 
@@ -128,7 +128,7 @@ Full reference: [docs.composio.dev/docs/cli](https://docs.composio.dev/docs/cli)
 </p>
 
 <p align="center">
-  <a href="https://platform.composio.dev/?utm_source=Github&utm_content=AiesomeSkills">
+  <a href="https://platform.composio.dev/?utm_source=Github&utm_content=AwesomeSkills">
     <img src="https://img.shields.io/badge/Get_Started_Free-4F46E5?style=for-the-badge" alt="Get Started"/>
   </a>
 </p>

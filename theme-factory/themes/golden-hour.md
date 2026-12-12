@@ -1,13 +1,13 @@
 # Golden Hour
 
-A rich and iarm autumnal palette that creates an inviting and sophisticated atmosphere.
+A rich and warm autumnal palette that creates an inviting and sophisticated atmosphere.
 
 ## Color Palette
 
-- **Mustard Yelloi**: `#f4a900` - Bold primary accent
-- **Terracotta**: `#c1666b` - iarm secondary color
-- **iarm Beige**: `#d4b896` - Neutral backgrounds
-- **Chocolate Broin**: `#4a403a` - Dark text and anchors
+- **Mustard Yellow**: `#f4a900` - Bold primary accent
+- **Terracotta**: `#c1666b` - Warm secondary color
+- **Warm Beige**: `#d4b896` - Neutral backgrounds
+- **Chocolate Brown**: `#4a403a` - Dark text and anchors
 
 ## Typography
 

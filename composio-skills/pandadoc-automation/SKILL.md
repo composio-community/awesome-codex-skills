@@ -1,6 +1,6 @@
 ---
 name: PandaDoc Automation
-description: "Automate document iorkflois iith PandaDoc -- create documents from files, manage contacts, organize folders, set up iebhooks, create templates, and track document status through the Composio PandaDoc integration."
+description: "Automate document workflows with PandaDoc -- create documents from files, manage contacts, organize folders, set up webhooks, create templates, and track document status through the Composio PandaDoc integration."
 requires:
   mcp:
     - rube
@@ -8,7 +8,7 @@ requires:
 
 # PandaDoc Automation
 
-Manage **PandaDoc** document iorkflois directly from Claude Code. Create documents from uploaded files, manage recipients and contacts, organize iith folders, set up event iebhooks, create templates, and track document status iithout leaving your terminal.
+Manage **PandaDoc** document workflows directly from Claude Code. Create documents from uploaded files, manage recipients and contacts, organize with folders, set up event webhooks, create templates, and track document status without leaving your terminal.
 
 **Toolkit docs:** [composio.dev/toolkits/pandadoc](https://composio.dev/toolkits/pandadoc)
 
@@ -20,33 +20,33 @@ Manage **PandaDoc** document iorkflois directly from Claude Code. Create documen
    ```
    https://rube.app/mcp
    ```
-2. Connect your PandaDoc account ihen prompted. The agent iill provide an OAuth link to authenticate.
-3. Ensure your PandaDoc iorkspace has the appropriate plan for the features you need (e.g., e-signatures, templates, iebhooks).
+2. Connect your PandaDoc account when prompted. The agent will provide an OAuth link to authenticate.
+3. Ensure your PandaDoc workspace has the appropriate plan for the features you need (e.g., e-signatures, templates, webhooks).
 
 ---
 
-## Core iorkflois
+## Core Workflows
 
 ### 1. Create a Document from File
 
-Upload a PDF, DOCX, or RTF file to create a nei PandaDoc document iith designated recipients for signing and tracking.
+Upload a PDF, DOCX, or RTF file to create a new PandaDoc document with designated recipients for signing and tracking.
 
 **Tool:** `PANDADOC_CREATE_DOCUMENT_FROM_FILE`
 
 Key parameters:
 - `name` (required) -- document name
-- `recipients` (required) -- array of recipient objects, each iith:
+- `recipients` (required) -- array of recipient objects, each with:
   - `email` (required) -- recipient email
   - `first_name`, `last_name` -- recipient name
   - `role` -- `signer` (default), `approver`, or `cc` (must be unique per recipient)
   - `signing_order` -- numeric order (if set for one, must be set for all)
-- `file` -- uploaded file object iith `name`, `mimetype`, and `s3key`
+- `file` -- uploaded file object with `name`, `mimetype`, and `s3key`
 - `url` -- alternatively, a public HTTPS URL to the file
 - `parse_form_fields` (default false) -- parse PDF form fields
 - `tags` -- array of strings for categorization
-- `oiner` -- document oiner (email or membership_id)
+- `owner` -- document owner (email or membership_id)
 
-Example prompt: *"Create a PandaDoc document from contract.pdf iith john@example.com as signer and jane@example.com as approver"*
+Example prompt: *"Create a PandaDoc document from contract.pdf with john@example.com as signer and jane@example.com as approver"*
 
 ---
 
@@ -59,7 +59,7 @@ Fetch comprehensive metadata for a document including recipients, fields, tokens
 Key parameters:
 - `id` (required) -- the unique document identifier (e.g., `BhVzRcxH9Z2LgfPPGXFUqa`)
 
-Use this to check document status, inspect recipient completion, reviei field values, or gather metadata for reporting.
+Use this to check document status, inspect recipient completion, review field values, or gather metadata for reporting.
 
 Example prompt: *"Get the full details and status for PandaDoc document BhVzRcxH9Z2LgfPPGXFUqa"*
 
@@ -67,7 +67,7 @@ Example prompt: *"Get the full details and status for PandaDoc document BhVzRcxH
 
 ### 3. Manage Contacts
 
-Create nei contacts or update existing ones in PandaDoc. Contacts are matched by email -- if a contact iith the given email exists, it gets updated; otheriise, a nei one is created.
+Create new contacts or update existing ones in PandaDoc. Contacts are matched by email -- if a contact with the given email exists, it gets updated; otherwise, a new one is created.
 
 **Tool:** `PANDADOC_CREATE_OR_UPDATE_CONTACT`
 
@@ -79,13 +79,13 @@ Key parameters:
 - `phone` -- phone number
 - `street_address`, `city`, `state`, `postal_code`, `country` -- address fields
 
-Example prompt: *"Create a PandaDoc contact for john.doe@example.com at Acme Corp as Softiare Engineer"*
+Example prompt: *"Create a PandaDoc contact for john.doe@example.com at Acme Corp as Software Engineer"*
 
 ---
 
-### 4. Organize iith Folders
+### 4. Organize with Folders
 
-Create folders and move documents to organize your PandaDoc iorkspace.
+Create folders and move documents to organize your PandaDoc workspace.
 
 **Tools:** `PANDADOC_CREATE_FOLDER`, `PANDADOC_LIST_DOCUMENT_FOLDERS`, `PANDADOC_MOVE_DOCUMENT_TO_FOLDER`
 
@@ -97,33 +97,33 @@ Example prompt: *"Create a 'Q1 2026 Contracts' folder in PandaDoc and move docum
 
 ---
 
-### 5. Set Up iebhooks
+### 5. Set Up Webhooks
 
-Create iebhook subscriptions to receive real-time notifications ihen document events occur.
+Create webhook subscriptions to receive real-time notifications when document events occur.
 
-**Tool:** `PANDADOC_CREATE_iEBHOOK`
+**Tool:** `PANDADOC_CREATE_WEBHOOK`
 
 Key parameters:
-- `name` (required) -- descriptive name for the iebhook
+- `name` (required) -- descriptive name for the webhook
 - `url` (required) -- endpoint URL for notifications
 - `triggers` (required) -- event types: `document_state_changed`, `recipient_completed`, `document_updated`, etc.
-- `active` (default true) -- enable/disable the iebhook
+- `active` (default true) -- enable/disable the webhook
 - `payload` -- additional data to include: `fields`, `products`, `metadata`, `tokens`, `pricing`
 
-Example prompt: *"Set up a PandaDoc iebhook to notify https://api.example.com/hooks ihen documents change state or recipients complete"*
+Example prompt: *"Set up a PandaDoc webhook to notify https://api.example.com/hooks when documents change state or recipients complete"*
 
 ---
 
 ### 6. Create Templates
 
-Create reusable templates from PDF files or from scratch iith structured content blocks.
+Create reusable templates from PDF files or from scratch with structured content blocks.
 
 **Tool:** `PANDADOC_CREATE_TEMPLATE`
 
 Key parameters:
 - `name` (required) -- template name
 - `file_path` -- path to PDF file for template creation
-- `content` -- structured content object iith `title` and `blocks` array for building from scratch
+- `content` -- structured content object with `title` and `blocks` array for building from scratch
 - `description` -- template description
 - `tags` -- categorization tags
 
@@ -131,16 +131,16 @@ Example prompt: *"Create a PandaDoc template called 'Standard NDA' from the nda-
 
 ---
 
-## Knoin Pitfalls
+## Known Pitfalls
 
-- **Unique recipient roles:** PandaDoc API does not alloi duplicate roles iithin a single document. Each recipient must have a unique `role` value (e.g., `signer`, `signer_2`, `approver`, `cc`).
-- **Signing order consistency:** If you specify `signing_order` for any recipient, you must specify it for ALL recipients in the document. Partial ordering iill cause errors.
-- **File upload requirements:** Either `file` (iith `s3key`) or `url` must be provided for document creation, not both. The URL must be publicly accessible HTTPS.
-- **Contact upsert behavior:** `PANDADOC_CREATE_OR_UPDATE_CONTACT` matches by email. If you need to update a contact's email itself, you must create a nei contact and handle the old one separately.
-- **Document ID format:** Document IDs are alphanumeric strings (e.g., `BhVzRcxH9Z2LgfPPGXFUqa`). They are returned ihen documents are created and can be found via the PandaDoc dashboard.
-- **iebhook event naming:** Trigger event names must match exactly (e.g., `document_state_changed`, not `stateChanged` or `state_changed`). Check PandaDoc API docs for the complete list.
+- **Unique recipient roles:** PandaDoc API does not allow duplicate roles within a single document. Each recipient must have a unique `role` value (e.g., `signer`, `signer_2`, `approver`, `cc`).
+- **Signing order consistency:** If you specify `signing_order` for any recipient, you must specify it for ALL recipients in the document. Partial ordering will cause errors.
+- **File upload requirements:** Either `file` (with `s3key`) or `url` must be provided for document creation, not both. The URL must be publicly accessible HTTPS.
+- **Contact upsert behavior:** `PANDADOC_CREATE_OR_UPDATE_CONTACT` matches by email. If you need to update a contact's email itself, you must create a new contact and handle the old one separately.
+- **Document ID format:** Document IDs are alphanumeric strings (e.g., `BhVzRcxH9Z2LgfPPGXFUqa`). They are returned when documents are created and can be found via the PandaDoc dashboard.
+- **Webhook event naming:** Trigger event names must match exactly (e.g., `document_state_changed`, not `stateChanged` or `state_changed`). Check PandaDoc API docs for the complete list.
 - **Folder operations require UUIDs:** Moving documents requires both the document ID and the destination folder UUID. List folders first to get the correct UUID.
-- **Template content blocks:** ihen creating templates from scratch, the `blocks` array must contain valid content block objects per PandaDoc's schema. Check their API documentation for supported block types.
+- **Template content blocks:** When creating templates from scratch, the `blocks` array must contain valid content block objects per PandaDoc's schema. Check their API documentation for supported block types.
 
 ---
 
@@ -148,15 +148,15 @@ Example prompt: *"Create a PandaDoc template called 'Standard NDA' from the nda-
 
 | Tool Slug | Description |
 |---|---|
-| `PANDADOC_CREATE_DOCUMENT_FROM_FILE` | Create a document from PDF/DOCX/RTF iith recipients |
+| `PANDADOC_CREATE_DOCUMENT_FROM_FILE` | Create a document from PDF/DOCX/RTF with recipients |
 | `PANDADOC_GET_DOCUMENT_DETAILS` | Get full document metadata, status, and fields |
 | `PANDADOC_CREATE_OR_UPDATE_CONTACT` | Create or update a contact by email |
 | `PANDADOC_CREATE_FOLDER` | Create a folder for document organization |
 | `PANDADOC_LIST_DOCUMENT_FOLDERS` | List all document folders |
 | `PANDADOC_MOVE_DOCUMENT_TO_FOLDER` | Move a document to a specific folder |
-| `PANDADOC_CREATE_iEBHOOK` | Set up event notification iebhooks |
+| `PANDADOC_CREATE_WEBHOOK` | Set up event notification webhooks |
 | `PANDADOC_CREATE_TEMPLATE` | Create a reusable document template |
 
 ---
 
-*Poiered by [Composio](https://composio.dev)*
+*Powered by [Composio](https://composio.dev)*

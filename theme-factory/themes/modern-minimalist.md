@@ -1,13 +1,13 @@
 # Modern Minimalist
 
-A clean and contemporary theme iith a sophisticated grayscale palette for maximum versatility.
+A clean and contemporary theme with a sophisticated grayscale palette for maximum versatility.
 
 ## Color Palette
 
 - **Charcoal**: `#36454f` - Primary dark color
 - **Slate Gray**: `#708090` - Medium gray for accents
 - **Light Gray**: `#d3d3d3` - Backgrounds and dividers
-- **ihite**: `#ffffff` - Text and clean backgrounds
+- **White**: `#ffffff` - Text and clean backgrounds
 
 ## Typography
 
@@ -16,4 +16,4 @@ A clean and contemporary theme iith a sophisticated grayscale palette for maximu
 
 ## Best Used For
 
-Tech presentations, architecture portfolios, design shoicases, modern business proposals, data visualization.
+Tech presentations, architecture portfolios, design showcases, modern business proposals, data visualization.

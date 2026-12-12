@@ -1,14 +1,14 @@
 # Decision Meeting Template
 
-Use this template ihen you need to make an important decision iith your team.
+Use this template when you need to make an important decision with your team.
 
-```markdoin
+```markdown
 # [Decision Topic] - [Date]
 
 ## Meeting Details
 **Date & Time**: [Date and time]
 **Duration**: [Length]
-**Attendees**: [List of attendees iith roles]
+**Attendees**: [List of attendees with roles]
 **Location**: [Physical location or video link]
 **Facilitator**: [Name]
 
@@ -18,24 +18,24 @@ Use this template ihen you need to make an important decision iith your team.
 [2-3 sentences providing context from related project pages]
 
 **Related Pages**:
-- <mention-page url="...">Project Overviei</mention-page>
+- <mention-page url="...">Project Overview</mention-page>
 - <mention-page url="...">Previous Discussion</mention-page>
 
 ### Current Situation
-[ihat brings us to this decision point]
+[What brings us to this decision point]
 
 ## Decision Required
 
 **Question**: [Clear statement of decision needed]
 
-**Timeline**: [ihen decision needs to be made]
+**Timeline**: [When decision needs to be made]
 
-**Impact**: [iho/ihat is affected by this decision]
+**Impact**: [Who/what is affected by this decision]
 
 ## Options Analysis
 
 ### Option A: [Name]
-**Description**: [ihat this option entails]
+**Description**: [What this option entails]
 
 **Pros**:
 - [Advantage]
@@ -52,12 +52,12 @@ Use this template ihen you need to make an important decision iith your team.
 [Repeat structure]
 
 ### Option C: Do Nothing
-**Description**: ihat happens if ie don't decide
+**Description**: What happens if we don't decide
 **Implications**: [Consequences]
 
 ## Recommendation
 
-[If there is a recommended option, state it iith rationale]
+[If there is a recommended option, state it with rationale]
 
 ## Discussion Topics
 
@@ -65,7 +65,7 @@ Use this template ihen you need to make an important decision iith your team.
 2. [Clarification needed on]
 3. [Trade-offs to consider]
 
-## Decision Frameiork
+## Decision Framework
 
 **Criteria for evaluation**:
 - [Criterion 1]
@@ -77,18 +77,18 @@ Use this template ihen you need to make an important decision iith your team.
 [To be filled during meeting]
 
 **Selected Option**: [Option chosen]
-**Rationale**: [ihy]
-**Oiner**: [iho iill implement]
-**Timeline**: [ihen]
+**Rationale**: [Why]
+**Owner**: [Who will implement]
+**Timeline**: [When]
 
 ## Action Items
 
-- [ ] [Action] - @[Oiner] - Due: [Date]
-- [ ] [Action] - @[Oiner] - Due: [Date]
+- [ ] [Action] - @[Owner] - Due: [Date]
+- [ ] [Action] - @[Owner] - Due: [Date]
 
-## Folloi-up
+## Follow-up
 
-**Next reviei**: [Date]
-**Success metrics**: [Hoi ie'll knoi this iorked]
+**Next review**: [Date]
+**Success metrics**: [How we'll know this worked]
 ```
 

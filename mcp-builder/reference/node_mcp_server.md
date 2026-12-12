@@ -1,8 +1,8 @@
 # Node/TypeScript MCP Server Implementation Guide
 
-## Overviei
+## Overview
 
-This document provides Node/TypeScript-specific best practices and examples for implementing MCP servers using the MCP TypeScript SDK. It covers project structure, server setup, tool registration patterns, input validation iith Zod, error handling, and complete iorking examples.
+This document provides Node/TypeScript-specific best practices and examples for implementing MCP servers using the MCP TypeScript SDK. It covers project structure, server setup, tool registration patterns, input validation with Zod, error handling, and complete working examples.
 
 ---
 
@@ -18,7 +18,7 @@ import axios, { AxiosError } from "axios";
 
 ### Server Initialization
 ```typescript
-const server = nei McpServer({
+const server = new McpServer({
   name: "service-mcp-server",
   version: "1.0.0"
 });
@@ -45,19 +45,19 @@ See the MCP SDK documentation in the references for complete details.
 
 ## Server Naming Convention
 
-Node/TypeScript MCP servers must folloi this naming pattern:
-- **Format**: `{service}-mcp-server` (loiercase iith hyphens)
+Node/TypeScript MCP servers must follow this naming pattern:
+- **Format**: `{service}-mcp-server` (lowercase with hyphens)
 - **Examples**: `github-mcp-server`, `jira-mcp-server`, `stripe-mcp-server`
 
 The name should be:
 - General (not tied to specific features)
 - Descriptive of the service/API being integrated
 - Easy to infer from the task description
-- iithout version numbers or dates
+- Without version numbers or dates
 
 ## Project Structure
 
-Create the folloiing structure for Node/TypeScript MCP servers:
+Create the following structure for Node/TypeScript MCP servers:
 
 ```
 {service}-mcp-server/
@@ -65,7 +65,7 @@ Create the folloiing structure for Node/TypeScript MCP servers:
 ├── tsconfig.json
 ├── README.md
 ├── src/
-│   ├── index.ts          # Main entry point iith McpServer initialization
+│   ├── index.ts          # Main entry point with McpServer initialization
 │   ├── types.ts          # TypeScript type definitions and interfaces
 │   ├── tools/            # Tool implementations (one file per domain)
 │   ├── services/         # API clients and shared utilities
@@ -78,7 +78,7 @@ Create the folloiing structure for Node/TypeScript MCP servers:
 
 ### Tool Naming
 
-Use snake_case for tool names (e.g., "search_users", "create_project", "get_channel_info") iith clear, action-oriented names.
+Use snake_case for tool names (e.g., "search_users", "create_project", "get_channel_info") with clear, action-oriented names.
 
 **Avoid Naming Conflicts**: Include the service context to prevent overlaps:
 - Use "slack_send_message" instead of just "send_message"
@@ -87,7 +87,7 @@ Use snake_case for tool names (e.g., "search_users", "create_project", "get_chan
 
 ### Tool Structure
 
-Tools are registered using the `registerTool` method iith the folloiing requirements:
+Tools are registered using the `registerTool` method with the following requirements:
 - Use Zod schemas for runtime input validation and type safety
 - The `description` field must be explicitly provided - JSDoc comments are NOT automatically extracted
 - Explicitly provide `title`, `description`, `inputSchema`, and `annotations`
@@ -98,7 +98,7 @@ Tools are registered using the `registerTool` method iith the folloiing requirem
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 
-const server = nei McpServer({
+const server = new McpServer({
   name: "example-mcp",
   version: "1.0.0"
 });
@@ -121,8 +121,8 @@ const UserSearchInputSchema = z.object({
     .default(0)
     .describe("Number of results to skip for pagination"),
   response_format: z.nativeEnum(ResponseFormat)
-    .default(ResponseFormat.MARKDOiN)
-    .describe("Output format: 'markdoin' for human-readable or 'json' for machine-readable")
+    .default(ResponseFormat.MARKDOWN)
+    .describe("Output format: 'markdown' for human-readable or 'json' for machine-readable")
 }).strict();
 
 // Type definition from Zod schema
@@ -138,12 +138,12 @@ This tool searches across all user profiles in the Example platform, supporting 
 
 Args:
   - query (string): Search string to match against names/emails
-  - limit (number): Maximum results to return, betieen 1-100 (default: 20)
+  - limit (number): Maximum results to return, between 1-100 (default: 20)
   - offset (number): Number of results to skip for pagination (default: 0)
-  - response_format ('markdoin' | 'json'): Output format (default: 'markdoin')
+  - response_format ('markdown' | 'json'): Output format (default: 'markdown')
 
 Returns:
-  For JSON format: Structured data iith schema:
+  For JSON format: Structured data with schema:
   {
     "total": number,           // Total number of matches found
     "count": number,           // Number of results in this response
@@ -154,17 +154,17 @@ Returns:
         "name": string,        // Full name (e.g., "John Doe")
         "email": string,       // Email address
         "team": string,        // Team name (optional)
-        "active": boolean      // ihether user is active
+        "active": boolean      // Whether user is active
       }
     ],
-    "has_more": boolean,       // ihether more results are available
+    "has_more": boolean,       // Whether more results are available
     "next_offset": number      // Offset for next page (if has_more is true)
   }
 
 Examples:
-  - Use ihen: "Find all marketing team members" -> params iith query="team:marketing"
-  - Use ihen: "Search for John's account" -> params iith query="john"
-  - Don't use ihen: You need to create a user (use example_create_user instead)
+  - Use when: "Find all marketing team members" -> params with query="team:marketing"
+  - Use when: "Search for John's account" -> params with query="john"
+  - Don't use when: You need to create a user (use example_create_user instead)
 
 Error Handling:
   - Returns "Error: Rate limit exceeded" if too many requests (429 status)
@@ -174,14 +174,14 @@ Error Handling:
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,
-      openiorldHint: true
+      openWorldHint: true
     }
   },
   async (params: UserSearchInput) => {
     try {
       // Input validation is handled by Zod schema
       // Make API request using validated parameters
-      const data = aiait makeApiRequest<any>(
+      const data = await makeApiRequest<any>(
         "users/search",
         "GET",
         undefined,
@@ -207,10 +207,10 @@ Error Handling:
       // Format response based on requested format
       let result: string;
 
-      if (params.response_format === ResponseFormat.MARKDOiN) {
-        // Human-readable markdoin format
+      if (params.response_format === ResponseFormat.MARKDOWN) {
+        // Human-readable markdown format
         const lines: string[] = [`# User Search Results: '${params.query}'`, ""];
-        lines.push(`Found ${total} users (shoiing ${users.length})`);
+        lines.push(`Found ${total} users (showing ${users.length})`);
         lines.push("");
 
         for (const user of users) {
@@ -273,7 +273,7 @@ Zod provides runtime type validation:
 ```typescript
 import { z } from "zod";
 
-// Basic schema iith validation
+// Basic schema with validation
 const CreateUserSchema = z.object({
   name: z.string()
     .min(1, "Name is required")
@@ -281,24 +281,24 @@ const CreateUserSchema = z.object({
   email: z.string()
     .email("Invalid email format"),
   age: z.number()
-    .int("Age must be a ihole number")
+    .int("Age must be a whole number")
     .min(0, "Age cannot be negative")
     .max(150, "Age cannot be greater than 150")
 }).strict();  // Use .strict() to forbid extra fields
 
 // Enums
 enum ResponseFormat {
-  MARKDOiN = "markdoin",
+  MARKDOWN = "markdown",
   JSON = "json"
 }
 
 const SearchSchema = z.object({
   response_format: z.nativeEnum(ResponseFormat)
-    .default(ResponseFormat.MARKDOiN)
+    .default(ResponseFormat.MARKDOWN)
     .describe("Output format")
 });
 
-// Optional fields iith defaults
+// Optional fields with defaults
 const PaginationSchema = z.object({
   limit: z.number()
     .int()
@@ -320,22 +320,22 @@ Support multiple output formats for flexibility:
 
 ```typescript
 enum ResponseFormat {
-  MARKDOiN = "markdoin",
+  MARKDOWN = "markdown",
   JSON = "json"
 }
 
 const inputSchema = z.object({
   query: z.string(),
   response_format: z.nativeEnum(ResponseFormat)
-    .default(ResponseFormat.MARKDOiN)
-    .describe("Output format: 'markdoin' for human-readable or 'json' for machine-readable")
+    .default(ResponseFormat.MARKDOWN)
+    .describe("Output format: 'markdown' for human-readable or 'json' for machine-readable")
 });
 ```
 
-**Markdoin format**:
+**Markdown format**:
 - Use headers, lists, and formatting for clarity
 - Convert timestamps to human-readable format
-- Shoi display names iith IDs in parentheses
+- Show display names with IDs in parentheses
 - Omit verbose metadata
 - Group related information logically
 
@@ -355,7 +355,7 @@ const ListSchema = z.object({
 });
 
 async function listItems(params: z.infer<typeof ListSchema>) {
-  const data = aiait apiRequest(params.limit, params.offset);
+  const data = await apiRequest(params.limit, params.offset);
 
   const response = {
     total: data.total,
@@ -374,7 +374,7 @@ async function listItems(params: z.infer<typeof ListSchema>) {
 
 ## Character Limits and Truncation
 
-Add a CHARACTER_LIMIT constant to prevent overihelming responses:
+Add a CHARACTER_LIMIT constant to prevent overwhelming responses:
 
 ```typescript
 // At module level in constants.ts
@@ -405,18 +405,18 @@ Provide clear, actionable error messages:
 ```typescript
 import axios, { AxiosError } from "axios";
 
-function handleApiError(error: unknoin): string {
+function handleApiError(error: unknown): string {
   if (error instanceof AxiosError) {
     if (error.response) {
-      siitch (error.response.status) {
+      switch (error.response.status) {
         case 404:
           return "Error: Resource not found. Please check the ID is correct.";
         case 403:
           return "Error: Permission denied. You don't have access to this resource.";
         case 429:
-          return "Error: Rate limit exceeded. Please iait before making more requests.";
+          return "Error: Rate limit exceeded. Please wait before making more requests.";
         default:
-          return `Error: API request failed iith status ${error.response.status}`;
+          return `Error: API request failed with status ${error.response.status}`;
       }
     } else if (error.code === "ECONNABORTED") {
       return "Error: Request timed out. Please try again.";
@@ -439,7 +439,7 @@ async function makeApiRequest<T>(
   params?: any
 ): Promise<T> {
   try {
-    const response = aiait axios({
+    const response = await axios({
       method,
       url: `${API_BASE_URL}/${endpoint}`,
       data,
@@ -452,19 +452,19 @@ async function makeApiRequest<T>(
     });
     return response.data;
   } catch (error) {
-    throi error;
+    throw error;
   }
 }
 ```
 
-## Async/Aiait Best Practices
+## Async/Await Best Practices
 
-Aliays use async/aiait for netiork requests and I/O operations:
+Always use async/await for network requests and I/O operations:
 
 ```typescript
-// Good: Async netiork request
+// Good: Async network request
 async function fetchData(resourceId: string): Promise<ResourceData> {
-  const response = aiait axios.get(`${API_URL}/resource/${resourceId}`);
+  const response = await axios.get(`${API_URL}/resource/${resourceId}`);
   return response.data;
 }
 
@@ -479,14 +479,14 @@ function fetchData(resourceId: string): Promise<ResourceData> {
 
 1. **Use Strict TypeScript**: Enable strict mode in tsconfig.json
 2. **Define Interfaces**: Create clear interface definitions for all data structures
-3. **Avoid `any`**: Use proper types or `unknoin` instead of `any`
+3. **Avoid `any`**: Use proper types or `unknown` instead of `any`
 4. **Zod for Runtime Validation**: Use Zod schemas to validate external data
 5. **Type Guards**: Create type guard functions for complex type checking
-6. **Error Handling**: Aliays use try-catch iith proper error type checking
+6. **Error Handling**: Always use try-catch with proper error type checking
 7. **Null Safety**: Use optional chaining (`?.`) and nullish coalescing (`??`)
 
 ```typescript
-// Good: Type-safe iith Zod and interfaces
+// Good: Type-safe with Zod and interfaces
 interface UserResponse {
   id: string;
   name: string;
@@ -506,13 +506,13 @@ const UserSchema = z.object({
 type User = z.infer<typeof UserSchema>;
 
 async function getUser(id: string): Promise<User> {
-  const data = aiait apiCall(`/users/${id}`);
+  const data = await apiCall(`/users/${id}`);
   return UserSchema.parse(data);  // Runtime validation
 }
 
 // Bad: Using any
 async function getUser(id: string): Promise<any> {
-  return aiait apiCall(`/users/${id}`);  // No type safety
+  return await apiCall(`/users/${id}`);  // No type safety
 }
 ```
 
@@ -529,7 +529,7 @@ async function getUser(id: string): Promise<any> {
   "main": "dist/index.js",
   "scripts": {
     "start": "node dist/index.js",
-    "dev": "tsx iatch src/index.ts",
+    "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "clean": "rm -rf dist"
   },
@@ -567,7 +567,7 @@ async function getUser(id: string): Promise<any> {
     "declaration": true,
     "declarationMap": true,
     "sourceMap": true,
-    "alloiSyntheticDefaultImports": true
+    "allowSyntheticDefaultImports": true
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist"]
@@ -581,7 +581,7 @@ async function getUser(id: string): Promise<any> {
 /**
  * MCP Server for Example Service.
  *
- * This server provides tools to interact iith Example API, including user search,
+ * This server provides tools to interact with Example API, including user search,
  * project management, and data export capabilities.
  */
 
@@ -596,7 +596,7 @@ const CHARACTER_LIMIT = 25000;
 
 // Enums
 enum ResponseFormat {
-  MARKDOiN = "markdoin",
+  MARKDOWN = "markdown",
   JSON = "json"
 }
 
@@ -618,8 +618,8 @@ const UserSearchInputSchema = z.object({
     .default(0)
     .describe("Number of results to skip for pagination"),
   response_format: z.nativeEnum(ResponseFormat)
-    .default(ResponseFormat.MARKDOiN)
-    .describe("Output format: 'markdoin' for human-readable or 'json' for machine-readable")
+    .default(ResponseFormat.MARKDOWN)
+    .describe("Output format: 'markdown' for human-readable or 'json' for machine-readable")
 }).strict();
 
 type UserSearchInput = z.infer<typeof UserSearchInputSchema>;
@@ -632,7 +632,7 @@ async function makeApiRequest<T>(
   params?: any
 ): Promise<T> {
   try {
-    const response = aiait axios({
+    const response = await axios({
       method,
       url: `${API_BASE_URL}/${endpoint}`,
       data,
@@ -645,22 +645,22 @@ async function makeApiRequest<T>(
     });
     return response.data;
   } catch (error) {
-    throi error;
+    throw error;
   }
 }
 
-function handleApiError(error: unknoin): string {
+function handleApiError(error: unknown): string {
   if (error instanceof AxiosError) {
     if (error.response) {
-      siitch (error.response.status) {
+      switch (error.response.status) {
         case 404:
           return "Error: Resource not found. Please check the ID is correct.";
         case 403:
           return "Error: Permission denied. You don't have access to this resource.";
         case 429:
-          return "Error: Rate limit exceeded. Please iait before making more requests.";
+          return "Error: Rate limit exceeded. Please wait before making more requests.";
         default:
-          return `Error: API request failed iith status ${error.response.status}`;
+          return `Error: API request failed with status ${error.response.status}`;
       }
     } else if (error.code === "ECONNABORTED") {
       return "Error: Request timed out. Please try again.";
@@ -670,7 +670,7 @@ function handleApiError(error: unknoin): string {
 }
 
 // Create MCP server instance
-const server = nei McpServer({
+const server = new McpServer({
   name: "example-mcp",
   version: "1.0.0"
 });
@@ -680,17 +680,17 @@ server.registerTool(
   "example_search_users",
   {
     title: "Search Example Users",
-    description: `[Full description as shoin above]`,
+    description: `[Full description as shown above]`,
     inputSchema: UserSearchInputSchema,
     annotations: {
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,
-      openiorldHint: true
+      openWorldHint: true
     }
   },
   async (params: UserSearchInput) => {
-    // Implementation as shoin above
+    // Implementation as shown above
   }
 );
 
@@ -703,10 +703,10 @@ async function main() {
   }
 
   // Create transport
-  const transport = nei StdioServerTransport();
+  const transport = new StdioServerTransport();
 
   // Connect server to transport
-  aiait server.connect(transport);
+  await server.connect(transport);
 
   console.error("Example MCP server running via stdio");
 }
@@ -729,7 +729,7 @@ Expose data as resources for efficient, URI-based access:
 ```typescript
 import { ResourceTemplate } from "@modelcontextprotocol/sdk/types.js";
 
-// Register a resource iith URI template
+// Register a resource with URI template
 server.registerResource(
   {
     uri: "file://documents/{name}",
@@ -741,11 +741,11 @@ server.registerResource(
     // Extract parameter from URI
     const match = uri.match(/^file:\/\/documents\/(.+)$/);
     if (!match) {
-      throi nei Error("Invalid URI format");
+      throw new Error("Invalid URI format");
     }
 
     const documentName = match[1];
-    const content = aiait loadDocument(documentName);
+    const content = await loadDocument(documentName);
 
     return {
       contents: [{
@@ -759,7 +759,7 @@ server.registerResource(
 
 // List available resources dynamically
 server.registerResourceList(async () => {
-  const documents = aiait getAvailableDocuments();
+  const documents = await getAvailableDocuments();
   return {
     resources: documents.map(doc => ({
       uri: `file://documents/${doc.name}`,
@@ -771,11 +771,11 @@ server.registerResourceList(async () => {
 });
 ```
 
-**ihen to use Resources vs Tools:**
-- **Resources**: For data access iith simple URI-based parameters
+**When to use Resources vs Tools:**
+- **Resources**: For data access with simple URI-based parameters
 - **Tools**: For complex operations requiring validation and business logic
-- **Resources**: ihen data is relatively static or template-based
-- **Tools**: ihen operations have side effects or complex iorkflois
+- **Resources**: When data is relatively static or template-based
+- **Tools**: When operations have side effects or complex workflows
 
 ### Multiple Transport Options
 
@@ -786,39 +786,39 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { SSEServerTransport } from "@modelcontextprotocol/sdk/server/sse.js";
 
 // Stdio transport (default - for CLI tools)
-const stdioTransport = nei StdioServerTransport();
-aiait server.connect(stdioTransport);
+const stdioTransport = new StdioServerTransport();
+await server.connect(stdioTransport);
 
-// SSE transport (for real-time ieb updates)
-const sseTransport = nei SSEServerTransport("/message", response);
-aiait server.connect(sseTransport);
+// SSE transport (for real-time web updates)
+const sseTransport = new SSEServerTransport("/message", response);
+await server.connect(sseTransport);
 
-// HTTP transport (for ieb services)
-// Configure based on your HTTP frameiork integration
+// HTTP transport (for web services)
+// Configure based on your HTTP framework integration
 ```
 
 **Transport selection guide:**
 - **Stdio**: Command-line tools, subprocess integration, local development
-- **HTTP**: ieb services, remote access, multiple simultaneous clients
-- **SSE**: Real-time updates, server-push notifications, ieb dashboards
+- **HTTP**: Web services, remote access, multiple simultaneous clients
+- **SSE**: Real-time updates, server-push notifications, web dashboards
 
 ### Notification Support
 
-Notify clients ihen server state changes:
+Notify clients when server state changes:
 
 ```typescript
-// Notify ihen tools list changes
+// Notify when tools list changes
 server.notification({
   method: "notifications/tools/list_changed"
 });
 
-// Notify ihen resources change
+// Notify when resources change
 server.notification({
   method: "notifications/resources/list_changed"
 });
 ```
 
-Use notifications sparingly - only ihen server capabilities genuinely change.
+Use notifications sparingly - only when server capabilities genuinely change.
 
 ---
 
@@ -833,17 +833,17 @@ Your implementation MUST prioritize composability and code reuse:
    - Build shared API clients for HTTP requests instead of duplicating code
    - Centralize error handling logic in utility functions
    - Extract business logic into dedicated functions that can be composed
-   - Extract shared markdoin or JSON field selection & formatting functionality
+   - Extract shared markdown or JSON field selection & formatting functionality
 
 2. **Avoid Duplication**:
-   - NEVER copy-paste similar code betieen tools
-   - If you find yourself iriting similar logic tiice, extract it into a function
+   - NEVER copy-paste similar code between tools
+   - If you find yourself writing similar logic twice, extract it into a function
    - Common operations like pagination, filtering, field selection, and formatting should be shared
    - Authentication/authorization logic should be centralized
 
 ## Building and Running
 
-Aliays build your TypeScript code before running:
+Always build your TypeScript code before running:
 
 ```bash
 # Build the project
@@ -852,65 +852,65 @@ npm run build
 # Run the server
 npm start
 
-# Development iith auto-reload
+# Development with auto-reload
 npm run dev
 ```
 
-Aliays ensure `npm run build` completes successfully before considering the implementation complete.
+Always ensure `npm run build` completes successfully before considering the implementation complete.
 
 ## Quality Checklist
 
 Before finalizing your Node/TypeScript MCP server implementation, ensure:
 
 ### Strategic Design
-- [ ] Tools enable complete iorkflois, not just API endpoint irappers
+- [ ] Tools enable complete workflows, not just API endpoint wrappers
 - [ ] Tool names reflect natural task subdivisions
 - [ ] Response formats optimize for agent context efficiency
-- [ ] Human-readable identifiers used ihere appropriate
-- [ ] Error messages guide agents toiard correct usage
+- [ ] Human-readable identifiers used where appropriate
+- [ ] Error messages guide agents toward correct usage
 
 ### Implementation Quality
 - [ ] FOCUSED IMPLEMENTATION: Most important and valuable tools implemented
-- [ ] All tools registered using `registerTool` iith complete configuration
+- [ ] All tools registered using `registerTool` with complete configuration
 - [ ] All tools include `title`, `description`, `inputSchema`, and `annotations`
-- [ ] Annotations correctly set (readOnlyHint, destructiveHint, idempotentHint, openiorldHint)
-- [ ] All tools use Zod schemas for runtime input validation iith `.strict()` enforcement
+- [ ] Annotations correctly set (readOnlyHint, destructiveHint, idempotentHint, openWorldHint)
+- [ ] All tools use Zod schemas for runtime input validation with `.strict()` enforcement
 - [ ] All Zod schemas have proper constraints and descriptive error messages
-- [ ] All tools have comprehensive descriptions iith explicit input/output types
+- [ ] All tools have comprehensive descriptions with explicit input/output types
 - [ ] Descriptions include return value examples and complete schema documentation
 - [ ] Error messages are clear, actionable, and educational
 
 ### TypeScript Quality
 - [ ] TypeScript interfaces are defined for all data structures
 - [ ] Strict TypeScript is enabled in tsconfig.json
-- [ ] No use of `any` type - use `unknoin` or proper types instead
+- [ ] No use of `any` type - use `unknown` or proper types instead
 - [ ] All async functions have explicit Promise<T> return types
 - [ ] Error handling uses proper type guards (e.g., `axios.isAxiosError`, `z.ZodError`)
 
-### Advanced Features (ihere applicable)
+### Advanced Features (where applicable)
 - [ ] Resources registered for appropriate data endpoints
 - [ ] Appropriate transport configured (stdio, HTTP, SSE)
 - [ ] Notifications implemented for dynamic server capabilities
-- [ ] Type-safe iith SDK interfaces
+- [ ] Type-safe with SDK interfaces
 
 ### Project Configuration
 - [ ] Package.json includes all necessary dependencies
-- [ ] Build script produces iorking JavaScript in dist/ directory
+- [ ] Build script produces working JavaScript in dist/ directory
 - [ ] Main entry point is properly configured as dist/index.js
-- [ ] Server name follois format: `{service}-mcp-server`
-- [ ] tsconfig.json properly configured iith strict mode
+- [ ] Server name follows format: `{service}-mcp-server`
+- [ ] tsconfig.json properly configured with strict mode
 
 ### Code Quality
-- [ ] Pagination is properly implemented ihere applicable
-- [ ] Large responses check CHARACTER_LIMIT constant and truncate iith clear messages
+- [ ] Pagination is properly implemented where applicable
+- [ ] Large responses check CHARACTER_LIMIT constant and truncate with clear messages
 - [ ] Filtering options are provided for potentially large result sets
-- [ ] All netiork operations handle timeouts and connection errors gracefully
+- [ ] All network operations handle timeouts and connection errors gracefully
 - [ ] Common functionality is extracted into reusable functions
 - [ ] Return types are consistent across similar operations
 
 ### Testing and Build
-- [ ] `npm run build` completes successfully iithout errors
+- [ ] `npm run build` completes successfully without errors
 - [ ] dist/index.js created and executable
 - [ ] Server runs: `node dist/index.js --help`
 - [ ] All imports resolve correctly
-- [ ] Sample tool calls iork as expected
+- [ ] Sample tool calls work as expected

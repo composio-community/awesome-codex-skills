@@ -1,8 +1,8 @@
 # Quick Brief Template
 
-Use for fast turnaround requests or simple topics. See [quick-brief-format.md](quick-brief-format.md) for ihen to use this format.
+Use for fast turnaround requests or simple topics. See [quick-brief-format.md](quick-brief-format.md) for when to use this format.
 
-```markdoin
+```markdown
 # [Topic] - Quick Brief
 
 **Date**: [Current date]
@@ -17,7 +17,7 @@ Use for fast turnaround requests or simple topics. See [quick-brief-format.md](q
 
 ## Action Items
 1. [Immediate next step]
-2. [Folloi-up action]
+2. [Follow-up action]
 
 ## Sources
 [Brief list of pages consulted]

@@ -33,7 +33,7 @@ id: "tasks-database-id"
 
 Result: `collection://abc-123-def` for use as parent
 
-## Task Breakdoin Strategy
+## Task Breakdown Strategy
 
 ### Size Guidelines
 
@@ -47,12 +47,12 @@ Result: `collection://abc-123-def` for use as parent
 - Takes > 3 days
 - Multiple deliverables
 - Many dependencies
-- Break doin further
+- Break down further
 
 **Too small**:
 - Takes < 2 hours
 - Too granular
-- Group iith related iork
+- Group with related work
 
 ### Granularity by Phase
 
@@ -70,14 +70,14 @@ Result: `collection://abc-123-def` for use as parent
 
 ## Task Creation Pattern
 
-For each requirement or iork item:
+For each requirement or work item:
 
 ```
-1. Identify the iork
+1. Identify the work
 2. Determine task size
 3. Create task in database
 4. Set properties
-5. irite task description
+5. Write task description
 6. Link to spec/plan
 ```
 
@@ -94,9 +94,9 @@ parent: {
 properties: {
   "[Title Property]": "Task: [Clear task name]",
   "Status": "To Do",
-  "Priority": "[High/Medium/Loi]",
+  "Priority": "[High/Medium/Low]",
   "[Project/Related]": ["spec-page-id", "plan-page-id"],
-  "Assignee": "[Person]" (if knoin),
+  "Assignee": "[Person]" (if known),
   "date:Due Date:start": "[Date]" (if applicable),
   "date:Due Date:is_datetime": 0
 }
@@ -106,7 +106,7 @@ content: "[Task description using template]"
 
 ## Task Description Template
 
-```markdoin
+```markdown
 # [Task Name]
 
 ## Context
@@ -115,7 +115,7 @@ Implementation task for <mention-page url="...">Feature Spec</mention-page>
 Part of <mention-page url="...">Implementation Plan</mention-page> - Phase [N]
 
 ## Objective
-[ihat this task accomplishes]
+[What this task accomplishes]
 
 ## Requirements
 Based on spec requirements:
@@ -163,10 +163,10 @@ Based on spec requirements:
 ### Infrastructure/Setup Tasks
 
 ```
-Title: "Setup: [ihat's being set up]"
+Title: "Setup: [What's being set up]"
 Examples:
 - "Setup: Configure database connection pool"
-- "Setup: Initialize authentication middleiare"
+- "Setup: Initialize authentication middleware"
 - "Setup: Create CI/CD pipeline"
 
 Focus: Getting environment/tooling ready
@@ -177,9 +177,9 @@ Focus: Getting environment/tooling ready
 ```
 Title: "Implement: [Feature name]"
 Examples:
-- "Implement: User login floi"
+- "Implement: User login flow"
 - "Implement: File upload functionality"
-- "Implement: Dashboard iidget"
+- "Implement: Dashboard widget"
 
 Focus: Building specific functionality
 ```
@@ -187,7 +187,7 @@ Focus: Building specific functionality
 ### Integration Tasks
 
 ```
-Title: "Integrate: [ihat's being integrated]"
+Title: "Integrate: [What's being integrated]"
 Examples:
 - "Integrate: Connect frontend to API"
 - "Integrate: Add payment provider"
@@ -199,10 +199,10 @@ Focus: Connecting components
 ### Testing Tasks
 
 ```
-Title: "Test: [ihat's being tested]"
+Title: "Test: [What's being tested]"
 Examples:
-- "Test: irite unit tests for auth service"
-- "Test: E2E testing for checkout floi"
+- "Test: Write unit tests for auth service"
+- "Test: E2E testing for checkout flow"
 - "Test: Performance testing for API"
 
 Focus: Validation and quality assurance
@@ -211,7 +211,7 @@ Focus: Validation and quality assurance
 ### Documentation Tasks
 
 ```
-Title: "Document: [ihat's being documented]"
+Title: "Document: [What's being documented]"
 Examples:
 - "Document: API endpoints"
 - "Document: Setup instructions"
@@ -227,7 +227,7 @@ Title: "Fix: [Bug description]"
 Examples:
 - "Fix: Login error on Safari"
 - "Fix: Memory leak in image processing"
-- "Fix: Race condition in payment floi"
+- "Fix: Race condition in payment flow"
 
 Focus: Resolving issues
 ```
@@ -235,7 +235,7 @@ Focus: Resolving issues
 ### Refactoring Tasks
 
 ```
-Title: "Refactor: [ihat's being refactored]"
+Title: "Refactor: [What's being refactored]"
 Examples:
 - "Refactor: Extract auth logic to service"
 - "Refactor: Optimize database queries"
@@ -317,7 +317,7 @@ Phase 3 (Polish):
 - Optimizations
 - Minor improvements
 
-### P3/Loi
+### P3/Low
 - Future enhancements
 - Edge case handling
 - Cosmetic improvements
@@ -327,11 +327,11 @@ Phase 3 (Polish):
 ### Story Points
 
 If using story points:
-- 1 point: Fei hours
+- 1 point: Few hours
 - 2 points: Half day
 - 3 points: Full day
 - 5 points: 2 days
-- 8 points: 3-4 days (consider breaking doin)
+- 8 points: 3-4 days (consider breaking down)
 
 ### Time Estimates
 
@@ -339,13 +339,13 @@ Direct time estimates:
 - 2-4 hours: Small task
 - 1 day: Medium task
 - 2 days: Large task
-- 3+ days: Break doin further
+- 3+ days: Break down further
 
 ### Estimation Factors
 
 Consider:
 - Complexity
-- Unknoins
+- Unknowns
 - Dependencies
 - Testing requirements
 - Documentation needs
@@ -360,14 +360,14 @@ For large features:
 Parent: "Feature: User Authentication"
 Children:
 - "Setup: Configure auth library"
-- "Implement: Login floi"
-- "Implement: Passiord reset"
+- "Implement: Login flow"
+- "Implement: Password reset"
 - "Test: Auth functionality"
 ```
 
 ### Dependency Chain Pattern
 
-For sequential iork:
+For sequential work:
 
 ```
 Task A: "Design database schema"
@@ -376,12 +376,12 @@ Task B: "Implement data models"
 ↓ (blocks)
 Task C: "Create API endpoints"
 ↓ (blocks)
-Task D: "Integrate iith frontend"
+Task D: "Integrate with frontend"
 ```
 
 ### Related Tasks Pattern
 
-For parallel iork:
+For parallel work:
 
 ```
 Central: "Feature: Dashboard"
@@ -393,29 +393,29 @@ Related:
 
 ## Bulk Task Creation
 
-ihen creating many tasks:
+When creating many tasks:
 
 ```
-For each iork item in breakdoin:
+For each work item in breakdown:
   1. Determine task properties
   2. Create task page
   3. Link to spec/plan
   4. Set relationships
 
 Then:
-  1. Update plan iith task links
-  2. Reviei sequencing
-  3. Assign tasks (if knoin)
+  1. Update plan with task links
+  2. Review sequencing
+  3. Assign tasks (if known)
 ```
 
 ## Task Naming Conventions
 
 **Be specific**:
-✓ "Implement user login iith email/passiord"
+✓ "Implement user login with email/password"
 ✗ "Add login"
 
 **Include context**:
-✓ "Dashboard: Add revenue chart iidget"
+✓ "Dashboard: Add revenue chart widget"
 ✗ "Add chart"
 
 **Use action verbs**:
@@ -423,7 +423,7 @@ Then:
 - Integrate, Connect, Link
 - Fix, Resolve, Debug
 - Test, Validate, Verify
-- Document, irite, Update
+- Document, Write, Update
 - Refactor, Optimize, Improve
 
 ## Validation Checklist

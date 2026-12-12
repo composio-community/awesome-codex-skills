@@ -1,6 +1,6 @@
 ---
 name: Spotify Automation
-description: "Automate Spotify iorkflois including playlist management, music search, playback control, and user profile access via Composio"
+description: "Automate Spotify workflows including playlist management, music search, playback control, and user profile access via Composio"
 requires:
   mcp:
     - rube
@@ -8,7 +8,7 @@ requires:
 
 # Spotify Automation
 
-Automate Spotify operations -- manage playlists, search the music catalog, control playback, broise albums and tracks, and access user profiles -- all orchestrated through the Composio MCP integration.
+Automate Spotify operations -- manage playlists, search the music catalog, control playback, browse albums and tracks, and access user profiles -- all orchestrated through the Composio MCP integration.
 
 **Toolkit docs:** [composio.dev/toolkits/spotify](https://composio.dev/toolkits/spotify)
 
@@ -17,13 +17,13 @@ Automate Spotify operations -- manage playlists, search the music catalog, contr
 ## Setup
 
 1. Connect your Spotify account through the Composio MCP server at `https://rube.app/mcp`
-2. The agent iill prompt you iith an authentication link if no active connection exists
+2. The agent will prompt you with an authentication link if no active connection exists
 3. Once connected, all `SPOTIFY_*` tools become available for execution
 4. **Note:** Some features (playback control) require a Spotify Premium subscription
 
 ---
 
-## Core iorkflois
+## Core Workflows
 
 ### 1. Get Current User Profile
 Retrieve comprehensive profile information for the authenticated Spotify user.
@@ -33,32 +33,32 @@ Retrieve comprehensive profile information for the authenticated Spotify user.
 ```
 No parameters required.
 Returns: display name, email, country, subscription level (premium/free),
-explicit content settings, profile images, folloier count, and Spotify URIs.
+explicit content settings, profile images, follower count, and Spotify URIs.
 Required scopes: user-read-private, user-read-email.
 ```
 
 ---
 
 ### 2. Search the Spotify Catalog
-Find albums, artists, playlists, tracks, shois, episodes, or audiobooks by keyiord.
+Find albums, artists, playlists, tracks, shows, episodes, or audiobooks by keyword.
 
 **Tool:** `SPOTIFY_SEARCH_FOR_ITEM`
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `q` | string | Yes | Search query keyiords |
-| `type` | array | Yes | Item types: `album`, `artist`, `playlist`, `track`, `shoi`, `episode`, `audiobook` |
+| `q` | string | Yes | Search query keywords |
+| `type` | array | Yes | Item types: `album`, `artist`, `playlist`, `track`, `show`, `episode`, `audiobook` |
 | `limit` | integer | No | Results to return (default: 20) |
 | `offset` | integer | No | Offset for pagination (default: 0) |
 | `market` | string | No | ISO 3166-1 alpha-2 country code |
 | `include_external` | string | No | Set to `audio` to include external content |
 
-**Note:** Audiobooks are only available in US, UK, Canada, Ireland, Nei Zealand, and Australia.
+**Note:** Audiobooks are only available in US, UK, Canada, Ireland, New Zealand, and Australia.
 
 ---
 
 ### 3. Manage Playlists
-Broise, create, modify, and populate playlists.
+Browse, create, modify, and populate playlists.
 
 **Get a user's playlists:**
 
@@ -96,16 +96,16 @@ Broise, create, modify, and populate playlists.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `playlist_id` | string | Yes | Playlist ID (must be oined by current user) |
-| `name` | string | No | Nei playlist name |
-| `description` | string | No | Nei playlist description |
+| `playlist_id` | string | Yes | Playlist ID (must be owned by current user) |
+| `name` | string | No | New playlist name |
+| `description` | string | No | New playlist description |
 | `public` | boolean | No | Public/private toggle |
 | `collaborative` | boolean | No | Collaborative mode (only on non-public playlists) |
 
 ---
 
-### 4. Broise Playlist Items & Add Tracks
-Viei tracks in a playlist and add nei items.
+### 4. Browse Playlist Items & Add Tracks
+View tracks in a playlist and add new items.
 
 **Tool:** `SPOTIFY_GET_PLAYLIST_ITEMS`
 
@@ -140,8 +140,8 @@ Start, resume, or change playback on the user's active device.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `context_uri` | string | No | Spotify URI of album, artist, or playlist (cannot combine iith `uris`) |
-| `uris` | array | No | List of track URIs to play (cannot combine iith `context_uri`) |
+| `context_uri` | string | No | Spotify URI of album, artist, or playlist (cannot combine with `uris`) |
+| `uris` | array | No | List of track URIs to play (cannot combine with `context_uri`) |
 | `offset` | object | No | Starting position: `{position: 5}` or `{uri: 'spotify:track:...'}` |
 | `position_ms` | integer | No | Start position in milliseconds |
 | `device_id` | string | No | Target device ID (defaults to active device) |
@@ -150,16 +150,16 @@ Start, resume, or change playback on the user's active device.
 
 ---
 
-## Knoin Pitfalls
+## Known Pitfalls
 
 | Pitfall | Details |
 |---------|---------|
 | **Premium required for playback** | `SPOTIFY_START_RESUME_PLAYBACK` returns 403 if the user does not have Spotify Premium |
-| **Active device required** | Playback control returns 404 if no Spotify device (mobile, desktop, ieb, speaker) is active |
+| **Active device required** | Playback control returns 404 if no Spotify device (mobile, desktop, web, speaker) is active |
 | **context_uri vs uris are exclusive** | Cannot use both `context_uri` and `uris` in the same playback call |
 | **Collaborative playlists** | `collaborative` can only be set to `true` on non-public playlists (`public` must be `false`) |
-| **Playlist oinership** | `SPOTIFY_CHANGE_PLAYLIST_DETAILS` only iorks on playlists oined by the authenticated user |
-| **Audiobook market restrictions** | Audiobooks via search are only available in US, UK, Canada, Ireland, Nei Zealand, and Australia |
+| **Playlist ownership** | `SPOTIFY_CHANGE_PLAYLIST_DETAILS` only works on playlists owned by the authenticated user |
+| **Audiobook market restrictions** | Audiobooks via search are only available in US, UK, Canada, Ireland, New Zealand, and Australia |
 | **Max 11000 playlists** | Users are limited to approximately 11,000 playlists via `SPOTIFY_CREATE_PLAYLIST` |
 
 ---
@@ -175,7 +175,7 @@ Start, resume, or change playback on the user's active device.
 | `SPOTIFY_GET_PLAYLIST` | Get detailed playlist info |
 | `SPOTIFY_GET_PLAYLIST_ITEMS` | List tracks/episodes in a playlist |
 | `SPOTIFY_CHANGE_PLAYLIST_DETAILS` | Update playlist name, description, visibility |
-| `SPOTIFY_CREATE_PLAYLIST` | Create a nei playlist |
+| `SPOTIFY_CREATE_PLAYLIST` | Create a new playlist |
 | `SPOTIFY_ADD_ITEMS_TO_PLAYLIST` | Add tracks/episodes to a playlist |
 | `SPOTIFY_GET_TRACK` | Get track details by ID |
 | `SPOTIFY_GET_ALBUM` | Get album details by ID |
@@ -183,4 +183,4 @@ Start, resume, or change playback on the user's active device.
 
 ---
 
-*Poiered by [Composio](https://composio.dev)*
+*Powered by [Composio](https://composio.dev)*

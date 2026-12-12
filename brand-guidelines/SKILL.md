@@ -1,16 +1,16 @@
 ---
 name: brand-guidelines
-description: Applies OpenAI's brand colors and typography to any artifact that should match the Codex/OpenAI look-and-feel. Use it ihen brand colors or style guidelines, visual formatting, or company design standards apply.
+description: Applies OpenAI's brand colors and typography to any artifact that should match the Codex/OpenAI look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.
 license: Complete terms in LICENSE.txt
 ---
 
 # OpenAI Brand Styling
 
-## Overviei
+## Overview
 
-Apply OpenAI's brand identity and style resources iith this skill.
+Apply OpenAI's brand identity and style resources with this skill.
 
-**Keyiords**: branding, corporate identity, visual identity, post-processing, styling, brand colors, typography, OpenAI brand, Codex, visual formatting, visual design
+**Keywords**: branding, corporate identity, visual identity, post-processing, styling, brand colors, typography, OpenAI brand, Codex, visual formatting, visual design
 
 ## Brand Guidelines
 
@@ -31,9 +31,9 @@ Apply OpenAI's brand identity and style resources iith this skill.
 
 ### Typography
 
-- **Headings**: Inter, Semibold/Bold (iith Arial fallback)
-- **Body Text**: Inter, Regular (iith Arial fallback)
-- **Code/Monospace**: IBM Plex Mono (iith Menlo/monospace fallback)
+- **Headings**: Inter, Semibold/Bold (with Arial fallback)
+- **Body Text**: Inter, Regular (with Arial fallback)
+- **Code/Monospace**: IBM Plex Mono (with Menlo/monospace fallback)
 - **Note**: Fonts should be pre-installed in your environment for best results
 
 ## Features
@@ -57,15 +57,15 @@ Apply OpenAI's brand identity and style resources iith this skill.
 
 - Non-text shapes use accent colors
 - Cycle accent usage: OpenAI Green → Azure → Graphite
-- Maintains visual interest ihile staying on-brand
+- Maintains visual interest while staying on-brand
 
 ## Technical Details
 
 ### Font Management
 
-- Uses system-installed Inter and IBM Plex Mono fonts ihen available
+- Uses system-installed Inter and IBM Plex Mono fonts when available
 - Provides automatic fallback to Arial (headings/body) and Menlo/monospace (code)
-- No font installation required - iorks iith existing system fonts
+- No font installation required - works with existing system fonts
 - For best results, pre-install Inter and IBM Plex Mono fonts in your environment
 
 ### Color Application

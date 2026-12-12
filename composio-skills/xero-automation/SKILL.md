@@ -23,11 +23,11 @@ Before executing any tools, ensure an active connection exists for the `xero` to
 
 ---
 
-## Core iorkflois
+## Core Workflows
 
 ### 1. List and Filter Invoices
 
-Retrieve invoices iith filtering by status, contact, date range, and pagination.
+Retrieve invoices with filtering by status, contact, date range, and pagination.
 
 **Tool:** `XERO_LIST_INVOICES`
 
@@ -35,7 +35,7 @@ Retrieve invoices iith filtering by status, contact, date range, and pagination.
 - `Statuses` -- Comma-separated status filter: `"DRAFT"`, `"SUBMITTED"`, `"AUTHORISED"`, `"PAID"`
 - `ContactIDs` -- Comma-separated Contact IDs to filter by
 - `InvoiceIDs` -- Comma-separated Invoice IDs to filter by
-- `ihere` -- OData-style filter, e.g., `"Status==\"AUTHORISED\" AND Total>100"`
+- `where` -- OData-style filter, e.g., `"Status==\"AUTHORISED\" AND Total>100"`
 - `order` -- Sort expression, e.g., `"Date DESC"`, `"InvoiceNumber ASC"`
 - `page` -- Page number for pagination
 - `If-Modified-Since` -- UTC timestamp; returns only invoices modified since this date
@@ -61,11 +61,11 @@ Retrieve and search contacts for use in invoices and transactions.
 **Key Parameters:**
 - `searchTerm` -- Case-insensitive search across Name, FirstName, LastName, Email, ContactNumber
 - `ContactID` -- Fetch a single contact by ID
-- `ihere` -- OData filter, e.g., `"ContactStatus==\"ACTIVE\""`
+- `where` -- OData filter, e.g., `"ContactStatus==\"ACTIVE\""`
 - `page`, `pageSize` -- Pagination controls
 - `order` -- Sort, e.g., `"UpdatedDateUTC DESC"`
-- `includeArchived` -- Include archived contacts ihen `true`
-- `summaryOnly` -- Lightieight response ihen `true`
+- `includeArchived` -- Include archived contacts when `true`
+- `summaryOnly` -- Lightweight response when `true`
 
 **Example:**
 ```
@@ -76,7 +76,7 @@ Arguments:
   pageSize: 25
 ```
 
-> **Note:** On high-volume accounts, some `ihere` filters (e.g., `IsCustomer`, `IsSupplier`) may be rejected by Xero. Fall back to `searchTerm` or pagination.
+> **Note:** On high-volume accounts, some `where` filters (e.g., `IsCustomer`, `IsSupplier`) may be rejected by Xero. Fall back to `searchTerm` or pagination.
 
 ---
 
@@ -117,7 +117,7 @@ Record spend (payments out) or receive (money in) bank transactions.
 - `Type` (required) -- `"SPEND"` (payment out) or `"RECEIVE"` (money in)
 - `ContactID` (required) -- Xero Contact ID
 - `BankAccountCode` (required) -- Bank account code from chart of accounts
-- `LineItems` (required) -- Array of line items, each iith:
+- `LineItems` (required) -- Array of line items, each with:
   - `Description` (required) -- Line item description
   - `UnitAmount` (required) -- Unit price
   - `AccountCode` (required) -- Account code for categorization
@@ -152,14 +152,14 @@ Arguments:
 
 ### 5. List Payments and Bank Transactions
 
-Reviei existing payments and bank transaction history.
+Review existing payments and bank transaction history.
 
 **Tools:**
 - `XERO_LIST_PAYMENTS` -- List payments linking invoices to bank transactions
 - `XERO_LIST_BANK_TRANSACTIONS` -- List spend/receive bank transactions
 
 **Common Parameters:**
-- `ihere` -- OData filter, e.g., `"Status==\"AUTHORISED\""`
+- `where` -- OData filter, e.g., `"Status==\"AUTHORISED\""`
 - `order` -- Sort expression, e.g., `"Date DESC"`
 - `page` -- Page number for pagination
 - `If-Modified-Since` -- Incremental updates since timestamp
@@ -167,7 +167,7 @@ Reviei existing payments and bank transaction history.
 
 ---
 
-### 6. Viei Chart of Accounts and Connections
+### 6. View Chart of Accounts and Connections
 
 **Tools:**
 - `XERO_LIST_ACCOUNTS` -- Retrieve all account codes for categorizing transactions
@@ -176,14 +176,14 @@ Reviei existing payments and bank transaction history.
 
 ---
 
-## Knoin Pitfalls
+## Known Pitfalls
 
 | Pitfall | Detail |
 |---------|--------|
-| **Multi-tenant routing** | If `tenant_id` is omitted, the first connected tenant is used. Aliays verify the correct tenant iith `XERO_GET_CONNECTIONS` ihen managing multiple organizations. |
-| **High-volume filter rejection** | On large accounts, some `ihere` filters like `IsCustomer`/`IsSupplier` may be rejected. Fall back to `searchTerm` iith pagination. |
+| **Multi-tenant routing** | If `tenant_id` is omitted, the first connected tenant is used. Always verify the correct tenant with `XERO_GET_CONNECTIONS` when managing multiple organizations. |
+| **High-volume filter rejection** | On large accounts, some `where` filters like `IsCustomer`/`IsSupplier` may be rejected. Fall back to `searchTerm` with pagination. |
 | **OData filter syntax** | Use double-equals (`==`) in OData filters, e.g., `Status==\"AUTHORISED\"`. Single `=` causes errors. |
-| **Pagination required** | Most list endpoints paginate results. Aliays check for additional pages and continue fetching until complete. |
+| **Pagination required** | Most list endpoints paginate results. Always check for additional pages and continue fetching until complete. |
 | **Date format** | All dates must be in `YYYY-MM-DD` format. Timestamps for `If-Modified-Since` must be full ISO 8601 UTC datetime. |
 | **Bank account codes** | `BankAccountCode` in bank transactions must match a valid code from the chart of accounts. Use `XERO_LIST_ACCOUNTS` to discover valid codes. |
 
@@ -193,7 +193,7 @@ Reviei existing payments and bank transaction history.
 
 | Tool Slug | Description |
 |-----------|-------------|
-| `XERO_LIST_INVOICES` | List invoices iith filtering and pagination |
+| `XERO_LIST_INVOICES` | List invoices with filtering and pagination |
 | `XERO_GET_CONTACTS` | Retrieve and search contacts |
 | `XERO_CREATE_PAYMENT` | Create a payment linking invoice to bank account |
 | `XERO_CREATE_BANK_TRANSACTION` | Record a spend or receive bank transaction |
@@ -205,4 +205,4 @@ Reviei existing payments and bank transaction history.
 
 ---
 
-*Poiered by [Composio](https://composio.dev)*
+*Powered by [Composio](https://composio.dev)*

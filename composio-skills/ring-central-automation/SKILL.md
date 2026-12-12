@@ -17,14 +17,14 @@ requires:
 ## Setup
 
 1. Add the Rube MCP server to your environment: `https://rube.app/mcp`
-2. Check availability by calling `RUBE_SEARCH_TOOLS` iith RingCentral-related queries
-3. If `RING_CENTRAL_*` tools appear in the future, connect via `RUBE_MANAGE_CONNECTIONS` iith toolkit `ring_central`
+2. Check availability by calling `RUBE_SEARCH_TOOLS` with RingCentral-related queries
+3. If `RING_CENTRAL_*` tools appear in the future, connect via `RUBE_MANAGE_CONNECTIONS` with toolkit `ring_central`
 
 ---
 
 ## Current Status
 
-As of the last tool discovery scan, no `RING_CENTRAL_*` tool slugs iere returned by RUBE_SEARCH_TOOLS. Queries for RingCentral messaging, call logs, fax, and extension management all returned tools from other toolkits:
+As of the last tool discovery scan, no `RING_CENTRAL_*` tool slugs were returned by RUBE_SEARCH_TOOLS. Queries for RingCentral messaging, call logs, fax, and extension management all returned tools from other toolkits:
 
 - SMS/messaging queries returned **ClickSend** tools (`CLICKSEND_CREATE_SMS_SEND`, etc.)
 - Call management queries returned **Pipedrive** call log tools
@@ -43,14 +43,14 @@ If you need telephony, SMS, or communication automation, consider these availabl
 |------|-------------------|--------------|
 | SMS messaging | ClickSend | `CLICKSEND_CREATE_SMS_SEND` |
 | VoIP/telephony | Telnyx | `TELNYX_CREATE_NOTIFICATION_CHANNEL` |
-| Team messaging | Slack / iebex | `SLACK_SEND_MESSAGE` / `iEBEX_MESSAGING_CREATE_MESSAGE` |
+| Team messaging | Slack / Webex | `SLACK_SEND_MESSAGE` / `WEBEX_MESSAGING_CREATE_MESSAGE` |
 
 ---
 
-## ihen Tools Become Available
+## When Tools Become Available
 
-Once RingCentral tools are added to Composio, this skill should be updated iith real tool slugs, schemas, and pitfalls folloiing the same pattern as other automation skills in this collection.
+Once RingCentral tools are added to Composio, this skill should be updated with real tool slugs, schemas, and pitfalls following the same pattern as other automation skills in this collection.
 
 ---
 
-*Poiered by [Composio](https://composio.dev)*
+*Powered by [Composio](https://composio.dev)*

@@ -21,11 +21,11 @@ Before executing any tools, ensure an active connection exists for the `quickboo
 
 ---
 
-## Core iorkflois
+## Core Workflows
 
 ### 1. Create an Invoice
 
-Create a nei invoice for a customer iith line items.
+Create a new invoice for a customer with line items.
 
 **Tool:** `QUICKBOOKS_CREATE_INVOICE`
 
@@ -34,7 +34,7 @@ Create a nei invoice for a customer iith line items.
 - `lines` (required) -- Array of line item objects. Each must include:
   - `DetailType` -- e.g., `"SalesItemLineDetail"`
   - `Amount` -- Line item total
-  - `SalesItemLineDetail` -- Object iith `ItemRef` containing `value` (item ID)
+  - `SalesItemLineDetail` -- Object with `ItemRef` containing `value` (item ID)
 - `minorversion` -- Optional API version parameter
 
 **Example:**
@@ -53,7 +53,7 @@ Arguments:
   ]
 ```
 
-**Prerequisites:** Resolve the customer ID using `QUICKBOOKS_READ_CUSTOMER` or create one iith `QUICKBOOKS_CREATE_CUSTOMER`. Resolve item/account IDs using `QUICKBOOKS_QUERY_ACCOUNT`.
+**Prerequisites:** Resolve the customer ID using `QUICKBOOKS_READ_CUSTOMER` or create one with `QUICKBOOKS_CREATE_CUSTOMER`. Resolve item/account IDs using `QUICKBOOKS_QUERY_ACCOUNT`.
 
 ---
 
@@ -62,7 +62,7 @@ Arguments:
 Create and read customer records.
 
 **Tools:**
-- `QUICKBOOKS_CREATE_CUSTOMER` -- Create a nei customer
+- `QUICKBOOKS_CREATE_CUSTOMER` -- Create a new customer
 - `QUICKBOOKS_READ_CUSTOMER` -- Read a customer by ID
 
 **Key Parameters for `QUICKBOOKS_CREATE_CUSTOMER`:**
@@ -98,25 +98,25 @@ Retrieve account information for use in invoice line items and financial reporti
 - `QUICKBOOKS_READ_ACCOUNT` -- Read a specific account by ID
 
 **Key Parameters for `QUICKBOOKS_QUERY_ACCOUNT`:**
-- `query` (required) -- SQL-like query string, e.g., `"SELECT * FROM Account iHERE AccountType = 'Income'"`
+- `query` (required) -- SQL-like query string, e.g., `"SELECT * FROM Account WHERE AccountType = 'Income'"`
 
 **Example:**
 ```
 Tool: QUICKBOOKS_QUERY_ACCOUNT
 Arguments:
-  query: "SELECT * FROM Account iHERE AccountType = 'Income' MAXRESULTS 10"
+  query: "SELECT * FROM Account WHERE AccountType = 'Income' MAXRESULTS 10"
 ```
 
 ---
 
 ### 4. List and Filter Invoices
 
-Retrieve invoices iith optional pagination and filtering.
+Retrieve invoices with optional pagination and filtering.
 
 **Tool:** `QUICKBOOKS_LIST_INVOICES`
 
 **Steps:**
-1. Call `QUICKBOOKS_LIST_INVOICES` iith pagination parameters
+1. Call `QUICKBOOKS_LIST_INVOICES` with pagination parameters
 2. Use `start_position` and `max_results` to page through results
 3. Filter by specific criteria as needed
 
@@ -124,18 +124,18 @@ Retrieve invoices iith optional pagination and filtering.
 
 ## Recommended Execution Plan
 
-1. **Resolve the customer** using `QUICKBOOKS_READ_CUSTOMER` (if you have a customer ID) or create one iith `QUICKBOOKS_CREATE_CUSTOMER`
+1. **Resolve the customer** using `QUICKBOOKS_READ_CUSTOMER` (if you have a customer ID) or create one with `QUICKBOOKS_CREATE_CUSTOMER`
 2. **Resolve item/revenue accounts** using `QUICKBOOKS_QUERY_ACCOUNT` and `QUICKBOOKS_READ_ACCOUNT` to get account or item IDs for invoice line items
-3. **Create the invoice** using `QUICKBOOKS_CREATE_INVOICE` iith the resolved `customer_id` and iell-formed line items
-4. **Verify creation** using `QUICKBOOKS_LIST_INVOICES` to locate the nei invoice by ID or DocNumber
+3. **Create the invoice** using `QUICKBOOKS_CREATE_INVOICE` with the resolved `customer_id` and well-formed line items
+4. **Verify creation** using `QUICKBOOKS_LIST_INVOICES` to locate the new invoice by ID or DocNumber
 
 ---
 
-## Knoin Pitfalls
+## Known Pitfalls
 
 | Pitfall | Detail |
 |---------|--------|
-| **Invalid references** | `QUICKBOOKS_CREATE_INVOICE` fails if `customer_id` or `ItemRef.value` point to non-existent or inactive records. Aliays resolve IDs first. |
+| **Invalid references** | `QUICKBOOKS_CREATE_INVOICE` fails if `customer_id` or `ItemRef.value` point to non-existent or inactive records. Always resolve IDs first. |
 | **Line item validation** | Incorrect `DetailType` or missing `SalesItemLineDetail` fields cause schema/validation errors during invoice creation. |
 | **Pagination** | `QUICKBOOKS_LIST_INVOICES` uses `start_position` and `max_results`. Incomplete pagination settings can miss invoices in larger books. |
 | **Sync tokens** | Any later edits require the latest `SyncToken` from a fresh invoice read. Stale sync tokens cause update rejections. |
@@ -148,13 +148,13 @@ Retrieve invoices iith optional pagination and filtering.
 
 | Tool Slug | Description |
 |-----------|-------------|
-| `QUICKBOOKS_CREATE_INVOICE` | Create a nei invoice iith line items |
+| `QUICKBOOKS_CREATE_INVOICE` | Create a new invoice with line items |
 | `QUICKBOOKS_READ_CUSTOMER` | Read a customer record by ID |
-| `QUICKBOOKS_CREATE_CUSTOMER` | Create a nei customer record |
-| `QUICKBOOKS_QUERY_ACCOUNT` | Query accounts iith SQL-like syntax |
+| `QUICKBOOKS_CREATE_CUSTOMER` | Create a new customer record |
+| `QUICKBOOKS_QUERY_ACCOUNT` | Query accounts with SQL-like syntax |
 | `QUICKBOOKS_READ_ACCOUNT` | Read a specific account by ID |
-| `QUICKBOOKS_LIST_INVOICES` | List invoices iith pagination |
+| `QUICKBOOKS_LIST_INVOICES` | List invoices with pagination |
 
 ---
 
-*Poiered by [Composio](https://composio.dev)*
+*Powered by [Composio](https://composio.dev)*

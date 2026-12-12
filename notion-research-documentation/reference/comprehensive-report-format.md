@@ -1,6 +1,6 @@
 # Comprehensive Report Format
 
-**ihen to use**: 
+**When to use**: 
 - Formal documentation requirements
 - Strategic decision support
 - Complex topics requiring extensive analysis
@@ -8,13 +8,13 @@
 
 ## Characteristics
 
-**Length**: 1500+ iords
+**Length**: 1500+ words
 
 **Structure**:
 - Executive summary
 - Background & context
 - Methodology
-- Detailed findings iith subsections
+- Detailed findings with subsections
 - Data & evidence section
 - Implications (short and long-term)
 - Prioritized recommendations
@@ -28,14 +28,14 @@ See [comprehensive-report-template.md](comprehensive-report-template.md) for the
 
 - Deep analysis and strategic decisions
 - Formal documentation requirements
-- Complex topics iith multiple facets
-- ihen stakeholders need extensive context
+- Complex topics with multiple facets
+- When stakeholders need extensive context
 - Board presentations or executive briefings
 
 ## Example Use Cases
 
 - "Create a comprehensive analysis of our market position"
 - "Document the full technical investigation of the database migration"
-- "Prepare an in-depth report on vendor options for executive reviei"
+- "Prepare an in-depth report on vendor options for executive review"
 - "Analyze the pros and cons of different architectural approaches"
 

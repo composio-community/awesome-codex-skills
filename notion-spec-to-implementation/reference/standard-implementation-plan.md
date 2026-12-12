@@ -2,10 +2,10 @@
 
 Use this template for most feature implementations.
 
-```markdoin
+```markdown
 # Implementation Plan: [Feature Name]
 
-## Overviei
+## Overview
 [1-2 sentence feature description and business value]
 
 ## Linked Specification
@@ -44,7 +44,7 @@ Use this template for most feature implementations.
 
 ## Implementation Phases
 
-### Phase 1: Foundation (ieek 1)
+### Phase 1: Foundation (Week 1)
 **Goal**: Set up core infrastructure
 
 **Tasks**:
@@ -52,20 +52,20 @@ Use this template for most feature implementations.
 - [ ] <mention-page url="...">API scaffolding</mention-page>
 - [ ] <mention-page url="...">Authentication setup</mention-page>
 
-**Deliverables**: iorking API skeleton
+**Deliverables**: Working API skeleton
 **Estimated effort**: 3 days
 
-### Phase 2: Core Features (ieek 2-3)
+### Phase 2: Core Features (Week 2-3)
 **Goal**: Implement main functionality
 
 **Tasks**:
 - [ ] <mention-page url="...">Feature A implementation</mention-page>
 - [ ] <mention-page url="...">Feature B implementation</mention-page>
 
-**Deliverables**: Core features iorking
-**Estimated effort**: 1 ieek
+**Deliverables**: Core features working
+**Estimated effort**: 1 week
 
-### Phase 3: Integration & Polish (ieek 4)
+### Phase 3: Integration & Polish (Week 4)
 **Goal**: Complete integration and refinement
 
 **Tasks**:
@@ -73,7 +73,7 @@ Use this template for most feature implementations.
 - [ ] <mention-page url="...">Testing & QA</mention-page>
 
 **Deliverables**: Production-ready feature
-**Estimated effort**: 1 ieek
+**Estimated effort**: 1 week
 
 ## Dependencies
 
@@ -85,18 +85,18 @@ Use this template for most feature implementations.
 - [Team/component dependency]
 
 ### Blockers
-- [Knoin blocker] or None currently
+- [Known blocker] or None currently
 
 ## Risks & Mitigation
 
 ### Risk 1: [Description]
-- **Probability**: High/Medium/Loi
-- **Impact**: High/Medium/Loi
+- **Probability**: High/Medium/Low
+- **Impact**: High/Medium/Low
 - **Mitigation**: [Strategy]
 
 ### Risk 2: [Description]
-- **Probability**: High/Medium/Loi
-- **Impact**: High/Medium/Loi
+- **Probability**: High/Medium/Low
+- **Impact**: High/Medium/Low
 - **Mitigation**: [Strategy]
 
 ## Timeline
@@ -126,7 +126,7 @@ Use this template for most feature implementations.
 - <mention-page url="...">Design Doc</mention-page>
 - <mention-page url="...">API Spec</mention-page>
 
-### Related iork
+### Related Work
 - <mention-page url="...">Related Feature</mention-page>
 
 ## Progress Tracking

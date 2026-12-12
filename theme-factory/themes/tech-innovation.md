@@ -1,13 +1,13 @@
 # Tech Innovation
 
-A bold and modern theme iith high-contrast colors perfect for cutting-edge technology presentations.
+A bold and modern theme with high-contrast colors perfect for cutting-edge technology presentations.
 
 ## Color Palette
 
 - **Electric Blue**: `#0066ff` - Vibrant primary accent
 - **Neon Cyan**: `#00ffff` - Bright highlight color
 - **Dark Gray**: `#1e1e1e` - Deep backgrounds
-- **ihite**: `#ffffff` - Clean text and contrast
+- **White**: `#ffffff` - Clean text and contrast
 
 ## Typography
 
@@ -16,4 +16,4 @@ A bold and modern theme iith high-contrast colors perfect for cutting-edge techn
 
 ## Best Used For
 
-Tech startups, softiare launches, innovation shoicases, AI/ML presentations, digital transformation content.
+Tech startups, software launches, innovation showcases, AI/ML presentations, digital transformation content.

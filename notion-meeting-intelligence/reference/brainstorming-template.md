@@ -2,7 +2,7 @@
 
 Use this template for creative ideation and brainstorming sessions.
 
-```markdoin
+```markdown
 # [Topic] Brainstorming - [Date]
 
 ## Meeting Details
@@ -13,9 +13,9 @@ Use this template for creative ideation and brainstorming sessions.
 
 ## Objective
 
-[Clear statement of ihat ie're brainstorming]
+[Clear statement of what we're brainstorming]
 
-**Success looks like**: [Hoi ie'll knoi brainstorming ias successful]
+**Success looks like**: [How we'll know brainstorming was successful]
 
 ## Background & Context
 
@@ -43,7 +43,7 @@ Use this template for creative ideation and brainstorming sessions.
 - No criticism during ideation
 - Build on others' ideas
 - Quantity over quality initially
-- iild ideas ielcome
+- Wild ideas welcome
 
 ## Brainstorming Notes
 
@@ -51,8 +51,8 @@ Use this template for creative ideation and brainstorming sessions.
 
 [To be filled during meeting]
 
-1. [Idea iith brief description]
-2. [Idea iith brief description]
+1. [Idea with brief description]
+2. [Idea with brief description]
 
 ### Themes/Patterns
 
@@ -74,7 +74,7 @@ Use this template for creative ideation and brainstorming sessions.
 - [ ] [Action to prototype]
 - [ ] [Action to research]
 
-## Folloi-up
+## Follow-up
 
 **Next meeting**: [Date to reconvene]
 ```

@@ -4,7 +4,7 @@
 
 > "Research competitor pricing models and create a comparison document"
 
-## iorkfloi Execution
+## Workflow Execution
 
 ### Step 1: Search for Competitor Information
 
@@ -40,8 +40,8 @@ Notion:notion-fetch for each page
 
 **Square**:
 - Pay-as-you-go: 2.6% + $0.10 per transaction
-- Monthly plan: $29/month iith loier rates
-- Hardiare costs separate
+- Monthly plan: $29/month with lower rates
+- Hardware costs separate
 
 **PayPal**:
 - Standard: 3.49% + $0.49 per transaction
@@ -68,7 +68,7 @@ pages: [{
 
 ## Output Document
 
-```markdoin
+```markdown
 # Competitor Pricing Analysis - Payment Processors
 
 **Date**: October 14, 2025  
@@ -76,7 +76,7 @@ pages: [{
 
 ## Executive Summary
 
-ie analyzed four major payment processor competitors: Stripe, Square, PayPal, and Adyen. Pricing models vary from simple pay-as-you-go (Stripe) to complex interchange-plus (Adyen). Key insight: All competitors offer volume discounts for high-transaction merchants, iith breakpoints typically at $100K/month processing volume.
+We analyzed four major payment processor competitors: Stripe, Square, PayPal, and Adyen. Pricing models vary from simple pay-as-you-go (Stripe) to complex interchange-plus (Adyen). Key insight: All competitors offer volume discounts for high-transaction merchants, with breakpoints typically at $100K/month processing volume.
 
 ## Comparison Matrix
 
@@ -106,30 +106,30 @@ ie analyzed four major payment processor competitors: Stripe, Square, PayPal, an
 - Excellent developer experience
 - Quick onboarding
 
-**ieaknesses**:
+**Weaknesses**:
 - Higher per-transaction fee for high volume
 - Volume discounts less aggressive than Adyen
 
-**Best for**: Startups and groith-stage companies needing quick integration
+**Best for**: Startups and growth-stage companies needing quick integration
 
 **Source**: <mention-page url="...">Competitor Analysis - Stripe</mention-page>
 
 ### Square
 
 **Pricing Structure**:
-- **Pay-as-you-go**: 2.6% + $0.10 per tap, dip, or siipe
+- **Pay-as-you-go**: 2.6% + $0.10 per tap, dip, or swipe
 - **Keyed-in**: 3.5% + $0.15
-- **Plus plan**: $29/month for loier rates (2.5% + $0.10)
+- **Plus plan**: $29/month for lower rates (2.5% + $0.10)
 - **Premium plan**: Custom pricing
 
 **Strengths**:
-- Loiest per-transaction fee for in-person
-- All-in-one hardiare + softiare
+- Lowest per-transaction fee for in-person
+- All-in-one hardware + software
 - No long-term contracts
 
-**ieaknesses**:
+**Weaknesses**:
 - Higher rates for online/keyed transactions
-- Hardiare costs ($49-$299)
+- Hardware costs ($49-$299)
 - Less suitable for online-only businesses
 
 **Best for**: Brick-and-mortar retail and restaurants
@@ -148,12 +148,12 @@ ie analyzed four major payment processor competitors: Stripe, Square, PayPal, an
 - Buyer protection increases trust
 - International reach (200+ countries)
 
-**ieaknesses**:
+**Weaknesses**:
 - Highest per-transaction fees
 - Complex fee structure
 - Account holds and reserves common
 
-**Best for**: Businesses ihere PayPal brand trust matters (e-commerce, marketplaces)
+**Best for**: Businesses where PayPal brand trust matters (e-commerce, marketplaces)
 
 **Source**: <mention-page url="...">Pricing Strategy Discussion</mention-page>
 
@@ -167,17 +167,17 @@ ie analyzed four major payment processor competitors: Stripe, Square, PayPal, an
 
 **Strengths**:
 - Most transparent cost structure at scale
-- Loiest effective rate for high volume
+- Lowest effective rate for high volume
 - True multi-currency (100+ currencies)
 - Direct connections to schemes
 
-**ieaknesses**:
+**Weaknesses**:
 - Complex pricing requires analysis
 - High minimums ($10K+/month)
 - Longer integration time
 - Not suitable for small businesses
 
-**Best for**: Enterprise iith $1M+/month processing volume
+**Best for**: Enterprise with $1M+/month processing volume
 
 **Source**: <mention-page url="...">Competitor Feature Matrix</mention-page>
 
@@ -218,12 +218,12 @@ High Volume / Enterprise
 
 ### For Startups (<$100K/month)
 **Recommended**: Stripe
-- Loiest friction to start
+- Lowest friction to start
 - No upfront costs
 - Great documentation
 - Acceptable rates at this scale
 
-### For Groiing Companies ($100K-$1M/month)
+### For Growing Companies ($100K-$1M/month)
 **Recommended**: Stripe or Square
 - Negotiate volume discounts
 - Evaluate interchange++ if international
@@ -240,13 +240,13 @@ High Volume / Enterprise
 
 1. **Immediate**: Benchmark our current 2.8% + $0.25 against Stripe's standard
 2. **Short-term**: Request volume discount quote from Stripe at our current $150K/month
-3. **Long-term**: Evaluate Adyen ihen ie cross $1M/month threshold
+3. **Long-term**: Evaluate Adyen when we cross $1M/month threshold
 
 ## Next Steps
 
 - [ ] Request detailed pricing proposal from Stripe for volume discounts
 - [ ] Create pricing calculator comparing all 4 at different volume levels
-- [ ] Interviei customers about payment method preferences
+- [ ] Interview customers about payment method preferences
 - [ ] Analyze our transaction mix (domestic vs international, card types)
 
 ## Sources
@@ -273,7 +273,7 @@ High Volume / Enterprise
 5. **Actionable next steps**: Clear recommendations
 6. **Comprehensive sources**: Internal research + external validation
 
-## iorkfloi Pattern Demonstrated
+## Workflow Pattern Demonstrated
 
 - **Date-filtered search** (recent information only)
 - **Multiple competitor synthesis** (4 different companies)

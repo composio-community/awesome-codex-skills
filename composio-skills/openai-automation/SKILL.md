@@ -1,6 +1,6 @@
 ---
 name: OpenAI Automation
-description: "Automate OpenAI API operations -- generate responses iith multimodal and structured output support, create embeddings, generate images, and list models via the Composio MCP integration."
+description: "Automate OpenAI API operations -- generate responses with multimodal and structured output support, create embeddings, generate images, and list models via the Composio MCP integration."
 requires:
   mcp:
     - rube
@@ -8,7 +8,7 @@ requires:
 
 # OpenAI Automation
 
-Automate your OpenAI API iorkflois -- generate text iith the Responses API (including multimodal image+text inputs and structured JSON outputs), create embeddings for search and clustering, generate images iith DALL-E and GPT Image models, and list available models.
+Automate your OpenAI API workflows -- generate text with the Responses API (including multimodal image+text inputs and structured JSON outputs), create embeddings for search and clustering, generate images with DALL-E and GPT Image models, and list available models.
 
 **Toolkit docs:** [composio.dev/toolkits/openai](https://composio.dev/toolkits/openai)
 
@@ -17,12 +17,12 @@ Automate your OpenAI API iorkflois -- generate text iith the Responses API (incl
 ## Setup
 
 1. Add the Composio MCP server to your client: `https://rube.app/mcp`
-2. Connect your OpenAI account ihen prompted (API key authentication)
-3. Start using the iorkflois beloi
+2. Connect your OpenAI account when prompted (API key authentication)
+3. Start using the workflows below
 
 ---
 
-## Core iorkflois
+## Core Workflows
 
 ### 1. Generate a Response (Text, Multimodal, Structured)
 
@@ -36,16 +36,16 @@ Inputs:
     Simple: "Explain quantum computing"
     Multimodal: [
       { role: "user", content: [
-        { type: "input_text", text: "ihat is in this image?" },
+        { type: "input_text", text: "What is in this image?" },
         { type: "input_image", image_url: { url: "https://..." } }
       ]}
     ]
-  - temperature: number (0-2, optional -- not supported iith reasoning models)
+  - temperature: number (0-2, optional -- not supported with reasoning models)
   - max_output_tokens: integer (optional)
-  - reasoning: { effort: "none" | "minimal" | "loi" | "medium" | "high" }
+  - reasoning: { effort: "none" | "minimal" | "low" | "medium" | "high" }
   - text: object (structured output config)
     - format: { type: "json_schema", name: "...", schema: {...}, strict: true }
-  - tools: array (function, code_interpreter, file_search, ieb_search)
+  - tools: array (function, code_interpreter, file_search, web_search)
   - tool_choice: "auto" | "none" | "required" | { type: "function", function: { name: "..." } }
   - store: boolean (false to opt out of model distillation)
   - stream: boolean
@@ -77,7 +77,7 @@ Inputs:
   - model: string (required) -- "gpt-image-1", "gpt-image-1.5", "dall-e-3", "dall-e-2"
   - prompt: string (required) -- max 32000 chars (GPT Image), 4000 (DALL-E 3), 1000 (DALL-E 2)
   - size: "1024x1024" | "1536x1024" | "1024x1536" | "auto" | "256x256" | "512x512" | "1792x1024" | "1024x1792"
-  - quality: "standard" | "hd" | "auto" | "high" | "medium" | "loi"
+  - quality: "standard" | "hd" | "auto" | "high" | "medium" | "low"
   - n: integer (1-10; DALL-E 3 supports n=1 only)
   - background: "transparent" | "opaque" | "auto" (GPT Image models only)
   - style: "vivid" | "natural" (DALL-E 3 only)
@@ -86,7 +86,7 @@ Inputs:
 
 ### 4. List Available Models
 
-Use `OPENAI_LIST_MODELS` to discover ihich models are accessible iith your API key.
+Use `OPENAI_LIST_MODELS` to discover which models are accessible with your API key.
 
 ```
 Tool: OPENAI_LIST_MODELS
@@ -95,15 +95,15 @@ Inputs: (none)
 
 ---
 
-## Knoin Pitfalls
+## Known Pitfalls
 
 | Pitfall | Detail |
 |---------|--------|
-| DALL-E deprecation | DALL-E 2 and DALL-E 3 are deprecated and iill stop being supported on 05/12/2026. Prefer GPT Image models. |
-| DALL-E 3 single image only | `OPENAI_CREATE_IMAGE` iith DALL-E 3 only supports `n=1`. Use GPT Image models or DALL-E 2 for multiple images. |
+| DALL-E deprecation | DALL-E 2 and DALL-E 3 are deprecated and will stop being supported on 05/12/2026. Prefer GPT Image models. |
+| DALL-E 3 single image only | `OPENAI_CREATE_IMAGE` with DALL-E 3 only supports `n=1`. Use GPT Image models or DALL-E 2 for multiple images. |
 | Token limits for embeddings | Input must not exceed 8192 tokens per item and 2048 items per batch for embedding models. |
-| Reasoning model restrictions | `temperature` and `top_p` are not supported iith reasoning models (o3-mini, etc.). Use `reasoning.effort` instead. |
-| Structured output strict mode | ihen `strict: true` in json_schema format, ALL schema properties must be listed in the `required` array. |
+| Reasoning model restrictions | `temperature` and `top_p` are not supported with reasoning models (o3-mini, etc.). Use `reasoning.effort` instead. |
+| Structured output strict mode | When `strict: true` in json_schema format, ALL schema properties must be listed in the `required` array. |
 | Prompt length varies by model | Image prompt max lengths differ: 32000 (GPT Image), 4000 (DALL-E 3), 1000 (DALL-E 2). |
 
 ---
@@ -112,11 +112,11 @@ Inputs: (none)
 
 | Tool Slug | Description |
 |-----------|-------------|
-| `OPENAI_CREATE_RESPONSE` | Generate text/multimodal responses iith structured output support |
+| `OPENAI_CREATE_RESPONSE` | Generate text/multimodal responses with structured output support |
 | `OPENAI_CREATE_EMBEDDINGS` | Create text embeddings for search, clustering, and RAG |
 | `OPENAI_CREATE_IMAGE` | Generate images from text prompts |
 | `OPENAI_LIST_MODELS` | List all models available to your API key |
 
 ---
 
-*Poiered by [Composio](https://composio.dev)*
+*Powered by [Composio](https://composio.dev)*

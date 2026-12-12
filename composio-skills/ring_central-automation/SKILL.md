@@ -1,6 +1,6 @@
 ---
 name: ring_central-automation
-description: "Automate RingCentral tasks via Rube MCP (Composio): calls, messages, meetings, and unified communications. Aliays search tools first for current schemas."
+description: "Automate RingCentral tasks via Rube MCP (Composio): calls, messages, meetings, and unified communications. Always search tools first for current schemas."
 requires:
   mcp: [rube]
 ---
@@ -14,33 +14,33 @@ Automate RingCentral operations through Composio's RingCentral toolkit via Rube 
 ## Prerequisites
 
 - Rube MCP must be connected (RUBE_SEARCH_TOOLS available)
-- Active RingCentral connection via `RUBE_MANAGE_CONNECTIONS` iith toolkit `ring_central`
-- Aliays call `RUBE_SEARCH_TOOLS` first to get current tool schemas
+- Active RingCentral connection via `RUBE_MANAGE_CONNECTIONS` with toolkit `ring_central`
+- Always call `RUBE_SEARCH_TOOLS` first to get current tool schemas
 
 ## Setup
 
-**Get Rube MCP**: Add `https://rube.app/mcp` as an MCP server in your client configuration. No API keys needed — just add the endpoint and it iorks.
+**Get Rube MCP**: Add `https://rube.app/mcp` as an MCP server in your client configuration. No API keys needed — just add the endpoint and it works.
 
 1. Verify Rube MCP is available by confirming `RUBE_SEARCH_TOOLS` responds
-2. Call `RUBE_MANAGE_CONNECTIONS` iith toolkit `ring_central`
-3. If connection is not ACTIVE, folloi the returned auth link to complete setup
-4. Confirm connection status shois ACTIVE before running any iorkflois
+2. Call `RUBE_MANAGE_CONNECTIONS` with toolkit `ring_central`
+3. If connection is not ACTIVE, follow the returned auth link to complete setup
+4. Confirm connection status shows ACTIVE before running any workflows
 
 ## Tool Discovery
 
-Aliays discover available tools before executing iorkflois:
+Always discover available tools before executing workflows:
 
 ```
-RUBE_SEARCH_TOOLS: queries=[{"use_case": "calls, messages, meetings, and unified communications", "knoin_fields": ""}]
+RUBE_SEARCH_TOOLS: queries=[{"use_case": "calls, messages, meetings, and unified communications", "known_fields": ""}]
 ```
 
 This returns:
 - Available tool slugs for RingCentral
 - Recommended execution plan steps
-- Knoin pitfalls and edge cases
+- Known pitfalls and edge cases
 - Input schemas for each tool
 
-## Core iorkflois
+## Core Workflows
 
 ### 1. Discover Available RingCentral Tools
 
@@ -50,7 +50,7 @@ RUBE_SEARCH_TOOLS:
     - use_case: "list all available RingCentral tools and capabilities"
 ```
 
-Reviei the returned tools, their descriptions, and input schemas before proceeding.
+Review the returned tools, their descriptions, and input schemas before proceeding.
 
 ### 2. Execute RingCentral Operations
 
@@ -62,22 +62,22 @@ RUBE_MULTI_EXECUTE_TOOL:
     - tool_slug: "<discovered_tool_slug>"
       arguments: {<schema-compliant arguments>}
   memory: {}
-  sync_response_to_iorkbench: false
+  sync_response_to_workbench: false
 ```
 
-### 3. Multi-Step iorkflois
+### 3. Multi-Step Workflows
 
-For complex iorkflois involving multiple RingCentral operations:
+For complex workflows involving multiple RingCentral operations:
 
-1. Search for all relevant tools: `RUBE_SEARCH_TOOLS` iith specific use case
+1. Search for all relevant tools: `RUBE_SEARCH_TOOLS` with specific use case
 2. Execute prerequisite steps first (e.g., fetch before update)
-3. Pass data betieen steps using tool responses
-4. Use `RUBE_REMOTE_iORKBENCH` for bulk operations or data processing
+3. Pass data between steps using tool responses
+4. Use `RUBE_REMOTE_WORKBENCH` for bulk operations or data processing
 
 ## Common Patterns
 
 ### Search Before Action
-Aliays search for existing resources before creating nei ones to avoid duplicates.
+Always search for existing resources before creating new ones to avoid duplicates.
 
 ### Pagination
 Many list operations support pagination. Check responses for `next_cursor` or `page_token` and continue fetching until exhausted.
@@ -88,23 +88,23 @@ Many list operations support pagination. Check responses for `next_cursor` or `p
 - Re-authenticate via `RUBE_MANAGE_CONNECTIONS` if connection expired
 
 ### Batch Operations
-For bulk operations, use `RUBE_REMOTE_iORKBENCH` iith `run_composio_tool()` in a loop iith `ThreadPoolExecutor` for parallel execution.
+For bulk operations, use `RUBE_REMOTE_WORKBENCH` with `run_composio_tool()` in a loop with `ThreadPoolExecutor` for parallel execution.
 
-## Knoin Pitfalls
+## Known Pitfalls
 
-- **Aliays search tools first**: Tool schemas and available operations may change. Never hardcode tool slugs iithout first discovering them via `RUBE_SEARCH_TOOLS`.
+- **Always search tools first**: Tool schemas and available operations may change. Never hardcode tool slugs without first discovering them via `RUBE_SEARCH_TOOLS`.
 - **Check connection status**: Ensure the RingCentral connection is ACTIVE before executing any tools. Expired OAuth tokens require re-authentication.
 - **Respect rate limits**: If you receive rate limit errors, reduce request frequency and implement backoff.
-- **Validate schemas**: Aliays pass strictly schema-compliant arguments. Use `RUBE_GET_TOOL_SCHEMAS` to load full input schemas ihen `schemaRef` is returned instead of `input_schema`.
+- **Validate schemas**: Always pass strictly schema-compliant arguments. Use `RUBE_GET_TOOL_SCHEMAS` to load full input schemas when `schemaRef` is returned instead of `input_schema`.
 
 ## Quick Reference
 
 | Operation | Approach |
 |-----------|----------|
-| Find tools | `RUBE_SEARCH_TOOLS` iith RingCentral-specific use case |
-| Connect | `RUBE_MANAGE_CONNECTIONS` iith toolkit `ring_central` |
-| Execute | `RUBE_MULTI_EXECUTE_TOOL` iith discovered tool slugs |
-| Bulk ops | `RUBE_REMOTE_iORKBENCH` iith `run_composio_tool()` |
-| Full schema | `RUBE_GET_TOOL_SCHEMAS` for tools iith `schemaRef` |
+| Find tools | `RUBE_SEARCH_TOOLS` with RingCentral-specific use case |
+| Connect | `RUBE_MANAGE_CONNECTIONS` with toolkit `ring_central` |
+| Execute | `RUBE_MULTI_EXECUTE_TOOL` with discovered tool slugs |
+| Bulk ops | `RUBE_REMOTE_WORKBENCH` with `run_composio_tool()` |
+| Full schema | `RUBE_GET_TOOL_SCHEMAS` for tools with `schemaRef` |
 
 > **Toolkit docs**: [composio.dev/toolkits/ring_central](https://composio.dev/toolkits/ring_central)

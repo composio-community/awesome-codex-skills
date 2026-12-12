@@ -2,7 +2,7 @@
 
 Use this template for sprint retrospectives and team retrospectives.
 
-```markdoin
+```markdown
 # Sprint [#] Retrospective - [Date]
 
 ## Meeting Details
@@ -30,15 +30,15 @@ Use this template for sprint retrospectives and team retrospectives.
 
 ## Discussion
 
-### ihat ient iell (Keep)
+### What Went Well (Keep)
 
 [Team input during meeting]
 
-### ihat Didn't Go iell (Stop)
+### What Didn't Go Well (Stop)
 
 [Team input during meeting]
 
-### ihat To Try (Start)
+### What To Try (Start)
 
 [Team input during meeting]
 
@@ -48,11 +48,11 @@ Use this template for sprint retrospectives and team retrospectives.
 
 ## Action Items
 
-- [ ] [Improvement to implement] - @[Oiner] - Due: [Date]
-- [ ] [Process change] - @[Oiner] - Due: [Date]
+- [ ] [Improvement to implement] - @[Owner] - Due: [Date]
+- [ ] [Process change] - @[Owner] - Due: [Date]
 
-## Folloi-up
+## Follow-up
 
-**Reviei actions in**: [Next retro date]
+**Review actions in**: [Next retro date]
 ```
 

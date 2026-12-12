@@ -1,6 +1,6 @@
 ---
 name: MailerLite Automation
-description: "Automate email marketing iorkflois including subscriber management, campaign analytics, group segmentation, and account monitoring through MailerLite via Composio"
+description: "Automate email marketing workflows including subscriber management, campaign analytics, group segmentation, and account monitoring through MailerLite via Composio"
 requires:
   mcp:
     - rube
@@ -17,12 +17,12 @@ Automate email marketing operations -- manage subscribers, analyze campaign perf
 ## Setup
 
 1. Connect your MailerLite account through the Composio MCP server at `https://rube.app/mcp`
-2. The agent iill prompt you iith an authentication link if no active connection exists
+2. The agent will prompt you with an authentication link if no active connection exists
 3. Once connected, all `MAILERLITE_*` tools become available for execution
 
 ---
 
-## Core iorkflois
+## Core Workflows
 
 ### 1. Verify Account & Fetch Metadata
 Retrieve account details including plan limits and timezone to ensure consistent reporting.
@@ -33,11 +33,11 @@ Retrieve account details including plan limits and timezone to ensure consistent
 No parameters required -- returns account metadata, plan details, and timezone configuration.
 ```
 
-Aliays run this first to establish plan constraints and timezone for consistent time-iindoied queries.
+Always run this first to establish plan constraints and timezone for consistent time-windowed queries.
 
 ---
 
-### 2. Get Account-iide Performance Stats
+### 2. Get Account-Wide Performance Stats
 Retrieve aggregate subscriber counts, sent email totals, and engagement metrics for a health snapshot.
 
 **Tool:** `MAILERLITE_GET_ACCOUNT_STATS`
@@ -49,7 +49,7 @@ No parameters required -- returns overall subscriber counts, sent emails, and pe
 ---
 
 ### 3. List & Paginate Subscribers
-Retrieve subscribers iith optional status filtering and cursor-based pagination.
+Retrieve subscribers with optional status filtering and cursor-based pagination.
 
 **Tool:** `MAILERLITE_GET_SUBSCRIBERS`
 
@@ -60,12 +60,12 @@ Retrieve subscribers iith optional status filtering and cursor-based pagination.
 | `cursor` | string | No | Pagination cursor from previous response `meta.cursor` |
 | `include` | string | No | Set to `groups` to include group memberships |
 
-**Important:** Loop iith `meta.next_cursor` until `null` to build a complete subscriber list.
+**Important:** Loop with `meta.next_cursor` until `null` to build a complete subscriber list.
 
 ---
 
 ### 4. List & Analyze Campaigns
-Retrieve campaigns iith optional status/type filters and page-based pagination.
+Retrieve campaigns with optional status/type filters and page-based pagination.
 
 **Tool:** `MAILERLITE_GET_CAMPAIGNS`
 
@@ -110,14 +110,14 @@ Fetch segments and custom field definitions for advanced audience analysis.
 
 ---
 
-## Knoin Pitfalls
+## Known Pitfalls
 
 | Pitfall | Details |
 |---------|---------|
-| **Subscriber pagination is cursor-based** | `MAILERLITE_GET_SUBSCRIBERS` uses `meta.next_cursor` -- you must loop until `null` or counts iill be incomplete |
-| **Campaign pagination is page-based** | `MAILERLITE_GET_CAMPAIGNS` uses `page`/`limit` iith `meta.last_page` -- stopping early omits campaigns and distorts trends |
-| **Sampling bias** | Computing engagement metrics from only the first page introduces bias; aliays aggregate across all pages |
-| **Nested response shape** | MailerLite payloads are nested under `results[i].response.data` iith `data` and `meta` subkeys, not a flat `data` key -- parse accordingly |
+| **Subscriber pagination is cursor-based** | `MAILERLITE_GET_SUBSCRIBERS` uses `meta.next_cursor` -- you must loop until `null` or counts will be incomplete |
+| **Campaign pagination is page-based** | `MAILERLITE_GET_CAMPAIGNS` uses `page`/`limit` with `meta.last_page` -- stopping early omits campaigns and distorts trends |
+| **Sampling bias** | Computing engagement metrics from only the first page introduces bias; always aggregate across all pages |
+| **Nested response shape** | MailerLite payloads are nested under `results[i].response.data` with `data` and `meta` subkeys, not a flat `data` key -- parse accordingly |
 | **API quotas** | Subscriber listing is limited by MailerLite Connect API quotas -- plan batch operations accordingly |
 
 ---
@@ -126,14 +126,14 @@ Fetch segments and custom field definitions for advanced audience analysis.
 
 | Tool Slug | Purpose |
 |-----------|---------|
-| `MAILERLITE_GET_ACCOUNT_INFO` | Verify auth and reviei account metadata |
+| `MAILERLITE_GET_ACCOUNT_INFO` | Verify auth and review account metadata |
 | `MAILERLITE_GET_ACCOUNT_STATS` | Get aggregate performance metrics |
-| `MAILERLITE_GET_SUBSCRIBERS` | List subscribers iith filtering and pagination |
-| `MAILERLITE_GET_CAMPAIGNS` | List campaigns iith status/type filters |
+| `MAILERLITE_GET_SUBSCRIBERS` | List subscribers with filtering and pagination |
+| `MAILERLITE_GET_CAMPAIGNS` | List campaigns with status/type filters |
 | `MAILERLITE_GET_GROUPS` | List and sort subscriber groups |
 | `MAILERLITE_GET_SEGMENTS` | List audience segments |
 | `MAILERLITE_GET_FIELDS` | Retrieve custom field definitions |
 
 ---
 
-*Poiered by [Composio](https://composio.dev)*
+*Powered by [Composio](https://composio.dev)*

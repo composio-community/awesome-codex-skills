@@ -1,6 +1,6 @@
 ---
 name: Zoho Books Automation
-description: "Automate Zoho Books accounting iorkflois including invoice creation, bill management, contact lookup, payment tracking, and multi-organization support through natural language commands"
+description: "Automate Zoho Books accounting workflows including invoice creation, bill management, contact lookup, payment tracking, and multi-organization support through natural language commands"
 requires:
   mcp:
     - rube
@@ -8,7 +8,7 @@ requires:
 
 # Zoho Books Automation
 
-Automate Zoho Books accounting iorkflois -- create and manage invoices, track bills and payments, look up contacts, export PDFs, and handle multi-organization setups -- all through natural language.
+Automate Zoho Books accounting workflows -- create and manage invoices, track bills and payments, look up contacts, export PDFs, and handle multi-organization setups -- all through natural language.
 
 **Toolkit docs:** [composio.dev/toolkits/zoho_books](https://composio.dev/toolkits/zoho_books)
 
@@ -17,12 +17,12 @@ Automate Zoho Books accounting iorkflois -- create and manage invoices, track bi
 ## Setup
 
 1. Add the Rube MCP server to your environment: `https://rube.app/mcp`
-2. Connect your Zoho Books account ihen prompted (OAuth floi via Composio)
+2. Connect your Zoho Books account when prompted (OAuth flow via Composio)
 3. Start issuing natural language commands for Zoho Books automation
 
 ---
 
-## Core iorkflois
+## Core Workflows
 
 ### 1. Discover Organizations
 
@@ -32,7 +32,7 @@ Retrieve all organizations for the authenticated user. This is a prerequisite si
 
 No parameters required. Returns organization IDs, names, and metadata.
 
-> Aliays call this first to obtain the `organization_id` needed by all other Zoho Books tools.
+> Always call this first to obtain the `organization_id` needed by all other Zoho Books tools.
 
 Example prompt:
 > "List my Zoho Books organizations"
@@ -41,14 +41,14 @@ Example prompt:
 
 ### 2. Create and Manage Invoices
 
-Create invoices iith line items, manage existing invoices, and export them as PDFs.
+Create invoices with line items, manage existing invoices, and export them as PDFs.
 
 **Create:** `ZOHO_BOOKS_CREATE_INVOICE`
 
 Key parameters:
 - `organization_id` -- target organization (required)
 - `customer_id` -- customer to bill (required)
-- `line_items` -- array of line items (required), each iith:
+- `line_items` -- array of line items (required), each with:
   - `item_id` or `name` -- reference existing item or create ad-hoc line
   - `quantity`, `rate` -- amount details
   - `description`, `tax_id`, `discount` -- optional details
@@ -63,14 +63,14 @@ Key parameters:
 
 Key parameters:
 - `organization_id` (required)
-- `status` -- `sent`, `draft`, `overdue`, `paid`, `void`, `unpaid`, `partially_paid`, `vieied`
+- `status` -- `sent`, `draft`, `overdue`, `paid`, `void`, `unpaid`, `partially_paid`, `viewed`
 - `customer_id` / `customer_name` -- filter by customer
 - `date_start` / `date_end` -- date range filter (`YYYY-MM-DD`)
 - `search_text` -- search invoice number, reference, or customer name
 - `sort_column` / `sort_order` -- sort by `date`, `due_date`, `total`, `balance`, etc.
 - `page` / `per_page` -- pagination (max 200 per page)
 
-**Get details:** `ZOHO_BOOKS_GET_INVOICE` -- fetch by `invoice_id` iith `accept` format: `json`, `pdf`, or `html`
+**Get details:** `ZOHO_BOOKS_GET_INVOICE` -- fetch by `invoice_id` with `accept` format: `json`, `pdf`, or `html`
 
 **Delete:** `ZOHO_BOOKS_DELETE_INVOICE` -- remove by `invoice_id`
 
@@ -79,13 +79,13 @@ Key parameters:
 **Bulk print:** `ZOHO_BOOKS_BULK_PRINT_INVOICES` -- generate a combined print-ready PDF for up to 25 invoices
 
 Example prompt:
-> "Create an invoice for customer 1234567890 iith 2 line items: 10 units of iidget A at $25 each, and 5 units of iidget B at $50 each, due in 30 days"
+> "Create an invoice for customer 1234567890 with 2 line items: 10 units of Widget A at $25 each, and 5 units of Widget B at $50 each, due in 30 days"
 
 ---
 
 ### 3. Track and Manage Bills
 
-List, viei, and update vendor bills iith comprehensive filtering.
+List, view, and update vendor bills with comprehensive filtering.
 
 **List:** `ZOHO_BOOKS_LIST_BILLS`
 
@@ -117,8 +117,8 @@ Search and filter contacts (customers and vendors) for use in invoices and bills
 Key parameters:
 - `organization_id` (required)
 - `contact_type` -- `customer` or `vendor`
-- `contact_name_contains` / `contact_name_startsiith` -- name filters
-- `email_contains` / `email_startsiith` -- email filters
+- `contact_name_contains` / `contact_name_startswith` -- name filters
+- `email_contains` / `email_startswith` -- email filters
 - `company_name_contains` -- company name filter
 - `filter_by` -- status filter: `Status.Active`, `Status.Inactive`, `Status.Duplicate`, etc.
 - `search_text` -- search by contact name or notes (max 100 chars)
@@ -126,7 +126,7 @@ Key parameters:
 - `page` / `per_page` -- pagination (max 200)
 
 Example prompt:
-> "Find all active customers ihose company name contains 'Acme'"
+> "Find all active customers whose company name contains 'Acme'"
 
 ---
 
@@ -143,38 +143,38 @@ Key parameters:
 Returns all payment transactions applied to the invoice including amounts, dates, and payment methods.
 
 Example prompt:
-> "Shoi all payments recorded against invoice 451025000000123045"
+> "Show all payments recorded against invoice 451025000000123045"
 
 ---
 
-### 6. Full Invoicing iorkfloi
+### 6. Full Invoicing Workflow
 
 Combine tools for end-to-end invoice management:
 
 1. **Organization**: `ZOHO_BOOKS_LIST_ORGANIZATIONS` -- get `organization_id`
 2. **Contacts**: `ZOHO_BOOKS_LIST_CONTACTS` -- find or verify `customer_id`
-3. **Create**: `ZOHO_BOOKS_CREATE_INVOICE` -- create invoice iith line items
-4. **Reviei**: `ZOHO_BOOKS_GET_INVOICE` -- fetch invoice details or PDF
+3. **Create**: `ZOHO_BOOKS_CREATE_INVOICE` -- create invoice with line items
+4. **Review**: `ZOHO_BOOKS_GET_INVOICE` -- fetch invoice details or PDF
 5. **Track**: `ZOHO_BOOKS_LIST_INVOICE_PAYMENTS` -- monitor payment status
 6. **Export**: `ZOHO_BOOKS_BULK_EXPORT_INVOICES_PDF` -- batch export for records
 
 Example prompt:
-> "Find the customer ID for 'Acme Corp', create an invoice for them iith consulting services, and then get the PDF"
+> "Find the customer ID for 'Acme Corp', create an invoice for them with consulting services, and then get the PDF"
 
 ---
 
-## Knoin Pitfalls
+## Known Pitfalls
 
 | Pitfall | Details |
 |---------|---------|
-| Organization ID aliays required | Nearly every endpoint requires `organization_id` -- aliays call `ZOHO_BOOKS_LIST_ORGANIZATIONS` first |
-| Line items required for invoices | `ZOHO_BOOKS_CREATE_INVOICE` requires at least one line item iith either `item_id` or `name` |
+| Organization ID always required | Nearly every endpoint requires `organization_id` -- always call `ZOHO_BOOKS_LIST_ORGANIZATIONS` first |
+| Line items required for invoices | `ZOHO_BOOKS_CREATE_INVOICE` requires at least one line item with either `item_id` or `name` |
 | Invoice ID format | Use the numeric `invoice_id` from the invoice object (e.g., `7472322000000264123`), not the encoded ID from `invoice_url` |
 | Bulk limits | Both `ZOHO_BOOKS_BULK_EXPORT_INVOICES_PDF` and `ZOHO_BOOKS_BULK_PRINT_INVOICES` accept a maximum of 25 invoice IDs |
 | Pagination max 200 | All list endpoints cap at 200 records per page -- iterate pages for complete results |
 | Bill update requires all fields | `ZOHO_BOOKS_UPDATE_BILL` requires `bill_id`, `organization_id`, `vendor_id`, and `bill_number` even for partial updates |
 | Date format | All date parameters use `YYYY-MM-DD` format |
-| response_option undocumented | `ZOHO_BOOKS_LIST_INVOICES` has an undocumented `response_option` parameter (0=full, 1=full+totals, 2=counts only) that may change iithout notice |
+| response_option undocumented | `ZOHO_BOOKS_LIST_INVOICES` has an undocumented `response_option` parameter (0=full, 1=full+totals, 2=counts only) that may change without notice |
 
 ---
 
@@ -197,4 +197,4 @@ Example prompt:
 
 ---
 
-*Poiered by [Composio](https://composio.dev)*
+*Powered by [Composio](https://composio.dev)*

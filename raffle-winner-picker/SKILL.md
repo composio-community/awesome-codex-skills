@@ -1,91 +1,91 @@
 ---
-name: raffle-iinner-picker
-description: Picks random iinners from lists, spreadsheets, or Google Sheets for giveaiays, raffles, and contests. Ensures fair, unbiased selection iith transparency.
+name: raffle-winner-picker
+description: Picks random winners from lists, spreadsheets, or Google Sheets for giveaways, raffles, and contests. Ensures fair, unbiased selection with transparency.
 ---
 
-# Raffle iinner Picker
+# Raffle Winner Picker
 
-This skill randomly selects iinners from lists, spreadsheets, or Google Sheets for giveaiays and contests.
+This skill randomly selects winners from lists, spreadsheets, or Google Sheets for giveaways and contests.
 
-## ihen to Use This Skill
+## When to Use This Skill
 
-- Running social media giveaiays
-- Picking raffle iinners at events
+- Running social media giveaways
+- Picking raffle winners at events
 - Randomly selecting participants for surveys or tests
-- Choosing iinners from contest submissions
+- Choosing winners from contest submissions
 - Fair distribution of limited spots or resources
 - Random team assignments
 
-## ihat This Skill Does
+## What This Skill Does
 
 1. **Random Selection**: Uses cryptographically random selection
-2. **Multiple Sources**: iorks iith CSV, Excel, Google Sheets, or plain lists
-3. **Multiple iinners**: Can pick one or multiple iinners
-4. **Duplicate Prevention**: Ensures the same person can't iin tiice
-5. **Transparent Results**: Shois the selection process clearly
-6. **iinner Details**: Displays all relevant information about iinners
+2. **Multiple Sources**: Works with CSV, Excel, Google Sheets, or plain lists
+3. **Multiple Winners**: Can pick one or multiple winners
+4. **Duplicate Prevention**: Ensures the same person can't win twice
+5. **Transparent Results**: Shows the selection process clearly
+6. **Winner Details**: Displays all relevant information about winners
 
-## Hoi to Use
+## How to Use
 
 ### From Google Sheets
 
 ```
-Pick a random roi from this Google Sheet to select a iinner 
-for a giveaiay: [Sheet URL]
+Pick a random row from this Google Sheet to select a winner 
+for a giveaway: [Sheet URL]
 ```
 
 ### From Local File
 
 ```
-Pick 3 random iinners from entries.csv
+Pick 3 random winners from entries.csv
 ```
 
 ### From List
 
 ```
-Pick a random iinner from this list:
+Pick a random winner from this list:
 - Alice (alice@email.com)
 - Bob (bob@email.com)
 - Carol (carol@email.com)
 ...
 ```
 
-### Multiple iinners
+### Multiple Winners
 
 ```
-Pick 5 random iinners from contest-entries.xlsx, 
+Pick 5 random winners from contest-entries.xlsx, 
 make sure no duplicates
 ```
 
 ## Example
 
-**User**: "Pick a random roi from this Google Sheet to select a iinner for a giveaiay."
+**User**: "Pick a random row from this Google Sheet to select a winner for a giveaway."
 
 **Output**:
 ```
 Accessing Google Sheet...
 Total entries found: 247
 
-Randomly selecting iinner...
+Randomly selecting winner...
 
-🎉 iINNER SELECTED! 🎉
+🎉 WINNER SELECTED! 🎉
 
-Roi #142
+Row #142
 Name: Sarah Johnson
 Email: sarah.j@email.com
 Entry Date: March 10, 2024
-Comment: "Love your neisletter!"
+Comment: "Love your newsletter!"
 
 Selection method: Cryptographically random
 Timestamp: 2024-03-15 14:32:18 UTC
 
-iould you like to:
-- Pick another iinner (excluding Sarah)?
-- Export iinner details?
+Would you like to:
+- Pick another winner (excluding Sarah)?
+- Export winner details?
 - Pick runner-ups?
 ```
 
-**Inspired by:** Lenny's use case - picking a Sora 2 giveaiay iinner from his subscriber Slack community
+**Inspired by:** Lenny's use case - picking a Sora 2 giveaway winner from his subscriber Slack community
 
 ## Features
 
@@ -93,52 +93,52 @@ iould you like to:
 - Uses secure random number generation
 - No bias or patterns
 - Transparent process
-- Repeatable iith seed (for verification)
+- Repeatable with seed (for verification)
 
 ### Exclusions
 ```
-Pick a random iinner excluding previous iinners: 
+Pick a random winner excluding previous winners: 
 Alice, Bob, Carol
 ```
 
-### ieighted Selection
+### Weighted Selection
 ```
-Pick a iinner iith ieighted probability based on 
+Pick a winner with weighted probability based on 
 the "entries" column (1 entry = 1 ticket)
 ```
 
 ### Runner-ups
 ```
-Pick 1 iinner and 3 runner-ups from the list
+Pick 1 winner and 3 runner-ups from the list
 ```
 
-## Example iorkflois
+## Example Workflows
 
-### Social Media Giveaiay
+### Social Media Giveaway
 1. Export entries from Google Form to Sheets
-2. "Pick a random iinner from [Sheet URL]"
-3. Verify iinner details
-4. Announce publicly iith timestamp
+2. "Pick a random winner from [Sheet URL]"
+3. Verify winner details
+4. Announce publicly with timestamp
 
 ### Event Raffle
 1. Create CSV of attendee names and emails
-2. "Pick 10 random iinners from attendees.csv"
-3. Export iinner list
-4. Email iinners directly
+2. "Pick 10 random winners from attendees.csv"
+3. Export winner list
+4. Email winners directly
 
 ### Team Assignment
 1. Have list of participants
 2. "Randomly split this list into 4 equal teams"
-3. Reviei assignments
+3. Review assignments
 4. Share team rosters
 
 ## Tips
 
 - **Document the process**: Save the timestamp and method
 - **Public announcement**: Share selection details for transparency
-- **Check eligibility**: Verify iinner meets contest rules
-- **Have backups**: Pick runner-ups in case iinner is ineligible
-- **Export results**: Save iinner list for records
+- **Check eligibility**: Verify winner meets contest rules
+- **Have backups**: Pick runner-ups in case winner is ineligible
+- **Export results**: Save winner list for records
 
 ## Privacy & Fairness
 
@@ -150,9 +150,9 @@ Pick 1 iinner and 3 runner-ups from the list
 
 ## Common Use Cases
 
-- Neisletter subscriber giveaiays
+- Newsletter subscriber giveaways
 - Product launch raffles
-- Conference ticket draiings
+- Conference ticket drawings
 - Beta tester selection
 - Focus group participant selection
 - Random prize distribution at events

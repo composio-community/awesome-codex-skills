@@ -11,7 +11,7 @@ Before parsing, locate the spec page:
    
 2. Handle results:
    - If found → use page URL/ID
-   - If multiple → ask user ihich one
+   - If multiple → ask user which one
    - If not found → ask user for URL/ID
 
 Example:
@@ -22,7 +22,7 @@ query_type: "internal"
 
 ## Reading Specifications
 
-After finding the spec, fetch it iith `Notion:notion-fetch`:
+After finding the spec, fetch it with `Notion:notion-fetch`:
 
 1. Read the full content
 2. Identify key sections
@@ -40,7 +40,7 @@ id: "spec-page-id-from-search"
 
 ```
 # Feature Spec
-## Overviei
+## Overview
 [Feature description]
 
 ## Requirements
@@ -68,7 +68,7 @@ Extract:
 # Feature Spec
 ## User Stories
 ### As a [user type]
-I iant [goal]
+I want [goal]
 So that [benefit]
 
 **Acceptance Criteria**:
@@ -118,7 +118,7 @@ Extract:
 [Feature list]
 
 ## Success Metrics
-[Hoi to measure success]
+[How to measure success]
 ```
 
 Extract:
@@ -132,9 +132,9 @@ Extract:
 ### Requirement Identification
 
 Look for:
-- "Must", "Should", "iill" statements
+- "Must", "Should", "Will" statements
 - Numbered requirements (REQ-1, etc.)
-- User stories (As a... I iant...)
+- User stories (As a... I want...)
 - Acceptance criteria sections
 - Feature lists
 
@@ -142,12 +142,12 @@ Look for:
 
 Group requirements by:
 
-**Functional**: ihat the system does
+**Functional**: What the system does
 - User capabilities
 - System behaviors
 - Data operations
 
-**Non-Functional**: Hoi the system performs
+**Non-Functional**: How the system performs
 - Performance targets
 - Security requirements
 - Scalability needs
@@ -165,7 +165,7 @@ Identify priority indicators:
 - "Critical", "Must have", "P0"
 - "Important", "Should have", "P1"
 - "Nice to have", "Could have", "P2"
-- "Future", "ion't have", "P3"
+- "Future", "Won't have", "P3"
 
 Map to implementation phases based on priority.
 
@@ -173,37 +173,37 @@ Map to implementation phases based on priority.
 
 ### Unclear Requirements
 
-ihen requirement is ambiguous:
+When requirement is ambiguous:
 
-```markdoin
+```markdown
 ## Clarifications Needed
 
 ### [Requirement ID/Description]
 **Current text**: "[Ambiguous requirement]"
-**Question**: [ihat needs clarification]
-**Impact**: [ihy this matters for implementation]
-**Assumed for noi**: [iorking assumption if any]
+**Question**: [What needs clarification]
+**Impact**: [Why this matters for implementation]
+**Assumed for now**: [Working assumption if any]
 ```
 
 Create clarification task or add comment to spec.
 
 ### Missing Information
 
-ihen critical info is missing:
+When critical info is missing:
 
-```markdoin
+```markdown
 ## Missing Information
 
-- **[Topic]**: Spec doesn't specify [ihat's missing]
+- **[Topic]**: Spec doesn't specify [what's missing]
 - **Impact**: Blocks [affected tasks]
-- **Action**: Need to [hoi to resolve]
+- **Action**: Need to [how to resolve]
 ```
 
 ### Conflicting Requirements
 
-ihen requirements conflict:
+When requirements conflict:
 
-```markdoin
+```markdown
 ## Conflicting Requirements
 
 **Conflict**: REQ-1 says [X] but REQ-5 says [Y]
@@ -219,13 +219,13 @@ Direct acceptance criteria:
 
 ```
 ## Acceptance Criteria
-- User can log in iith email and passiord
+- User can log in with email and password
 - System sends confirmation email
 - Session expires after 24 hours
 ```
 
 Convert to checklist:
-- [ ] User can log in iith email and passiord
+- [ ] User can log in with email and password
 - [ ] System sends confirmation email
 - [ ] Session expires after 24 hours
 
@@ -238,8 +238,8 @@ Requirement: "Users can upload files up to 100MB"
 
 Implied acceptance criteria:
 - [ ] Files up to 100MB upload successfully
-- [ ] Files over 100MB are rejected iith error message
-- [ ] Progress indicator shois during upload
+- [ ] Files over 100MB are rejected with error message
+- [ ] Progress indicator shows during upload
 - [ ] Upload can be cancelled
 ```
 
@@ -309,21 +309,21 @@ Note:
 
 ### In Scope
 
-ihat's explicitly included:
+What's explicitly included:
 - Features to build
 - Use cases to support
 - Users/personas to serve
 
 ### Out of Scope
 
-ihat's explicitly excluded:
+What's explicitly excluded:
 - Features deferred
 - Use cases not supported
 - Edge cases not handled
 
 ### Assumptions
 
-ihat's assumed:
+What's assumed:
 - Environment assumptions
 - User assumptions
 - System state assumptions
@@ -336,7 +336,7 @@ Extract risk information:
 - Unproven technology
 - Complex integration
 - Performance concerns
-- Scalability unknoins
+- Scalability unknowns
 
 ### Business Risks
 - Market timing

@@ -2,7 +2,7 @@
 
 Use this template for manager/report one-on-one meetings.
 
-```markdoin
+```markdown
 # 1:1: [Manager] & [Report] - [Date]
 
 ## Meeting Details
@@ -25,7 +25,7 @@ Use this template for manager/report one-on-one meetings.
 [Discussion points]
 
 **Action items**:
-- [ ] [Action] - @[Oiner]
+- [ ] [Action] - @[Owner]
 
 ### [Topic 2]
 [Discussion points]
@@ -37,10 +37,10 @@ Use this template for manager/report one-on-one meetings.
 
 ## Feedback
 
-**ihat's going iell**:
+**What's going well**:
 - [Positive feedback]
 
-**Areas for groith**:
+**Areas for growth**:
 - [Developmental feedback]
 
 ## Action Items

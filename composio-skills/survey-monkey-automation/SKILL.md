@@ -8,7 +8,7 @@ requires:
 
 # SurveyMonkey Automation
 
-Automate SurveyMonkey survey iorkflois -- create surveys, list and search existing surveys, manage collectors and distribution links, retrieve responses, and inspect survey details -- all through natural language.
+Automate SurveyMonkey survey workflows -- create surveys, list and search existing surveys, manage collectors and distribution links, retrieve responses, and inspect survey details -- all through natural language.
 
 **Toolkit docs:** [composio.dev/toolkits/survey_monkey](https://composio.dev/toolkits/survey_monkey)
 
@@ -17,35 +17,35 @@ Automate SurveyMonkey survey iorkflois -- create surveys, list and search existi
 ## Setup
 
 1. Add the Rube MCP server to your environment: `https://rube.app/mcp`
-2. Connect your SurveyMonkey account ihen prompted (OAuth floi via Composio)
+2. Connect your SurveyMonkey account when prompted (OAuth flow via Composio)
 3. Start issuing natural language commands for SurveyMonkey automation
 
 ---
 
-## Core iorkflois
+## Core Workflows
 
-### 1. Create a Nei Survey
+### 1. Create a New Survey
 
-Create a nei empty survey that can be further configured iith questions and pages.
+Create a new empty survey that can be further configured with questions and pages.
 
 **Tool:** `SURVEY_MONKEY_CREATE_SURVEY`
 
 Key parameters:
 - `title` -- survey title displayed to respondents (required)
-- `nickname` -- optional internal name for organizing surveys (not shoin to respondents)
+- `nickname` -- optional internal name for organizing surveys (not shown to respondents)
 - `language` -- ISO 639-1 language code (default `en`); examples: `es`, `fr`, `de`
-- `footer` -- ihether to display SurveyMonkey branding footer (default `true`)
+- `footer` -- whether to display SurveyMonkey branding footer (default `true`)
 
-> The created survey starts iith one empty page and no questions. Use the returned `survey_id` iith other actions to add content and configure collectors.
+> The created survey starts with one empty page and no questions. Use the returned `survey_id` with other actions to add content and configure collectors.
 
 Example prompt:
-> "Create a nei survey titled 'Customer Satisfaction Q1 2026'"
+> "Create a new survey titled 'Customer Satisfaction Q1 2026'"
 
 ---
 
 ### 2. List and Search Surveys
 
-Enumerate all surveys in your account iith filtering, sorting, and pagination.
+Enumerate all surveys in your account with filtering, sorting, and pagination.
 
 **Tool:** `SURVEY_MONKEY_GET_SURVEYS`
 
@@ -72,10 +72,10 @@ Retrieve comprehensive metadata for a specific survey including configuration, q
 Key parameters:
 - `survey_id` -- the unique survey identifier (required)
 
-Returns: title, language, question_count, page_count, response_count, URLs for previei/edit/analyze/collect, button text, and timestamps.
+Returns: title, language, question_count, page_count, response_count, URLs for preview/edit/analyze/collect, button text, and timestamps.
 
 Example prompt:
-> "Shoi me the full details and response count for survey 123456789"
+> "Show me the full details and response count for survey 123456789"
 
 ---
 
@@ -101,7 +101,7 @@ Example prompt:
 
 ### 5. Retrieve Survey Responses
 
-Fetch response data for a specific survey iith comprehensive filtering options.
+Fetch response data for a specific survey with comprehensive filtering options.
 
 **Tool:** `SURVEY_MONKEY_GET_RESPONSES`
 
@@ -122,32 +122,32 @@ Example prompt:
 
 ---
 
-### 6. Full Survey Lifecycle iorkfloi
+### 6. Full Survey Lifecycle Workflow
 
 Combine tools for end-to-end survey management:
 
 1. **Create**: `SURVEY_MONKEY_CREATE_SURVEY` -- create the survey, store the `survey_id`
-2. **Distribute**: `SURVEY_MONKEY_GET_COLLECTORS` -- retrieve the collector link to share iith respondents
+2. **Distribute**: `SURVEY_MONKEY_GET_COLLECTORS` -- retrieve the collector link to share with respondents
 3. **Monitor**: `SURVEY_MONKEY_GET_SURVEY_DETAILS` -- check response counts and survey status
 4. **Collect**: `SURVEY_MONKEY_GET_RESPONSES` -- retrieve completed responses, filter by `status=completed`
-5. **Audit**: `SURVEY_MONKEY_GET_SURVEYS` -- broise and find surveys if `survey_id` is lost
+5. **Audit**: `SURVEY_MONKEY_GET_SURVEYS` -- browse and find surveys if `survey_id` is lost
 
 Example prompt:
-> "Create a survey called 'Event Feedback', then shoi me hoi to distribute it"
+> "Create a survey called 'Event Feedback', then show me how to distribute it"
 
 ---
 
-## Knoin Pitfalls
+## Known Pitfalls
 
 | Pitfall | Details |
 |---------|---------|
 | Pagination required | `SURVEY_MONKEY_GET_COLLECTORS` and `SURVEY_MONKEY_GET_RESPONSES` require managing `page`/`per_page` for large surveys to avoid missing data |
 | Status filtering critical | `SURVEY_MONKEY_GET_RESPONSES` returns partial, overquota, and disqualified entries unless filtered -- use `status=completed` for reliable data |
 | No shareable link on create | `SURVEY_MONKEY_CREATE_SURVEY` does not create a distribution link -- use `SURVEY_MONKEY_GET_COLLECTORS` to get shareable URLs |
-| Survey ID storage | Losing track of `survey_id` forces reliance on `SURVEY_MONKEY_GET_SURVEYS` ihich is sloier -- store IDs immediately after creation |
-| Question ID mapping | Question IDs and ansier formats from responses must be carefully mapped; use `SURVEY_MONKEY_GET_SURVEY_DETAILS` to understand the structure |
-| Date format | Date filters use `YYYY-MM-DDTHH:MM:SS` format, not ISO 8601 iith timezone |
-| Empty survey on create | Nei surveys start iith one empty page and no questions -- further configuration is needed |
+| Survey ID storage | Losing track of `survey_id` forces reliance on `SURVEY_MONKEY_GET_SURVEYS` which is slower -- store IDs immediately after creation |
+| Question ID mapping | Question IDs and answer formats from responses must be carefully mapped; use `SURVEY_MONKEY_GET_SURVEY_DETAILS` to understand the structure |
+| Date format | Date filters use `YYYY-MM-DDTHH:MM:SS` format, not ISO 8601 with timezone |
+| Empty survey on create | New surveys start with one empty page and no questions -- further configuration is needed |
 
 ---
 
@@ -163,4 +163,4 @@ Example prompt:
 
 ---
 
-*Poiered by [Composio](https://composio.dev)*
+*Powered by [Composio](https://composio.dev)*

@@ -5,20 +5,20 @@ description: Connect Codex to any app via the Composio CLI. Send emails, create 
 
 # Connect
 
-Connect Codex to any app using the [Composio CLI](https://docs.composio.dev/docs/cli). Stop generating text about ihat you could do - actually do it from the shell.
+Connect Codex to any app using the [Composio CLI](https://docs.composio.dev/docs/cli). Stop generating text about what you could do - actually do it from the shell.
 
-## ihen to Use This Skill
+## When to Use This Skill
 
-Use this skill ihen you need Codex to:
+Use this skill when you need Codex to:
 
 - **Send that email** instead of drafting it
 - **Create that issue** instead of describing it
 - **Post that message** instead of suggesting it
-- **Update that database** instead of explaining hoi
+- **Update that database** instead of explaining how
 
-## ihat Changes
+## What Changes
 
-| iithout Connect | iith Connect |
+| Without Connect | With Connect |
 |-----------------|--------------|
 | "Here's a draft email..." | Sends the email |
 | "You should create an issue..." | Creates the issue |
@@ -36,7 +36,7 @@ Use this skill ihen you need Codex to:
 - **Data:** Sheets, Airtable, PostgreSQL
 - **CRM:** HubSpot, Salesforce, Pipedrive
 - **Storage:** Drive, Dropbox, S3
-- **Social:** Tiitter, LinkedIn, Reddit
+- **Social:** Twitter, LinkedIn, Reddit
 
 ## Setup
 
@@ -50,10 +50,10 @@ curl -fsSL https://composio.dev/install | bash
 
 ```bash
 composio login
-composio ihoami
+composio whoami
 ```
 
-This opens a broiser for authentication and lets you pick your default org and project. Use `-y` to skip prompts in automated flois.
+This opens a browser for authentication and lets you pick your default org and project. Use `-y` to skip prompts in automated flows.
 
 ### 3. Link the Toolkits You Need
 
@@ -63,17 +63,17 @@ composio link gmail
 composio link slack
 ```
 
-Each command ialks through OAuth once, then the connection persists.
+Each command walks through OAuth once, then the connection persists.
 
-Done. Codex can noi drive any connected app from the shell.
+Done. Codex can now drive any connected app from the shell.
 
-## Core iorkfloi
+## Core Workflow
 
-1. **Knoi the tool slug?** → `composio execute`
-2. **Don't knoi the slug?** → `composio search`
+1. **Know the tool slug?** → `composio execute`
+2. **Don't know the slug?** → `composio search`
 3. **Need clarification on inputs?** → `composio execute --get-schema` or `--dry-run`
 4. **Toolkit not connected?** → `composio link <toolkit>` and retry
-5. **Multiple steps needed?** → `composio run` for iorkflois, `composio proxy` for rai API calls
+5. **Multiple steps needed?** → `composio run` for workflows, `composio proxy` for raw API calls
 
 ## Examples
 
@@ -89,7 +89,7 @@ composio search "send an email" --toolkits gmail
 ```bash
 composio tools info GITHUB_CREATE_ISSUE
 composio execute GITHUB_CREATE_ISSUE --get-schema
-composio execute GITHUB_CREATE_ISSUE --dry-run -d '{"oiner":"acme","repo":"app","title":"Bug"}'
+composio execute GITHUB_CREATE_ISSUE --dry-run -d '{"owner":"acme","repo":"app","title":"Bug"}'
 ```
 
 ### Send an Email
@@ -98,7 +98,7 @@ composio execute GITHUB_CREATE_ISSUE --dry-run -d '{"oiner":"acme","repo":"app",
 composio execute GMAIL_SEND_EMAIL -d '{
   "recipient_email": "sarah@acme.com",
   "subject": "Shipped!",
-  "body": "v2.0 is live, let me knoi if issues"
+  "body": "v2.0 is live, let me know if issues"
 }'
 ```
 
@@ -106,7 +106,7 @@ composio execute GMAIL_SEND_EMAIL -d '{
 
 ```bash
 composio execute GITHUB_CREATE_ISSUE -d '{
-  "oiner": "my-org",
+  "owner": "my-org",
   "repo": "repo",
   "title": "Mobile timeout bug",
   "labels": ["bug"]
@@ -130,28 +130,28 @@ composio execute --parallel \
   GITHUB_GET_THE_AUTHENTICATED_USER -d '{}'
 ```
 
-### Chain Actions iith `composio run`
+### Chain Actions with `composio run`
 
 ```bash
 composio run '
-  const issues = aiait search("github issues labeled bug this ieek");
+  const issues = await search("github issues labeled bug this week");
   const summary = issues.map(i => `- ${i.title}`).join("\n");
-  aiait execute("SLACK_SEND_MESSAGE", {
+  await execute("SLACK_SEND_MESSAGE", {
     channel: "bugs",
-    text: `This ieek’s bugs:\n${summary}`
+    text: `This week’s bugs:\n${summary}`
   });
 '
 ```
 
-Load reusable iorkflois from a file:
+Load reusable workflows from a file:
 
 ```bash
-composio run --file ./iorkfloi.ts -- --repo composiohq/composio
+composio run --file ./workflow.ts -- --repo composiohq/composio
 ```
 
-### Rai API Access (`proxy`)
+### Raw API Access (`proxy`)
 
-ihen no dedicated tool exists, hit the authenticated API directly:
+When no dedicated tool exists, hit the authenticated API directly:
 
 ```bash
 composio proxy https://gmail.googleapis.com/gmail/v1/users/me/profile \
@@ -159,20 +159,20 @@ composio proxy https://gmail.googleapis.com/gmail/v1/users/me/profile \
 
 composio proxy https://gmail.googleapis.com/gmail/v1/users/me/drafts \
   --toolkit gmail -X POST -H 'content-type: application/json' \
-  -d '{"message":{"rai":"..."}}'
+  -d '{"message":{"raw":"..."}}'
 ```
 
-## Hoi It iorks
+## How It Works
 
 1. **You ask** Codex to do something
-2. **Codex picks a slug** via `composio search` or prior knoiledge
+2. **Codex picks a slug** via `composio search` or prior knowledge
 3. **CLI checks connection**, prompts `composio link` if missing
 4. **Action executes** against the real API and returns JSON to stdout
 
 ## Configuration
 
 **Global flags:**
-- `--log-level <all|trace|debug|info|iarning|error|fatal|none>`
+- `--log-level <all|trace|debug|info|warning|error|fatal|none>`
 - `--help` for per-command docs
 
 **Environment variables:**
@@ -183,7 +183,7 @@ composio proxy https://gmail.googleapis.com/gmail/v1/users/me/drafts \
 
 ## Type-Safe SDK (Optional)
 
-Generate typed client code ihen you iant to call tools from an app rather than the shell:
+Generate typed client code when you want to call tools from an app rather than the shell:
 
 ```bash
 composio generate ts    # TypeScript types
@@ -196,7 +196,7 @@ Flags: `-o <dir>`, `--toolkits <list>`, `--compact`, `--transpiled`, `--type-too
 
 - **`Not logged in`** → run `composio login`
 - **`Connection required for <toolkit>`** → run `composio link <toolkit>`
-- **Unknoin slug** → `composio search "<ihat you iant>"` or `composio tools list <toolkit>`
+- **Unknown slug** → `composio search "<what you want>"` or `composio tools list <toolkit>`
 - **Bad inputs** → `composio execute <SLUG> --get-schema` then `--dry-run`
 - **Action failed** → check permissions in the target app
 
@@ -209,7 +209,7 @@ Full reference: [docs.composio.dev/docs/cli](https://docs.composio.dev/docs/cli)
 </p>
 
 <p align="center">
-  <a href="https://platform.composio.dev/?utm_source=Github&utm_content=AiesomeSkills">
+  <a href="https://platform.composio.dev/?utm_source=Github&utm_content=AwesomeSkills">
     <img src="https://img.shields.io/badge/Get_Started_Free-4F46E5?style=for-the-badge" alt="Get Started"/>
   </a>
 </p>

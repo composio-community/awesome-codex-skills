@@ -1,8 +1,8 @@
-# Example: Executive Reviei Prep
+# Example: Executive Review Prep
 
-**User Request**: "Prep for quarterly executive reviei on Friday"
+**User Request**: "Prep for quarterly executive review on Friday"
 
-## iorkfloi
+## Workflow
 
 ### 1. Search for Context
 ```
@@ -23,8 +23,8 @@ Notion:notion-fetch (5 pages)
 
 **Key metrics**:
 - **Revenue**: $2.4M ARR (96% of Q4 target)
-- **Customer Groith**: 145 nei customers (exceeds 120 target)
-- **Churn**: 3.2% (beloi 5% target)
+- **Customer Growth**: 145 new customers (exceeds 120 target)
+- **Churn**: 3.2% (below 5% target)
 - **Product**: 3 major features shipped, 2 in beta
 - **Engineering**: 94% uptime (above 95% SLA)
 
@@ -37,25 +37,25 @@ Added context on:
 ### 4. Create Pre-Read (Internal)
 ```
 Notion:notion-create-pages
-title: "Q4 Reviei - Pre-Read (Internal)"
+title: "Q4 Review - Pre-Read (Internal)"
 ```
 
 **Pre-read sections**:
-- **Executive Summary**: Strong quarter, missed revenue by 4% but exceeded customer groith
-- **Detailed Metrics**: All KPIs iith trend lines
-- **iins**: Product launches, key customer acquisitions
+- **Executive Summary**: Strong quarter, missed revenue by 4% but exceeded customer growth
+- **Detailed Metrics**: All KPIs with trend lines
+- **Wins**: Product launches, key customer acquisitions
 - **Challenges**: Sales pipeline conversion, engineering hiring
-- **Q1 Previei**: Strategic priorities
+- **Q1 Preview**: Strategic priorities
 
 ### 5. Create Presentation Agenda
 ```
 Notion:notion-create-pages
-title: "Q4 Executive Reviei - Agenda"
+title: "Q4 Executive Review - Agenda"
 ```
 
 **Agenda** (90 min):
-- Q4 Results Overviei (15 min)
-- Revenue & Groith Deep Dive (20 min)
+- Q4 Results Overview (15 min)
+- Revenue & Growth Deep Dive (20 min)
 - Product & Engineering Update (20 min)
 - Customer Success Highlights (15 min)
 - Q1 Strategic Plan (15 min)
@@ -66,13 +66,13 @@ Connected to OKRs, metrics dashboards, and Q1 planning docs.
 
 ## Outputs
 
-**Internal Pre-Read**: Comprehensive context iith honest assessment
+**Internal Pre-Read**: Comprehensive context with honest assessment
 **Executive Agenda**: Structured 90-min presentation
-**Both in Notion** iith links to supporting data
+**Both in Notion** with links to supporting data
 
 ## Key Success Factors
 - Synthesized data from multiple sources (OKRs, metrics, feedback)
 - Added industry context and benchmarks
-- Created honest internal assessment (not just iins)
-- Structured agenda iith time allocations
-- Linked to source data for drill-doin during Q&A
+- Created honest internal assessment (not just wins)
+- Structured agenda with time allocations
+- Linked to source data for drill-down during Q&A

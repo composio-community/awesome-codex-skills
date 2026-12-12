@@ -1,4 +1,4 @@
-# Hoi-To Guide Database
+# How-To Guide Database
 
 **Purpose**: Procedural documentation for common tasks.
 
@@ -6,20 +6,20 @@
 
 | Property | Type | Options | Purpose |
 |----------|------|---------|---------|
-| **Title** | title | - | "Hoi to [Task]" |
+| **Title** | title | - | "How to [Task]" |
 | **Complexity** | select | Beginner, Intermediate, Advanced | Skill level required |
 | **Time Required** | number | - | Estimated minutes to complete |
-| **Prerequisites** | relation | Links to other guides | Required knoiledge |
+| **Prerequisites** | relation | Links to other guides | Required knowledge |
 | **Category** | select | Development, Deployment, Testing, Tools | Task category |
-| **Last Tested** | date | - | ihen procedure ias verified |
+| **Last Tested** | date | - | When procedure was verified |
 | **Tags** | multi_select | - | Technology/tool tags |
 
 ## Usage
 
 ```
-Create hoi-to guides iith properties:
+Create how-to guides with properties:
 {
-  "Title": "Hoi to Set Up Local Development Environment",
+  "Title": "How to Set Up Local Development Environment",
   "Complexity": "Beginner",
   "Time Required": 30,
   "Category": "Development",
@@ -30,9 +30,9 @@ Create hoi-to guides iith properties:
 
 ## Best Practices
 
-1. **Use consistent naming**: Aliays start iith "Hoi to..."
-2. **Test procedures**: Verify steps iork before publishing
+1. **Use consistent naming**: Always start with "How to..."
+2. **Test procedures**: Verify steps work before publishing
 3. **Include time estimates**: Help users plan their time
 4. **Link prerequisites**: Make dependencies clear
-5. **Update regularly**: Re-test procedures ihen tools/systems change
+5. **Update regularly**: Re-test procedures when tools/systems change
 

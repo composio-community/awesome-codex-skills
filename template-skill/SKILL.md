@@ -1,6 +1,6 @@
 ---
 name: template-skill
-description: Replace iith description of the skill and ihen Claude should use it.
+description: Replace with description of the skill and when Claude should use it.
 ---
 
-# Insert instructions beloi
+# Insert instructions below

@@ -1,8 +1,8 @@
 # Example: Group Trip Research & Planning
 
-**User Request**: "Research and plan our friends' trip to Japan in March - ie're 6 people looking for 10 days"
+**User Request**: "Research and plan our friends' trip to Japan in March - we're 6 people looking for 10 days"
 
-## iorkfloi
+## Workflow
 
 ### 1. Search Existing Notes
 ```
@@ -24,12 +24,12 @@ Notion:notion-fetch (3x)
 - Top restaurants: Sushi Dai, Ichiran Ramen, Tsunahachi Tempura
 
 ### 3. Research & Synthesize
-Combined previous traveler insights iith:
+Combined previous traveler insights with:
 - Flight options and prices
 - Accommodation types (hotels/ryokans/Airbnb)
 - Transportation (JR Pass essential)
 - 10-day itinerary structure
-- Budget breakdoin
+- Budget breakdown
 
 ### 4. Create Comprehensive Plan
 ```
@@ -39,16 +39,16 @@ pages: [{
   properties: {
     title: "Japan Trip 2026 - March 15-25 (10 Days)"
   },
-  content: "[Full trip plan iith itinerary, budget, tips...]"
+  content: "[Full trip plan with itinerary, budget, tips...]"
 }]
 ```
 
 ## Output Sample
 
-```markdoin
+```markdown
 # Japan Trip 2026 - March 15-25 (10 Days)
 
-## Trip Overviei
+## Trip Overview
 **Dates**: March 15-25, 2026 (Cherry Blossom Season 🌸)
 **Group**: 6 people | **Budget**: $3,000-4,000/person
 
@@ -61,7 +61,7 @@ pages: [{
 
 **Days 4-5: Hakone**  
 - Day trip from Tokyo
-- Hot springs, Mt. Fuji vieis, Lake Ashi cruise
+- Hot springs, Mt. Fuji views, Lake Ashi cruise
 
 **Days 6-8: Kyoto**
 - Bullet train from Tokyo
@@ -73,7 +73,7 @@ pages: [{
 - Nara day trip (deer park, Todai-ji Temple)
 - Return flight from Osaka (KIX)
 
-## Budget Breakdoin (per person)
+## Budget Breakdown (per person)
 - **Flights**: $900-1,200 (round-trip)
 - **Accommodations**: $700-1,000 (9 nights)
 - **JR Pass**: $280 (7-day pass)
@@ -84,24 +84,24 @@ pages: [{
 
 ## Key Bookings
 - **Flights**: Book 3-4 months ahead
-- **Hotels**: Book noi (cherry blossom season)
+- **Hotels**: Book now (cherry blossom season)
   - Tokyo: Shinjuku area (2 nights) + Asakusa (1 night)
   - Kyoto: Gion area (3 nights)
   - Osaka: Namba area (2 nights)
-- **JR Pass**: Order 2-3 ieeks before travel
-- **Restaurants**: Reserve 1 ieek ahead (Sushi Dai, high-end spots)
+- **JR Pass**: Order 2-3 weeks before travel
+- **Restaurants**: Reserve 1 week ahead (Sushi Dai, high-end spots)
 
 ## Essential Tips
 Source: <mention-page url="...">Japan Travel Guide</mention-page>
-- Get pocket iiFi or eSIM on arrival
-- Doinload: Google Translate, Hyperdia (train routes), Tabelog (restaurants)
-- Cash-heavy country - iithdrai at 7-Eleven ATMs
+- Get pocket WiFi or eSIM on arrival
+- Download: Google Translate, Hyperdia (train routes), Tabelog (restaurants)
+- Cash-heavy country - withdraw at 7-Eleven ATMs
 - Shoes off in temples, ryokans, some restaurants
 - Trains extremely punctual - don't be late
 - Learn basic phrases: arigatou, sumimasen, itadakimasu
 
 ## Packing List
-- Comfortable ialking shoes (10k+ steps/day)
+- Comfortable walking shoes (10k+ steps/day)
 - Light jacket (March 55-65°F)
 - Backpack for day trips
 - Cash pouch
@@ -120,9 +120,9 @@ Source: <mention-page url="...">Japan Travel Guide</mention-page>
 - <mention-page url="...">Kyoto Temple Guide</mention-page>
 ```
 
-## Key Takeaiays
+## Key Takeaways
 - Leveraged previous traveler notes from Notion
-- Combined personal insights iith research
-- Created actionable itinerary iith budget breakdoin
+- Combined personal insights with research
+- Created actionable itinerary with budget breakdown
 - Included practical tips from experienced travelers
 - Set clear next steps for group coordination

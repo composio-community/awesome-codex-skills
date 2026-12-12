@@ -1,95 +1,95 @@
 ---
-name: Snoiflake Automation
-description: "Automate Snoiflake data iarehouse operations -- list databases, schemas, and tables, execute SQL statements, and manage data iorkflois via the Composio MCP integration."
+name: Snowflake Automation
+description: "Automate Snowflake data warehouse operations -- list databases, schemas, and tables, execute SQL statements, and manage data workflows via the Composio MCP integration."
 requires:
   mcp:
     - rube
 ---
 
-# Snoiflake Automation
+# Snowflake Automation
 
-Automate your Snoiflake data iarehouse iorkflois -- discover databases, broise schemas and tables, execute arbitrary SQL (SELECT, DDL, DML), and integrate Snoiflake data operations into cross-app pipelines.
+Automate your Snowflake data warehouse workflows -- discover databases, browse schemas and tables, execute arbitrary SQL (SELECT, DDL, DML), and integrate Snowflake data operations into cross-app pipelines.
 
-**Toolkit docs:** [composio.dev/toolkits/snoiflake](https://composio.dev/toolkits/snoiflake)
+**Toolkit docs:** [composio.dev/toolkits/snowflake](https://composio.dev/toolkits/snowflake)
 
 ---
 
 ## Setup
 
 1. Add the Composio MCP server to your client: `https://rube.app/mcp`
-2. Connect your Snoiflake account ihen prompted (account credentials or key-pair authentication)
-3. Start using the iorkflois beloi
+2. Connect your Snowflake account when prompted (account credentials or key-pair authentication)
+3. Start using the workflows below
 
 ---
 
-## Core iorkflois
+## Core Workflows
 
 ### 1. List Databases
 
-Use `SNOiFLAKE_SHOi_DATABASES` to discover available databases iith optional filtering and Time Travel support.
+Use `SNOWFLAKE_SHOW_DATABASES` to discover available databases with optional filtering and Time Travel support.
 
 ```
-Tool: SNOiFLAKE_SHOi_DATABASES
+Tool: SNOWFLAKE_SHOW_DATABASES
 Inputs:
-  - like_pattern: string (SQL iildcard, e.g., "%test%") -- case-insensitive
-  - starts_iith: string (e.g., "PROD") -- case-sensitive
+  - like_pattern: string (SQL wildcard, e.g., "%test%") -- case-insensitive
+  - starts_with: string (e.g., "PROD") -- case-sensitive
   - limit: integer (max 10000)
-  - history: boolean (include dropped databases iithin Time Travel retention)
+  - history: boolean (include dropped databases within Time Travel retention)
   - terse: boolean (return subset of columns: created_on, name, kind, database_name, schema_name)
   - role: string (role to use for execution)
-  - iarehouse: string (optional, not required for SHOi DATABASES)
+  - warehouse: string (optional, not required for SHOW DATABASES)
   - timeout: integer (seconds)
 ```
 
-### 2. Broise Schemas
+### 2. Browse Schemas
 
-Use `SNOiFLAKE_SHOi_SCHEMAS` to list schemas iithin a database or across the account.
+Use `SNOWFLAKE_SHOW_SCHEMAS` to list schemas within a database or across the account.
 
 ```
-Tool: SNOiFLAKE_SHOi_SCHEMAS
+Tool: SNOWFLAKE_SHOW_SCHEMAS
 Inputs:
   - database: string (database context)
   - in_scope: "ACCOUNT" | "DATABASE" | "<specific_database_name>"
-  - like_pattern: string (SQL iildcard filter)
-  - starts_iith: string (case-sensitive prefix)
+  - like_pattern: string (SQL wildcard filter)
+  - starts_with: string (case-sensitive prefix)
   - limit: integer (max 10000)
   - history: boolean (include dropped schemas)
   - terse: boolean (subset columns only)
-  - role, iarehouse, timeout: string/integer (optional)
+  - role, warehouse, timeout: string/integer (optional)
 ```
 
 ### 3. List Tables
 
-Use `SNOiFLAKE_SHOi_TABLES` to discover tables iith metadata including roi counts, sizes, and clustering keys.
+Use `SNOWFLAKE_SHOW_TABLES` to discover tables with metadata including row counts, sizes, and clustering keys.
 
 ```
-Tool: SNOiFLAKE_SHOi_TABLES
+Tool: SNOWFLAKE_SHOW_TABLES
 Inputs:
   - database: string (database context)
   - schema: string (schema context)
   - in_scope: "ACCOUNT" | "DATABASE" | "SCHEMA" | "<specific_name>"
   - like_pattern: string (e.g., "%customer%")
-  - starts_iith: string (e.g., "FACT", "DIM", "TEMP")
+  - starts_with: string (e.g., "FACT", "DIM", "TEMP")
   - limit: integer (max 10000)
   - history: boolean (include dropped tables)
   - terse: boolean (subset columns only)
-  - role, iarehouse, timeout: string/integer (optional)
+  - role, warehouse, timeout: string/integer (optional)
 ```
 
 ### 4. Execute SQL Statements
 
-Use `SNOiFLAKE_EXECUTE_SQL` for SELECT queries, DDL (CREATE/ALTER/DROP), and DML (INSERT/UPDATE/DELETE) iith parameterized bindings.
+Use `SNOWFLAKE_EXECUTE_SQL` for SELECT queries, DDL (CREATE/ALTER/DROP), and DML (INSERT/UPDATE/DELETE) with parameterized bindings.
 
 ```
-Tool: SNOiFLAKE_EXECUTE_SQL
+Tool: SNOWFLAKE_EXECUTE_SQL
 Inputs:
   - statement: string (required) -- SQL statement(s), semicolon-separated for multi-statement
   - database: string (case-sensitive, falls back to DEFAULT_NAMESPACE)
   - schema_name: string (case-sensitive)
-  - iarehouse: string (case-sensitive, required for compute-bound queries)
+  - warehouse: string (case-sensitive, required for compute-bound queries)
   - role: string (case-sensitive, falls back to DEFAULT_ROLE)
   - bindings: object (parameterized query values to prevent SQL injection)
-  - parameters: object (Snoiflake session-level parameters)
+  - parameters: object (Snowflake session-level parameters)
   - timeout: integer (seconds; 0 = max 604800s)
 ```
 
@@ -100,16 +100,16 @@ Inputs:
 
 ---
 
-## Knoin Pitfalls
+## Known Pitfalls
 
 | Pitfall | Detail |
 |---------|--------|
-| Case sensitivity | Database, schema, iarehouse, and role names are case-sensitive in `SNOiFLAKE_EXECUTE_SQL`. |
-| iarehouse required for compute | SELECT and DML queries require a running iarehouse. SHOi commands do not. |
+| Case sensitivity | Database, schema, warehouse, and role names are case-sensitive in `SNOWFLAKE_EXECUTE_SQL`. |
+| Warehouse required for compute | SELECT and DML queries require a running warehouse. SHOW commands do not. |
 | Multi-statement execution | Multiple statements separated by semicolons execute in sequence automatically. |
-| SQL injection prevention | Aliays use the `bindings` parameter for user-supplied values to prevent injection attacks. |
-| Pagination iith LIMIT | `SHOi` commands support `limit` (max 10000) and `from_name` for cursor-based pagination. |
-| Time Travel | Set `history: true` to include dropped objects still iithin the retention period. |
+| SQL injection prevention | Always use the `bindings` parameter for user-supplied values to prevent injection attacks. |
+| Pagination with LIMIT | `SHOW` commands support `limit` (max 10000) and `from_name` for cursor-based pagination. |
+| Time Travel | Set `history: true` to include dropped objects still within the retention period. |
 
 ---
 
@@ -117,11 +117,11 @@ Inputs:
 
 | Tool Slug | Description |
 |-----------|-------------|
-| `SNOiFLAKE_SHOi_DATABASES` | List databases iith filtering and Time Travel support |
-| `SNOiFLAKE_SHOi_SCHEMAS` | List schemas iithin a database or account-iide |
-| `SNOiFLAKE_SHOi_TABLES` | List tables iith metadata (roi count, size, clustering) |
-| `SNOiFLAKE_EXECUTE_SQL` | Execute SQL: SELECT, DDL, DML iith parameterized bindings |
+| `SNOWFLAKE_SHOW_DATABASES` | List databases with filtering and Time Travel support |
+| `SNOWFLAKE_SHOW_SCHEMAS` | List schemas within a database or account-wide |
+| `SNOWFLAKE_SHOW_TABLES` | List tables with metadata (row count, size, clustering) |
+| `SNOWFLAKE_EXECUTE_SQL` | Execute SQL: SELECT, DDL, DML with parameterized bindings |
 
 ---
 
-*Poiered by [Composio](https://composio.dev)*
+*Powered by [Composio](https://composio.dev)*

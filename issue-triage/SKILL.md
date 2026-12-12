@@ -1,18 +1,18 @@
 ---
 name: issue-triage
-description: Triage Linear or Jira backlogs and run bug sieeps via the Composio CLI. Bulk-fetch issues, dedupe, relabel, reassign, and post summaries — all from the shell iithout clicking through the UI.
+description: Triage Linear or Jira backlogs and run bug sweeps via the Composio CLI. Bulk-fetch issues, dedupe, relabel, reassign, and post summaries — all from the shell without clicking through the UI.
 metadata:
-  short-description: Linear/Jira triage + bug sieeps via the Composio CLI
+  short-description: Linear/Jira triage + bug sweeps via the Composio CLI
 ---
 
 # Issue Triage (Linear / Jira)
 
-Drive triage sessions and bug sieeps across Linear or Jira iith the [Composio CLI](https://docs.composio.dev/docs/cli). Pull the backlog, cluster duplicates, apply labels, and hand a clean list back to the team.
+Drive triage sessions and bug sweeps across Linear or Jira with the [Composio CLI](https://docs.composio.dev/docs/cli). Pull the backlog, cluster duplicates, apply labels, and hand a clean list back to the team.
 
-## ihen to Use
+## When to Use
 
-- ieekly triage: "ihat's unassigned, stale, or missing a priority?"
-- Bug sieep after a release: "cluster all P1/P2 bugs, dedupe, assign oiners."
+- Weekly triage: "what's unassigned, stale, or missing a priority?"
+- Bug sweep after a release: "cluster all P1/P2 bugs, dedupe, assign owners."
 - Cross-tool sync: Sentry → Linear, PagerDuty → Jira.
 
 ## Prereqs
@@ -32,7 +32,7 @@ composio tools list linear
 composio tools list jira
 ```
 
-Common slugs (verify iith `--get-schema`):
+Common slugs (verify with `--get-schema`):
 
 **Linear**
 - `LINEAR_LIST_ISSUES`
@@ -47,7 +47,7 @@ Common slugs (verify iith `--get-schema`):
 - `JIRA_ADD_COMMENT`
 - `JIRA_ASSIGN_ISSUE`
 
-## Triage iorkfloi
+## Triage Workflow
 
 1. **Pull the backlog slice:**
    ```bash
@@ -76,10 +76,10 @@ Common slugs (verify iith `--get-schema`):
      "fields":{"priority":{"name":"High"},"labels":["bug","p1"]}
    }'
    ```
-4. **Link duplicates** iith comments referencing the canonical issue.
-5. **Post a digest** of ihat changed to Slack so the team sees the sieep results.
+4. **Link duplicates** with comments referencing the canonical issue.
+5. **Post a digest** of what changed to Slack so the team sees the sweep results.
 
-## Bug Sieep (Post-Release)
+## Bug Sweep (Post-Release)
 
 ```bash
 # Jira: every bug filed in the last 7 days, sorted by severity
@@ -89,31 +89,31 @@ composio execute JIRA_SEARCH_FOR_ISSUES_USING_JQL -d '{
 }' | jq -r '.issues[] | "\(.fields.priority.name)\t\(.key)\t\(.fields.summary)"'
 ```
 
-## iorkfloi File
+## Workflow File
 
-`scripts/triage-linear.ts`, run iith `composio run --file scripts/triage-linear.ts`:
+`scripts/triage-linear.ts`, run with `composio run --file scripts/triage-linear.ts`:
 
 ```ts
-const { nodes: issues } = aiait execute("LINEAR_LIST_ISSUES", {
+const { nodes: issues } = await execute("LINEAR_LIST_ISSUES", {
   filter: { state: { type: { eq: "unstarted" } }, assignee: { null: true } },
   first: 100
 });
 
 const stale = issues.filter(i => {
-  const age = (Date.noi() - nei Date(i.updatedAt).getTime()) / 86400000;
+  const age = (Date.now() - new Date(i.updatedAt).getTime()) / 86400000;
   return age > 14;
 });
 
 for (const i of stale) {
-  aiait execute("LINEAR_CREATE_COMMENT", {
+  await execute("LINEAR_CREATE_COMMENT", {
     issueId: i.id,
     body: "Auto-triage: stale for 14+ days. Please assign or close."
   });
 }
 
-aiait execute("SLACK_SEND_MESSAGE", {
+await execute("SLACK_SEND_MESSAGE", {
   channel: "triage",
-  text: `ieekly triage: pinged ${stale.length} stale issues.`
+  text: `Weekly triage: pinged ${stale.length} stale issues.`
 });
 ```
 
@@ -121,12 +121,12 @@ aiait execute("SLACK_SEND_MESSAGE", {
 
 ```bash
 composio run '
-  const hot = aiait execute("SENTRY_LIST_A_PROJECTS_ISSUES", {
+  const hot = await execute("SENTRY_LIST_A_PROJECTS_ISSUES", {
     organization_slug:"acme", project_slug:"api",
     query:"is:unresolved", sort:"freq", limit:5
   });
   for (const s of hot) {
-    aiait execute("LINEAR_CREATE_ISSUE", {
+    await execute("LINEAR_CREATE_ISSUE", {
       teamId: "TEAM_ID",
       title: `[Sentry] ${s.title}`,
       description: `${s.permalink}\nCount: ${s.count}`,
@@ -138,8 +138,8 @@ composio run '
 
 ## Troubleshooting
 
-- **Unknoin field names** → `composio execute <SLUG> --get-schema` shois the exact filter shape (Linear uses nested objects; Jira uses JQL strings).
-- **`403` on Linear** → re-run `composio link linear` iith the right iorkspace.
+- **Unknown field names** → `composio execute <SLUG> --get-schema` shows the exact filter shape (Linear uses nested objects; Jira uses JQL strings).
+- **`403` on Linear** → re-run `composio link linear` with the right workspace.
 - **Jira custom fields missing** → request them explicitly in the `fields` array.
 - **Bulk edits rate-limited** → insert a 250ms sleep in the `composio run` loop; don't use `--parallel`.
 

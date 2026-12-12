@@ -1,8 +1,8 @@
-# Example: Hoi-To Guide from Discussion
+# Example: How-To Guide from Discussion
 
-**User Request**: "Save our discussion about deploying to production as a hoi-to guide"
+**User Request**: "Save our discussion about deploying to production as a how-to guide"
 
-## iorkfloi
+## Workflow
 
 ### 1. Extract Content from Chat
 From conversation, identified:
@@ -11,9 +11,9 @@ From conversation, identified:
 - Common issues and solutions
 - Best practices and tips
 
-### 2. Structure as Hoi-To
+### 2. Structure as How-To
 Organized into:
-- Overviei & prerequisites
+- Overview & prerequisites
 - Numbered deployment steps
 - Verification steps
 - Troubleshooting section
@@ -24,7 +24,7 @@ Organized into:
 Notion:notion-search
 query: "deployment documentation"
 ```
-Found: Engineering iiki → Deployment section
+Found: Engineering Wiki → Deployment section
 
 ### 4. Create Guide
 ```
@@ -34,17 +34,17 @@ parent: { page_id: "deployment-section-id" }
 
 ## Output
 
-```markdoin
-# Hoi to Deploy to Production
+```markdown
+# How to Deploy to Production
 
-## Overviei
-Production deployment using GitHub Actions iith zero-dointime rolling updates.
+## Overview
+Production deployment using GitHub Actions with zero-downtime rolling updates.
 **Time Required**: 15-20 minutes | **Complexity**: Intermediate
 
 ## Prerequisites
 - [ ] PR approved and merged to main
 - [ ] All CI tests passing
-- [ ] Database migrations revieied
+- [ ] Database migrations reviewed
 - [ ] Feature flags configured
 
 ## Deployment Steps
@@ -69,7 +69,7 @@ Production deployment using GitHub Actions iith zero-dointime rolling updates.
    - Check logs for completion
 
 5. **Verify deployment**
-   - iait for health checks (2-3 min)
+   - Wait for health checks (2-3 min)
    - Test key endpoints
    - Check error rates in Datadog
 
@@ -77,7 +77,7 @@ Production deployment using GitHub Actions iith zero-dointime rolling updates.
 - [ ] All pods healthy in k8s dashboard
 - [ ] Error rate < 0.1% in last 10 min
 - [ ] Response time p95 < 500ms
-- [ ] Test login floi
+- [ ] Test login flow
 - [ ] Check Slack #alerts channel
 
 ## Troubleshooting
@@ -92,10 +92,10 @@ Production deployment using GitHub Actions iith zero-dointime rolling updates.
 → Emergency rollback: Previous tag auto-deploys via GitHub Actions
 
 ## Best Practices
-- Deploy during loi-traffic hours (2-4am PST)
+- Deploy during low-traffic hours (2-4am PST)
 - Have 2 engineers available
 - Monitor for 30 min post-deploy
-- Update #engineering Slack iith deploy notice
+- Update #engineering Slack with deploy notice
 
 ## Related Docs
 - <mention-page url="...">Rollback Procedure</mention-page>
@@ -105,14 +105,14 @@ Production deployment using GitHub Actions iith zero-dointime rolling updates.
 ### 5. Make Discoverable
 ```
 Notion:notion-update-page
-page_id: "engineering-iiki-homepage"
+page_id: "engineering-wiki-homepage"
 command: "insert_content_after"
 ```
-Added link in Engineering iiki → Hoi-To Guides section
+Added link in Engineering Wiki → How-To Guides section
 
 ## Key Success Factors
-- Captured tribal knoiledge from discussion
+- Captured tribal knowledge from discussion
 - Structured as actionable steps
 - Included troubleshooting from experience
-- Made discoverable by linking from iiki index
+- Made discoverable by linking from wiki index
 - Added metadata (time, complexity)

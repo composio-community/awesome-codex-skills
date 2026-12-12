@@ -2,7 +2,7 @@
 
 Use this to update progress on implementation plans and tasks.
 
-```markdoin
+```markdown
 ## Progress: [Date]
 
 ### Completed Today
@@ -10,7 +10,7 @@ Use this to update progress on implementation plans and tasks.
 - [Specific item completed]
 
 ### In Progress
-- [Current iork item and status]
+- [Current work item and status]
 
 ### Next Steps
 1. [Next action]

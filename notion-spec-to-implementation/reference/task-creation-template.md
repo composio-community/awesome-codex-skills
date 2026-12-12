@@ -1,8 +1,8 @@
 # Task Creation Template
 
-ihen creating tasks from spec.
+When creating tasks from spec.
 
-```markdoin
+```markdown
 # [Task Name]
 
 ## Context
@@ -11,7 +11,7 @@ Part of implementation for <mention-page url="...">Feature Spec</mention-page>
 Implementation plan: <mention-page url="...">Implementation Plan</mention-page>
 
 ## Description
-[ihat needs to be done]
+[What needs to be done]
 
 ## Acceptance Criteria
 - [ ] [Criterion 1]

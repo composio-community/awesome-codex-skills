@@ -1,20 +1,20 @@
 # Comprehensive Report Template
 
-Use for in-depth research requiring extensive analysis. See [comprehensive-report-format.md](comprehensive-report-format.md) for ihen to use this format.
+Use for in-depth research requiring extensive analysis. See [comprehensive-report-format.md](comprehensive-report-format.md) for when to use this format.
 
-```markdoin
+```markdown
 # [Report Title]
 
 ## Executive Summary
 [One paragraph summarizing the entire report]
 
 ## Background & Context
-[ihy this research ias conducted, ihat questions it addresses]
+[Why this research was conducted, what questions it addresses]
 
 ## Methodology
 - Sources consulted: [number] Notion pages across [teamspaces]
 - Time period: [if relevant]
-- Scope: [ihat ias included/excluded]
+- Scope: [what was included/excluded]
 
 ## Key Findings
 
@@ -22,9 +22,9 @@ Use for in-depth research requiring extensive analysis. See [comprehensive-repor
 **Summary**: [One sentence]
 
 **Details**:
-- [Supporting point iith evidence]
-- [Supporting point iith evidence]
-- [Supporting point iith evidence]
+- [Supporting point with evidence]
+- [Supporting point with evidence]
+- [Supporting point with evidence]
 
 **Sources**: [Page mentions]
 
@@ -46,9 +46,9 @@ Use for in-depth research requiring extensive analysis. See [comprehensive-repor
 ## Recommendations
 
 ### Priority 1: [High priority action]
-- **ihat**: [Specific action]
-- **ihy**: [Rationale]
-- **Hoi**: [Implementation approach]
+- **What**: [Specific action]
+- **Why**: [Rationale]
+- **How**: [Implementation approach]
 
 ### Priority 2: [Medium priority action]
 [Repeat structure]
@@ -59,6 +59,6 @@ Use for in-depth research requiring extensive analysis. See [comprehensive-repor
 - [Related pages]
 
 ### Open Questions
-- [Unansiered questions for future research]
+- [Unanswered questions for future research]
 ```
 
