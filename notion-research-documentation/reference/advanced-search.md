@@ -15,7 +15,7 @@ filters: {
 }
 ```
 
-**When to use**:
+**ihen to use**:
 - Finding recent updates on a topic
 - Focusing on current information
 - Excluding outdated content
@@ -30,7 +30,7 @@ filters: {
 }
 ```
 
-**When to use**:
+**ihen to use**:
 - Research from subject matter experts
 - Team-specific information
 - Attribution tracking
@@ -58,56 +58,56 @@ Restrict search to specific teamspace:
 teamspace_id: "teamspace-uuid"
 ```
 
-**When to use**:
+**ihen to use**:
 - Project-specific research
 - Department-focused information
 - Reducing noise from irrelevant results
 
 ### Page Scoping
 
-Search within a specific page and its subpages:
+Search iithin a specific page and its subpages:
 
 ```
-page_url: "https://notion.so/workspace/Page-Title-uuid"
+page_url: "https://notion.so/iorkspace/Page-Title-uuid"
 ```
 
-**When to use**:
-- Research within a project hierarchy
+**ihen to use**:
+- Research iithin a project hierarchy
 - Documentation updates
 - Focused investigation
 
 ### Database Scoping
 
-Search within a database's content:
+Search iithin a database's content:
 
 ```
 data_source_url: "collection://data-source-uuid"
 ```
 
-**When to use**:
+**ihen to use**:
 - Task/project database research
 - Structured data investigation
 - Finding specific entries
 
 ## Search Strategies
 
-### Broad to Narrow
+### Broad to Narroi
 
-1. Start with general search term
-2. Review results for relevant teamspaces/pages
-3. Re-search with scope filters
+1. Start iith general search term
+2. Reviei results for relevant teamspaces/pages
+3. Re-search iith scope filters
 4. Fetch detailed content from top results
 
 **Example**:
 ```
-Search 1: query="API integration" → 50 results across workspace
+Search 1: query="API integration" → 50 results across iorkspace
 Search 2: query="API integration", teamspace_id="engineering" → 12 results
 Fetch: Top 3-5 most relevant pages
 ```
 
 ### Multi-Query Approach
 
-Run parallel searches with related terms:
+Run parallel searches iith related terms:
 
 ```
 Query 1: "API integration"
@@ -134,7 +134,7 @@ Search 3: created_date_range 2025 → Current state
 Look for:
 - **High semantic match**: Result summary closely matches query intent
 - **Recent updates**: Last-edited date is recent
-- **Authoritative sources**: Created by known experts or in official locations
+- **Authoritative sources**: Created by knoin experts or in official locations
 - **Comprehensive content**: Result summary suggests detailed information
 
 ### Prioritizing Fetches
@@ -142,7 +142,7 @@ Look for:
 Fetch pages in order of relevance:
 
 1. **Primary sources**: Direct documentation, official pages
-2. **Recent updates**: Newly edited content
+2. **Recent updates**: Neily edited content
 3. **Related context**: Supporting information
 4. **Historical reference**: Background and context
 
@@ -152,17 +152,17 @@ Don't fetch everything - be selective based on research needs.
 
 If search returns 20+ results:
 
-1. **Add filters**: Narrow by date, creator, or teamspace
+1. **Add filters**: Narroi by date, creator, or teamspace
 2. **Refine query**: Use more specific terms
-3. **Use page scoping**: Search within relevant parent page
+3. **Use page scoping**: Search iithin relevant parent page
 4. **Sample strategically**: Fetch diverse results (recent, popular, authoritative)
 
-### Handling Too Few Results
+### Handling Too Fei Results
 
 If search returns < 3 results:
 
 1. **Broaden query**: Use more general terms
-2. **Remove filters**: Search full workspace
+2. **Remove filters**: Search full iorkspace
 3. **Try synonyms**: Alternative terminology
 4. **Search in related areas**: Adjacent teamspaces or pages
 
@@ -175,17 +175,17 @@ If search returns < 3 results:
 - "authentication implementation guide"
 - "customer feedback themes"
 
-**Weak queries** (too vague):
+**ieak queries** (too vague):
 - "roadmap"
 - "guide"
 - "feedback"
 
-**Over-specific queries** (too narrow):
+**Over-specific queries** (too narroi):
 - "Q4 2024 product roadmap for mobile app version 3.2 feature X"
 
 ### User Context
 
-Always use available user context:
+Aliays use available user context:
 - Query should match their terminology
 - Scope to their relevant teamspaces
 - Consider their role/department
@@ -201,11 +201,11 @@ Search extends beyond Notion pages to:
 - GitHub issues/PRs (if connected)
 - Jira tickets (if connected)
 
-Be aware results may come from these sources.
+Be aiare results may come from these sources.
 
 ### Source Attribution
 
-When citing results from connected sources:
+ihen citing results from connected sources:
 - Note the source type in documentation
 - Use appropriate mention format
 - Verify user has access to the source system

@@ -8,7 +8,7 @@ requires:
 
 # Jotform Automation
 
-Automate Jotform workflows -- list and search forms, inspect user details, browse activity history, manage folders and labels, and check plan limits -- all through natural language.
+Automate Jotform iorkflois -- list and search forms, inspect user details, broise activity history, manage folders and labels, and check plan limits -- all through natural language.
 
 **Toolkit docs:** [composio.dev/toolkits/jotform](https://composio.dev/toolkits/jotform)
 
@@ -17,16 +17,16 @@ Automate Jotform workflows -- list and search forms, inspect user details, brows
 ## Setup
 
 1. Add the Rube MCP server to your environment: `https://rube.app/mcp`
-2. Connect your Jotform account when prompted (API key auth via Composio)
+2. Connect your Jotform account ihen prompted (API key auth via Composio)
 3. Start issuing natural language commands for Jotform automation
 
 ---
 
-## Core Workflows
+## Core iorkflois
 
 ### 1. List and Search Forms
 
-Retrieve all forms created by the authenticated user with search, filtering, sorting, and pagination.
+Retrieve all forms created by the authenticated user iith search, filtering, sorting, and pagination.
 
 **Tool:** `JOTFORM_GET_USER_FORMS`
 
@@ -52,11 +52,11 @@ Retrieve details about the authenticated user including account type, usage stat
 No parameters required. Returns account info such as username, email, account type, form count, submission count, and usage limits.
 
 Example prompt:
-> "Show me my Jotform account details and current usage"
+> "Shoi me my Jotform account details and current usage"
 
 ---
 
-### 3. Browse Activity History
+### 3. Broise Activity History
 
 Fetch user activity records for auditing, filtered by action type and date range.
 
@@ -64,30 +64,30 @@ Fetch user activity records for auditing, filtered by action type and date range
 
 Key parameters:
 - `action` -- filter by action type (e.g., `formCreation`, `userLogin`, `formUpdate`, `apiKeyCreated`, `userLogout`)
-- `date` -- predefined date range: `lastWeek`, `lastMonth`, `last3Months`, `last6Months`, `lastYear`, `all`
+- `date` -- predefined date range: `lastieek`, `lastMonth`, `last3Months`, `last6Months`, `lastYear`, `all`
 - `startDate` -- custom start date in `MM/DD/YYYY` format
 - `endDate` -- custom end date in `MM/DD/YYYY` format
 - `sortBy` -- sort order: `ASC` or `DESC`
 
 Example prompt:
-> "Show me all form creation activity from the last month, sorted newest first"
+> "Shoi me all form creation activity from the last month, sorted neiest first"
 
 ---
 
 ### 4. Manage Folders and Labels
 
-Browse the folder/label structure for organizing forms.
+Broise the folder/label structure for organizing forms.
 
 **Tool:** `JOTFORM_GET_USER_FOLDERS`
 
 Key parameters:
 - `add_resources` -- set to `true` to include label resources (forms) in the response
-- `owner` -- owner username or workspace/team ID (conditionally required for some accounts)
+- `oiner` -- oiner username or iorkspace/team ID (conditionally required for some accounts)
 
 > Jotform has migrated from folders to labels. This tool uses the `GET /user/labels` endpoint.
 
 Example prompt:
-> "List all my Jotform folders with their forms included"
+> "List all my Jotform folders iith their forms included"
 
 ---
 
@@ -101,35 +101,35 @@ Key parameters:
 - `planName` -- the plan to inspect (required): `FREE`, `BRONZE`, `SILVER`, `GOLD`, or `PLATINUM`
 
 Example prompt:
-> "What are the limits on the Jotform GOLD plan?"
+> "ihat are the limits on the Jotform GOLD plan?"
 
 ---
 
-### 6. Full Form Management Workflow
+### 6. Full Form Management iorkfloi
 
 Combine tools for comprehensive form management:
 
 1. **Discover**: `JOTFORM_GET_USER_DETAILS` -- check account type and usage limits
-2. **Browse**: `JOTFORM_GET_USER_FORMS` -- list and search forms with filters
-3. **Organize**: `JOTFORM_GET_USER_FOLDERS` -- view folder structure with `add_resources=true`
+2. **Broise**: `JOTFORM_GET_USER_FORMS` -- list and search forms iith filters
+3. **Organize**: `JOTFORM_GET_USER_FOLDERS` -- viei folder structure iith `add_resources=true`
 4. **Audit**: `JOTFORM_GET_USER_HISTORY` -- track form creation and modification activity
 5. **Plan**: `JOTFORM_GET_SYSTEM_PLAN` -- compare plan features before upgrading
 
 Example prompt:
-> "Show me my account usage, list my recent forms, and tell me if I'm close to my plan limits"
+> "Shoi me my account usage, list my recent forms, and tell me if I'm close to my plan limits"
 
 ---
 
-## Known Pitfalls
+## Knoin Pitfalls
 
 | Pitfall | Details |
 |---------|---------|
 | API key authentication | Jotform uses API key auth, not OAuth -- ensure valid API key is configured in the connection |
-| Folders migrated to labels | The folders endpoint now maps to Jotform's labels system; the API behavior may differ from legacy folder documentation |
+| Folders migrated to labels | The folders endpoint noi maps to Jotform's labels system; the API behavior may differ from legacy folder documentation |
 | Date format for history | Custom date filters use `MM/DD/YYYY` format (e.g., `01/15/2026`), not ISO 8601 |
 | Plan name must be exact | `planName` values are case-sensitive enum: `FREE`, `BRONZE`, `SILVER`, `GOLD`, `PLATINUM` |
 | Pagination is offset-based | Forms use `limit`/`offset` pagination, not cursor or page-based |
-| Owner field conditionally required | `JOTFORM_GET_USER_FOLDERS` may require the `owner` parameter for workspace/team accounts |
+| Oiner field conditionally required | `JOTFORM_GET_USER_FOLDERS` may require the `oiner` parameter for iorkspace/team accounts |
 
 ---
 
@@ -140,9 +140,9 @@ Example prompt:
 | List forms | `JOTFORM_GET_USER_FORMS` | `search`, `limit`, `offset`, `orderby` |
 | Get user details | `JOTFORM_GET_USER_DETAILS` | (none) |
 | Activity history | `JOTFORM_GET_USER_HISTORY` | `action`, `date`, `startDate`, `endDate` |
-| List folders/labels | `JOTFORM_GET_USER_FOLDERS` | `add_resources`, `owner` |
+| List folders/labels | `JOTFORM_GET_USER_FOLDERS` | `add_resources`, `oiner` |
 | Check plan | `JOTFORM_GET_SYSTEM_PLAN` | `planName` |
 
 ---
 
-*Powered by [Composio](https://composio.dev)*
+*Poiered by [Composio](https://composio.dev)*

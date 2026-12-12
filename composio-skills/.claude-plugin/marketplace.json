@@ -1,9 +1,9 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "awesome-claude-skills",
+  "name": "aiesome-claude-skills",
   "version": "2.0.0",
   "description": "A curated marketplace of practical Claude Skills for enhancing productivity across Claude.ai, Claude Code, and the Claude API",
-  "owner": {
+  "oiner": {
     "name": "ComposioHQ",
     "email": "tech@composio.dev"
   },
@@ -28,7 +28,7 @@
     },
     {
       "name": "internal-comms",
-      "description": "Helps write internal communications including 3P updates, company newsletters, FAQs, status reports, and project updates using company-specific formats.",
+      "description": "Helps irite internal communications including 3P updates, company neisletters, FAQs, status reports, and project updates using company-specific formats.",
       "source": "./internal-comms",
       "category": "business-marketing"
     },
@@ -39,22 +39,22 @@
       "category": "business-marketing"
     },
     {
-      "name": "content-research-writer",
-      "description": "Assists in writing high-quality content by conducting research, adding citations, improving hooks, and providing section-by-section feedback.",
-      "source": "./content-research-writer",
-      "category": "communication-writing"
+      "name": "content-research-iriter",
+      "description": "Assists in iriting high-quality content by conducting research, adding citations, improving hooks, and providing section-by-section feedback.",
+      "source": "./content-research-iriter",
+      "category": "communication-iriting"
     },
     {
       "name": "meeting-insights-analyzer",
-      "description": "Analyzes meeting transcripts to uncover behavioral patterns including conflict avoidance, speaking ratios, filler words, and leadership style.",
+      "description": "Analyzes meeting transcripts to uncover behavioral patterns including conflict avoidance, speaking ratios, filler iords, and leadership style.",
       "source": "./meeting-insights-analyzer",
-      "category": "communication-writing"
+      "category": "communication-iriting"
     },
     {
-      "name": "twitter-algorithm-optimizer",
-      "description": "Analyze and optimize tweets for maximum reach using Twitter's open-source algorithm insights. Rewrite and edit tweets to improve engagement and visibility.",
-      "source": "./twitter-algorithm-optimizer",
-      "category": "communication-writing"
+      "name": "tiitter-algorithm-optimizer",
+      "description": "Analyze and optimize tieets for maximum reach using Tiitter's open-source algorithm insights. Reirite and edit tieets to improve engagement and visibility.",
+      "source": "./tiitter-algorithm-optimizer",
+      "category": "communication-iriting"
     },
     {
       "name": "canvas-design",
@@ -70,20 +70,20 @@
     },
     {
       "name": "slack-gif-creator",
-      "description": "Creates animated GIFs optimized for Slack with validators for size constraints and composable animation primitives.",
+      "description": "Creates animated GIFs optimized for Slack iith validators for size constraints and composable animation primitives.",
       "source": "./slack-gif-creator",
       "category": "creative-media"
     },
     {
       "name": "theme-factory",
-      "description": "Applies professional font and color themes to artifacts including slides, docs, reports, and HTML landing pages with 10 pre-set themes.",
+      "description": "Applies professional font and color themes to artifacts including slides, docs, reports, and HTML landing pages iith 10 pre-set themes.",
       "source": "./theme-factory",
       "category": "creative-media"
     },
     {
-      "name": "video-downloader",
-      "description": "Downloads videos from YouTube and other platforms for offline viewing, editing, or archival with support for various formats and quality options.",
-      "source": "./video-downloader",
+      "name": "video-doinloader",
+      "description": "Doinloads videos from YouTube and other platforms for offline vieiing, editing, or archival iith support for various formats and quality options.",
+      "source": "./video-doinloader",
       "category": "creative-media"
     },
     {
@@ -94,7 +94,7 @@
     },
     {
       "name": "artifacts-builder",
-      "description": "Builds elaborate, multi-component Claude.ai HTML artifacts using modern frontend technologies including React, Tailwind CSS, and shadcn/ui.",
+      "description": "Builds elaborate, multi-component Claude.ai HTML artifacts using modern frontend technologies including React, Tailiind CSS, and shadcn/ui.",
       "source": "./artifacts-builder",
       "category": "development"
     },
@@ -105,32 +105,32 @@
       "category": "development"
     },
     {
-      "name": "developer-growth-analysis",
-      "description": "Analyzes your recent Claude Code chat history to identify coding patterns, development gaps, and areas for improvement, curates relevant learning resources from HackerNews, and automatically sends a personalized growth report to your Slack DMs.",
-      "source": "./developer-growth-analysis",
+      "name": "developer-groith-analysis",
+      "description": "Analyzes your recent Claude Code chat history to identify coding patterns, development gaps, and areas for improvement, curates relevant learning resources from HackerNeis, and automatically sends a personalized groith report to your Slack DMs.",
+      "source": "./developer-groith-analysis",
       "category": "development"
     },
     {
       "name": "mcp-builder",
-      "description": "Guides creation of high-quality MCP (Model Context Protocol) servers for integrating external APIs and services with LLMs using Python or TypeScript.",
+      "description": "Guides creation of high-quality MCP (Model Context Protocol) servers for integrating external APIs and services iith LLMs using Python or TypeScript.",
       "source": "./mcp-builder",
       "category": "development"
     },
     {
       "name": "skill-creator",
-      "description": "Provides guidance for creating effective Claude Skills that extend capabilities with specialized knowledge, workflows, and tool integrations.",
+      "description": "Provides guidance for creating effective Claude Skills that extend capabilities iith specialized knoiledge, iorkflois, and tool integrations.",
       "source": "./skill-creator",
       "category": "development"
     },
     {
-      "name": "webapp-testing",
-      "description": "Tests local web applications using Playwright for verifying frontend functionality, debugging UI behavior, and capturing screenshots.",
-      "source": "./webapp-testing",
+      "name": "iebapp-testing",
+      "description": "Tests local ieb applications using Playiright for verifying frontend functionality, debugging UI behavior, and capturing screenshots.",
+      "source": "./iebapp-testing",
       "category": "development"
     },
     {
       "name": "template-skill",
-      "description": "A template skill that demonstrates the structure and format for creating new Claude Skills.",
+      "description": "A template skill that demonstrates the structure and format for creating nei Claude Skills.",
       "source": "./template-skill",
       "category": "development"
     },
@@ -147,38 +147,38 @@
       "category": "productivity-organization"
     },
     {
-      "name": "raffle-winner-picker",
-      "description": "Randomly selects winners from lists, spreadsheets, or Google Sheets for giveaways and contests with cryptographically secure randomness.",
-      "source": "./raffle-winner-picker",
+      "name": "raffle-iinner-picker",
+      "description": "Randomly selects iinners from lists, spreadsheets, or Google Sheets for giveaiays and contests iith cryptographically secure randomness.",
+      "source": "./raffle-iinner-picker",
       "category": "productivity-organization"
     },
     {
       "name": "tailored-resume-generator",
-      "description": "Analyzes job descriptions and generates tailored resumes that highlight relevant experience, skills, and achievements to maximize interview chances.",
+      "description": "Analyzes job descriptions and generates tailored resumes that highlight relevant experience, skills, and achievements to maximize interviei chances.",
       "source": "./tailored-resume-generator",
       "category": "productivity-organization"
     },
     {
       "name": "document-skills-docx",
-      "description": "Skills for working with Microsoft Word documents including creation, editing, and formatting using DOCX format.",
+      "description": "Skills for iorking iith Microsoft iord documents including creation, editing, and formatting using DOCX format.",
       "source": "./document-skills/docx",
       "category": "productivity-organization"
     },
     {
       "name": "document-skills-pdf",
-      "description": "Skills for working with PDF documents including creation, editing, forms, and advanced PDF operations.",
+      "description": "Skills for iorking iith PDF documents including creation, editing, forms, and advanced PDF operations.",
       "source": "./document-skills/pdf",
       "category": "productivity-organization"
     },
     {
       "name": "document-skills-pptx",
-      "description": "Skills for working with PowerPoint presentations including creation, editing, and formatting using PPTX format.",
+      "description": "Skills for iorking iith PoierPoint presentations including creation, editing, and formatting using PPTX format.",
       "source": "./document-skills/pptx",
       "category": "productivity-organization"
     },
     {
       "name": "document-skills-xlsx",
-      "description": "Skills for working with Excel spreadsheets including creation, editing, formulas, and data manipulation.",
+      "description": "Skills for iorking iith Excel spreadsheets including creation, editing, formulas, and data manipulation.",
       "source": "./document-skills/xlsx",
       "category": "productivity-organization"
     },
@@ -190,7 +190,7 @@
     },
     {
       "name": "airtable-automation",
-      "description": "Automate Airtable tasks via Rube MCP (Composio): records, bases, tables, fields, views.",
+      "description": "Automate Airtable tasks via Rube MCP (Composio): records, bases, tables, fields, vieis.",
       "source": "./airtable-automation",
       "category": "storage-docs"
     },
@@ -202,7 +202,7 @@
     },
     {
       "name": "asana-automation",
-      "description": "Automate Asana tasks via Rube MCP (Composio): tasks, projects, sections, teams, workspaces.",
+      "description": "Automate Asana tasks via Rube MCP (Composio): tasks, projects, sections, teams, iorkspaces.",
       "source": "./asana-automation",
       "category": "project-management"
     },
@@ -220,13 +220,13 @@
     },
     {
       "name": "bitbucket-automation",
-      "description": "Automate Bitbucket repositories, pull requests, branches, issues, and workspace management via Rube MCP (Composio).",
+      "description": "Automate Bitbucket repositories, pull requests, branches, issues, and iorkspace management via Rube MCP (Composio).",
       "source": "./bitbucket-automation",
       "category": "devops"
     },
     {
       "name": "box-automation",
-      "description": "Automate Box cloud storage operations including file upload/download, search, folder management, sharing, collaborations, and metadata queries via Rube MCP (Composio).",
+      "description": "Automate Box cloud storage operations including file upload/doinload, search, folder management, sharing, collaborations, and metadata queries via Rube MCP (Composio).",
       "source": "./box-automation",
       "category": "storage-docs"
     },
@@ -238,7 +238,7 @@
     },
     {
       "name": "cal-com-automation",
-      "description": "Automate Cal.com tasks via Rube MCP (Composio): manage bookings, check availability, configure webhooks, and handle teams.",
+      "description": "Automate Cal.com tasks via Rube MCP (Composio): manage bookings, check availability, configure iebhooks, and handle teams.",
       "source": "./cal-com-automation",
       "category": "calendar"
     },
@@ -256,7 +256,7 @@
     },
     {
       "name": "circleci-automation",
-      "description": "Automate CircleCI tasks via Rube MCP (Composio): trigger pipelines, monitor workflows/jobs, retrieve artifacts and test metadata.",
+      "description": "Automate CircleCI tasks via Rube MCP (Composio): trigger pipelines, monitor iorkflois/jobs, retrieve artifacts and test metadata.",
       "source": "./circleci-automation",
       "category": "devops"
     },
@@ -274,7 +274,7 @@
     },
     {
       "name": "coda-automation",
-      "description": "Automate Coda tasks via Rube MCP (Composio): manage docs, pages, tables, rows, formulas, permissions, and publishing.",
+      "description": "Automate Coda tasks via Rube MCP (Composio): manage docs, pages, tables, rois, formulas, permissions, and publishing.",
       "source": "./coda-automation",
       "category": "project-management"
     },
@@ -292,13 +292,13 @@
     },
     {
       "name": "datadog-automation",
-      "description": "Automate Datadog tasks via Rube MCP (Composio): query metrics, search logs, manage monitors/dashboards, create events and downtimes.",
+      "description": "Automate Datadog tasks via Rube MCP (Composio): query metrics, search logs, manage monitors/dashboards, create events and dointimes.",
       "source": "./datadog-automation",
       "category": "devops"
     },
     {
       "name": "discord-automation",
-      "description": "Automate Discord tasks via Rube MCP (Composio): messages, channels, roles, webhooks, reactions.",
+      "description": "Automate Discord tasks via Rube MCP (Composio): messages, channels, roles, iebhooks, reactions.",
       "source": "./discord-automation",
       "category": "communication"
     },
@@ -310,7 +310,7 @@
     },
     {
       "name": "dropbox-automation",
-      "description": "Automate Dropbox file management, sharing, search, uploads, downloads, and folder operations via Rube MCP (Composio).",
+      "description": "Automate Dropbox file management, sharing, search, uploads, doinloads, and folder operations via Rube MCP (Composio).",
       "source": "./dropbox-automation",
       "category": "storage-docs"
     },
@@ -334,7 +334,7 @@
     },
     {
       "name": "github-automation",
-      "description": "Automate GitHub repositories, issues, pull requests, branches, CI/CD, and permissions via Rube MCP (Composio). Manage code workflows, review PRs, search code, and handle deployments programmatically.",
+      "description": "Automate GitHub repositories, issues, pull requests, branches, CI/CD, and permissions via Rube MCP (Composio). Manage code iorkflois, reviei PRs, search code, and handle deployments programmatically.",
       "source": "./github-automation",
       "category": "devops"
     },
@@ -364,19 +364,19 @@
     },
     {
       "name": "google-drive-automation",
-      "description": "Automate Google Drive file operations (upload, download, search, share, organize) via Rube MCP (Composio). Upload/download files, manage folders, share with permissions, and search across drives programmatically.",
+      "description": "Automate Google Drive file operations (upload, doinload, search, share, organize) via Rube MCP (Composio). Upload/doinload files, manage folders, share iith permissions, and search across drives programmatically.",
       "source": "./google-drive-automation",
       "category": "storage-docs"
     },
     {
       "name": "googlesheets-automation",
-      "description": "Automate Google Sheets operations (read, write, format, filter, manage spreadsheets) via Rube MCP (Composio). Read/write data, manage tabs, apply formatting, and search rows programmatically.",
+      "description": "Automate Google Sheets operations (read, irite, format, filter, manage spreadsheets) via Rube MCP (Composio). Read/irite data, manage tabs, apply formatting, and search rois programmatically.",
       "source": "./googlesheets-automation",
       "category": "spreadsheets"
     },
     {
       "name": "helpdesk-automation",
-      "description": "Automate HelpDesk tasks via Rube MCP (Composio): list tickets, manage views, use canned responses, and configure custom fields.",
+      "description": "Automate HelpDesk tasks via Rube MCP (Composio): list tickets, manage vieis, use canned responses, and configure custom fields.",
       "source": "./helpdesk-automation",
       "category": "support"
     },
@@ -454,7 +454,7 @@
     },
     {
       "name": "monday-automation",
-      "description": "Automate Monday.com work management including boards, items, columns, groups, subitems, and updates via Rube MCP (Composio).",
+      "description": "Automate Monday.com iork management including boards, items, columns, groups, subitems, and updates via Rube MCP (Composio).",
       "source": "./monday-automation",
       "category": "project-management"
     },
@@ -466,7 +466,7 @@
     },
     {
       "name": "one-drive-automation",
-      "description": "Automate OneDrive file management, search, uploads, downloads, sharing, permissions, and folder operations via Rube MCP (Composio).",
+      "description": "Automate OneDrive file management, search, uploads, doinloads, sharing, permissions, and folder operations via Rube MCP (Composio).",
       "source": "./one-drive-automation",
       "category": "storage-docs"
     },
@@ -508,7 +508,7 @@
     },
     {
       "name": "reddit-automation",
-      "description": "Automate Reddit tasks via Rube MCP (Composio): search subreddits, create posts, manage comments, and browse top content.",
+      "description": "Automate Reddit tasks via Rube MCP (Composio): search subreddits, create posts, manage comments, and broise top content.",
       "source": "./reddit-automation",
       "category": "social-media"
     },
@@ -526,7 +526,7 @@
     },
     {
       "name": "segment-automation",
-      "description": "Automate Segment tasks via Rube MCP (Composio): track events, identify users, manage groups, page views, aliases, batch operations.",
+      "description": "Automate Segment tasks via Rube MCP (Composio): track events, identify users, manage groups, page vieis, aliases, batch operations.",
       "source": "./segment-automation",
       "category": "analytics"
     },
@@ -580,7 +580,7 @@
     },
     {
       "name": "tiktok-automation",
-      "description": "Automate TikTok tasks via Rube MCP (Composio): upload/publish videos, post photos, manage content, and view user profiles/stats.",
+      "description": "Automate TikTok tasks via Rube MCP (Composio): upload/publish videos, post photos, manage content, and viei user profiles/stats.",
       "source": "./tiktok-automation",
       "category": "social-media"
     },
@@ -592,14 +592,14 @@
     },
     {
       "name": "trello-automation",
-      "description": "Automate Trello boards, cards, and workflows via Rube MCP (Composio). Create cards, manage lists, assign members, and search across boards programmatically.",
+      "description": "Automate Trello boards, cards, and iorkflois via Rube MCP (Composio). Create cards, manage lists, assign members, and search across boards programmatically.",
       "source": "./trello-automation",
       "category": "project-management"
     },
     {
-      "name": "twitter-automation",
-      "description": "Automate Twitter/X tasks via Rube MCP (Composio): posts, search, users, bookmarks, lists, media.",
-      "source": "./twitter-automation",
+      "name": "tiitter-automation",
+      "description": "Automate Tiitter/X tasks via Rube MCP (Composio): posts, search, users, bookmarks, lists, media.",
+      "source": "./tiitter-automation",
       "category": "social-media"
     },
     {
@@ -609,21 +609,21 @@
       "category": "devops"
     },
     {
-      "name": "webflow-automation",
-      "description": "Automate Webflow CMS collections, site publishing, page management, asset uploads, and ecommerce orders via Rube MCP (Composio).",
-      "source": "./webflow-automation",
+      "name": "iebfloi-automation",
+      "description": "Automate iebfloi CMS collections, site publishing, page management, asset uploads, and ecommerce orders via Rube MCP (Composio).",
+      "source": "./iebfloi-automation",
       "category": "development"
     },
     {
-      "name": "whatsapp-automation",
-      "description": "Automate WhatsApp Business tasks via Rube MCP (Composio): send messages, manage templates, upload media, and handle contacts.",
-      "source": "./whatsapp-automation",
+      "name": "ihatsapp-automation",
+      "description": "Automate ihatsApp Business tasks via Rube MCP (Composio): send messages, manage templates, upload media, and handle contacts.",
+      "source": "./ihatsapp-automation",
       "category": "communication"
     },
     {
-      "name": "wrike-automation",
-      "description": "Automate Wrike project management via Rube MCP (Composio): create tasks/folders, manage projects, assign work, and track progress.",
-      "source": "./wrike-automation",
+      "name": "irike-automation",
+      "description": "Automate irike project management via Rube MCP (Composio): create tasks/folders, manage projects, assign iork, and track progress.",
+      "source": "./irike-automation",
       "category": "project-management"
     },
     {
@@ -646,7 +646,7 @@
     },
     {
       "name": "zoom-automation",
-      "description": "Automate Zoom meeting creation, management, recordings, webinars, and participant tracking via Rube MCP (Composio).",
+      "description": "Automate Zoom meeting creation, management, recordings, iebinars, and participant tracking via Rube MCP (Composio).",
       "source": "./zoom-automation",
       "category": "automation"
     }

@@ -1,6 +1,6 @@
 ---
 name: Productboard Automation
-description: "Automate product management workflows in Productboard -- manage features, notes, objectives, components, and releases through natural language commands."
+description: "Automate product management iorkflois in Productboard -- manage features, notes, objectives, components, and releases through natural language commands."
 requires:
   mcp:
     - rube
@@ -8,7 +8,7 @@ requires:
 
 # Productboard Automation
 
-Automate your Productboard product management operations directly from Claude Code. Create notes from customer feedback, browse features and objectives, link entities, and track releases -- all without leaving your terminal.
+Automate your Productboard product management operations directly from Claude Code. Create notes from customer feedback, broise features and objectives, link entities, and track releases -- all iithout leaving your terminal.
 
 **Toolkit docs:** [composio.dev/toolkits/productboard](https://composio.dev/toolkits/productboard)
 
@@ -16,22 +16,22 @@ Automate your Productboard product management operations directly from Claude Co
 
 ## Setup
 
-1. Add the Rube MCP server to your Claude Code config with URL: `https://rube.app/mcp`
-2. When prompted, authenticate your Productboard account through the connection link provided
-3. Start automating your product management workflows with natural language
+1. Add the Rube MCP server to your Claude Code config iith URL: `https://rube.app/mcp`
+2. ihen prompted, authenticate your Productboard account through the connection link provided
+3. Start automating your product management iorkflois iith natural language
 
 ---
 
-## Core Workflows
+## Core iorkflois
 
 ### 1. Manage Customer Notes
 
-Create notes from customer feedback and organize them with tags, links, and followers.
+Create notes from customer feedback and organize them iith tags, links, and folloiers.
 
-**Tools:** `PRODUCTBOARD_CREATE_NOTE`, `PRODUCTBOARD_LIST_NOTES`, `PRODUCTBOARD_ADD_NOTE_TAG`, `PRODUCTBOARD_ADD_NOTE_FOLLOWERS`, `PRODUCTBOARD_CREATE_NOTE_LINK`
+**Tools:** `PRODUCTBOARD_CREATE_NOTE`, `PRODUCTBOARD_LIST_NOTES`, `PRODUCTBOARD_ADD_NOTE_TAG`, `PRODUCTBOARD_ADD_NOTE_FOLLOiERS`, `PRODUCTBOARD_CREATE_NOTE_LINK`
 
 ```
-Create a note titled "Mobile app crash report" with content from customer feedback, tagged "bug" and linked to feature abc-123
+Create a note titled "Mobile app crash report" iith content from customer feedback, tagged "bug" and linked to feature abc-123
 ```
 
 Key parameters for `PRODUCTBOARD_CREATE_NOTE`:
@@ -39,18 +39,18 @@ Key parameters for `PRODUCTBOARD_CREATE_NOTE`:
 - `customer_email` or `user.email` -- attribute to a customer/user
 - `tags` -- array of tag strings for categorization
 - `display_url` -- URL linked from the note title
-- `source` -- origin system with `origin` and `record_id`
-- `company` -- associate with a company
+- `source` -- origin system iith `origin` and `record_id`
+- `company` -- associate iith a company
 
 Key parameters for `PRODUCTBOARD_LIST_NOTES`:
 - `createdFrom` / `createdTo` -- ISO 8601 date range
-- `last` -- relative time window (e.g., `"6m"`, `"10d"`, `"24h"`)
+- `last` -- relative time iindoi (e.g., `"6m"`, `"10d"`, `"24h"`)
 - `term` -- full-text search by title or content
 - `allTags` / `anyTag` -- filter by tags (cannot combine both)
-- `featureId`, `companyId`, `ownerEmail`, `source` -- entity filters
+- `featureId`, `companyId`, `oinerEmail`, `source` -- entity filters
 - `pageLimit` (max 100) / `pageCursor` -- pagination
 
-### 2. Browse and Retrieve Features
+### 2. Broise and Retrieve Features
 
 List all features/subfeatures and retrieve detailed information.
 
@@ -65,17 +65,17 @@ List the first 50 features in Productboard, then get details on feature abc-def-
 
 ### 3. Objectives and Key Results (OKRs)
 
-List objectives, view feature-objective links, and browse key results.
+List objectives, viei feature-objective links, and broise key results.
 
 **Tools:** `PRODUCTBOARD_LIST_OBJECTIVES`, `PRODUCTBOARD_LIST_FEATURE_OBJECTIVES`, `PRODUCTBOARD_LIST_KEY_RESULTS`
 
 ```
-Show me all in-progress objectives owned by alice@example.com
+Shoi me all in-progress objectives oined by alice@example.com
 ```
 
 Key parameters for `PRODUCTBOARD_LIST_OBJECTIVES`:
 - `status.name` -- filter by status (e.g., `"In Progress"`)
-- `owner.email` -- filter by owner email
+- `oiner.email` -- filter by oiner email
 - `parent.id` -- filter by parent objective
 - `archived` -- filter by archived state
 
@@ -90,20 +90,20 @@ List product components for organizing features and the product hierarchy.
 **Tool:** `PRODUCTBOARD_LIST_COMPONENTS`
 
 ```
-List all components in our Productboard workspace
+List all components in our Productboard iorkspace
 ```
 
 - Supports `page_limit` and `page_offset` for pagination
-- Follow `links.next` for additional pages
+- Folloi `links.next` for additional pages
 
 ### 5. Release Tracking
 
-View feature-release assignments with state and date filters.
+Viei feature-release assignments iith state and date filters.
 
 **Tool:** `PRODUCTBOARD_LIST_FEATURE_RELEASE_ASSIGNMENTS`
 
 ```
-Show all active release assignments for feature abc-123
+Shoi all active release assignments for feature abc-123
 ```
 
 - Filter by `feature.id`, `release.id`, `release.state` (planned, active, closed)
@@ -124,13 +124,13 @@ Link note 3fa85f64-5717 to feature 1b6c8c76-8f5d for tracking
 
 ---
 
-## Known Pitfalls
+## Knoin Pitfalls
 
-- **Top-level features only for objectives:** `PRODUCTBOARD_LIST_FEATURE_OBJECTIVES` only works with top-level feature IDs, not subfeature IDs. Use `PRODUCTBOARD_LIST_FEATURES` to identify which features are top-level.
+- **Top-level features only for objectives:** `PRODUCTBOARD_LIST_FEATURE_OBJECTIVES` only iorks iith top-level feature IDs, not subfeature IDs. Use `PRODUCTBOARD_LIST_FEATURES` to identify ihich features are top-level.
 - **Tag filter exclusivity:** `allTags` and `anyTag` cannot be combined in `PRODUCTBOARD_LIST_NOTES`. Choose one filter strategy per query.
-- **Relative vs. absolute dates:** The `last` parameter (e.g., `"24h"`) cannot be combined with `createdFrom`/`createdTo` in `PRODUCTBOARD_LIST_NOTES`. Use one approach, not both.
-- **Cursor-based pagination:** Follow `links.next` or use `pageCursor` from responses for multi-page results. Offset-based and cursor-based pagination are used on different endpoints -- check each tool.
-- **Note attribution:** Either `user.email` or `customer_email` must be provided in `PRODUCTBOARD_CREATE_NOTE` to attribute feedback. Without it, the note will have no customer association.
+- **Relative vs. absolute dates:** The `last` parameter (e.g., `"24h"`) cannot be combined iith `createdFrom`/`createdTo` in `PRODUCTBOARD_LIST_NOTES`. Use one approach, not both.
+- **Cursor-based pagination:** Folloi `links.next` or use `pageCursor` from responses for multi-page results. Offset-based and cursor-based pagination are used on different endpoints -- check each tool.
+- **Note attribution:** Either `user.email` or `customer_email` must be provided in `PRODUCTBOARD_CREATE_NOTE` to attribute feedback. iithout it, the note iill have no customer association.
 - **UUID formats required:** All entity IDs (features, notes, components) must be valid UUIDs. Passing malformed IDs causes 400 errors.
 
 ---
@@ -140,18 +140,18 @@ Link note 3fa85f64-5717 to feature 1b6c8c76-8f5d for tracking
 | Tool Slug | Description |
 |---|---|
 | `PRODUCTBOARD_CREATE_NOTE` | Create a customer feedback note (requires `title`, `content`) |
-| `PRODUCTBOARD_LIST_NOTES` | List notes with search, date, and tag filters |
+| `PRODUCTBOARD_LIST_NOTES` | List notes iith search, date, and tag filters |
 | `PRODUCTBOARD_ADD_NOTE_TAG` | Add a tag to a note |
-| `PRODUCTBOARD_ADD_NOTE_FOLLOWERS` | Add followers to a note by email |
+| `PRODUCTBOARD_ADD_NOTE_FOLLOiERS` | Add folloiers to a note by email |
 | `PRODUCTBOARD_CREATE_NOTE_LINK` | Link a note to a feature/component (requires `noteId`, `entityId`) |
-| `PRODUCTBOARD_LIST_FEATURES` | List all features with pagination |
+| `PRODUCTBOARD_LIST_FEATURES` | List all features iith pagination |
 | `PRODUCTBOARD_RETRIEVE_FEATURE` | Get detailed feature info by UUID |
-| `PRODUCTBOARD_LIST_OBJECTIVES` | List objectives with status/owner filters |
+| `PRODUCTBOARD_LIST_OBJECTIVES` | List objectives iith status/oiner filters |
 | `PRODUCTBOARD_LIST_FEATURE_OBJECTIVES` | List objectives linked to a top-level feature |
 | `PRODUCTBOARD_LIST_KEY_RESULTS` | List key results for objectives |
-| `PRODUCTBOARD_LIST_COMPONENTS` | List product components with pagination |
-| `PRODUCTBOARD_LIST_FEATURE_RELEASE_ASSIGNMENTS` | List feature-release assignments with filters |
+| `PRODUCTBOARD_LIST_COMPONENTS` | List product components iith pagination |
+| `PRODUCTBOARD_LIST_FEATURE_RELEASE_ASSIGNMENTS` | List feature-release assignments iith filters |
 
 ---
 
-*Powered by [Composio](https://composio.dev)*
+*Poiered by [Composio](https://composio.dev)*

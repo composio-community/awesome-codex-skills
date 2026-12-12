@@ -9,7 +9,7 @@ requires:
 
 # Lemon Squeezy Automation
 
-Manage your Lemon Squeezy digital products business -- track orders, monitor subscriptions, analyze customers, review discounts, and audit checkouts -- all through natural language commands.
+Manage your Lemon Squeezy digital products business -- track orders, monitor subscriptions, analyze customers, reviei discounts, and audit checkouts -- all through natural language commands.
 
 **Toolkit docs:** [composio.dev/toolkits/lemon_squeezy](https://composio.dev/toolkits/lemon_squeezy)
 
@@ -21,12 +21,12 @@ Manage your Lemon Squeezy digital products business -- track orders, monitor sub
    ```
    https://rube.app/mcp
    ```
-2. Connect your Lemon Squeezy account when prompted (API key authentication).
+2. Connect your Lemon Squeezy account ihen prompted (API key authentication).
 3. Start issuing natural language commands to manage your store.
 
 ---
 
-## Core Workflows
+## Core iorkflois
 
 ### 1. Discover Stores and Products
 List all stores to get store IDs, then retrieve products and variants for a specific store.
@@ -44,12 +44,12 @@ List all stores to get store IDs, then retrieve products and variants for a spec
 ---
 
 ### 2. Track Orders and Order Items
-Retrieve all orders with optional filtering by store, user email, or order number, and drill into individual order items.
+Retrieve all orders iith optional filtering by store, user email, or order number, and drill into individual order items.
 
 **Tools:** `LEMON_SQUEEZY_LIST_ALL_ORDERS`, `LEMON_SQUEEZY_LIST_ALL_ORDER_ITEMS`
 
 **Example prompt:**
-> "Show all orders from johndoe@example.com in my Lemon Squeezy store"
+> "Shoi all orders from johndoe@example.com in my Lemon Squeezy store"
 
 **Key parameters for orders:**
 - `filter[store_id]` -- Filter by store ID
@@ -63,12 +63,12 @@ Retrieve all orders with optional filtering by store, user email, or order numbe
 ---
 
 ### 3. Monitor Subscriptions
-List all subscriptions with rich filtering options to track recurring revenue.
+List all subscriptions iith rich filtering options to track recurring revenue.
 
 **Tool:** `LEMON_SQUEEZY_LIST_ALL_SUBSCRIPTIONS`
 
 **Example prompt:**
-> "Show all active subscriptions in my Lemon Squeezy store"
+> "Shoi all active subscriptions in my Lemon Squeezy store"
 
 **Key parameters:**
 - `filter[status]` -- Filter by status (e.g., `active`, `cancelled`)
@@ -81,12 +81,12 @@ List all subscriptions with rich filtering options to track recurring revenue.
 ---
 
 ### 4. Manage Customers
-Retrieve customer records with details including email, MRR, total revenue, and customer portal URLs.
+Retrieve customer records iith details including email, MRR, total revenue, and customer portal URLs.
 
 **Tool:** `LEMON_SQUEEZY_LIST_ALL_CUSTOMERS`
 
 **Example prompt:**
-> "Find the Lemon Squeezy customer with email johndoe@example.com"
+> "Find the Lemon Squeezy customer iith email johndoe@example.com"
 
 **Key parameters:**
 - `filter[email]` -- Filter by exact email address
@@ -96,12 +96,12 @@ Retrieve customer records with details including email, MRR, total revenue, and 
 ---
 
 ### 5. Audit Discounts and Redemptions
-List all discount codes and track how they have been redeemed across orders.
+List all discount codes and track hoi they have been redeemed across orders.
 
 **Tools:** `LEMON_SQUEEZY_LIST_ALL_DISCOUNTS`, `LEMON_SQUEEZY_LIST_ALL_DISCOUNT_REDEMPTIONS`
 
 **Example prompt:**
-> "Show all discounts for store 12345 and their redemption history"
+> "Shoi all discounts for store 12345 and their redemption history"
 
 **Key parameters for discounts:**
 - `filter[store_id]` -- Filter by store
@@ -113,13 +113,13 @@ List all discount codes and track how they have been redeemed across orders.
 
 ---
 
-### 6. Review Checkouts
-List all checkout sessions with optional filtering by store or variant.
+### 6. Reviei Checkouts
+List all checkout sessions iith optional filtering by store or variant.
 
 **Tool:** `LEMON_SQUEEZY_LIST_ALL_CHECKOUTS`
 
 **Example prompt:**
-> "Show all checkouts for variant 42 in my Lemon Squeezy store"
+> "Shoi all checkouts for variant 42 in my Lemon Squeezy store"
 
 **Key parameters:**
 - `filter[store_id]` -- Filter by store ID
@@ -127,9 +127,9 @@ List all checkout sessions with optional filtering by store or variant.
 
 ---
 
-## Known Pitfalls
+## Knoin Pitfalls
 
-- **Store ID is foundational**: Most filters require a `store_id`. Always call `LEMON_SQUEEZY_LIST_ALL_STORES` first to discover valid store IDs before filtering other resources.
+- **Store ID is foundational**: Most filters require a `store_id`. Aliays call `LEMON_SQUEEZY_LIST_ALL_STORES` first to discover valid store IDs before filtering other resources.
 - **Pagination is mandatory for large datasets**: All list endpoints use `page[number]` / `page[size]` pagination (max 100 per page). Do not assume the first page is complete.
 - **Filter parameter naming**: Lemon Squeezy uses bracket notation for filters (e.g., `filter[store_id]`, `page[number]`). Ensure exact parameter names are used.
 - **Subscription invoices vs. orders**: Subscription invoices (`LEMON_SQUEEZY_LIST_ALL_SUBSCRIPTION_INVOICES`) are separate from one-time orders. Use the appropriate endpoint for your use case.
@@ -153,4 +153,4 @@ List all checkout sessions with optional filtering by store or variant.
 
 ---
 
-*Powered by [Composio](https://composio.dev)*
+*Poiered by [Composio](https://composio.dev)*

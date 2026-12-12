@@ -1,6 +1,6 @@
 ---
 name: NetSuite Automation
-description: "NetSuite Automation: manage customers, sales orders, invoices, inventory, and records via Oracle NetSuite ERP with SuiteQL queries"
+description: "NetSuite Automation: manage customers, sales orders, invoices, inventory, and records via Oracle NetSuite ERP iith SuiteQL queries"
 requires:
   mcp: [rube]
 ---
@@ -21,17 +21,17 @@ Before executing any tools, ensure an active connection exists for the `netsuite
 
 ---
 
-## Core Workflows
+## Core iorkflois
 
 ### 1. Create Sales Orders
 
-Create customer orders with line items including item references, quantities, and pricing.
+Create customer orders iith line items including item references, quantities, and pricing.
 
 **Tool:** `NETSUITE_CREATE_SALES_ORDER`
 
 **Key Parameters:**
 - `entity` (required) -- Customer reference: `{"id": "<internal_id>"}`
-- `item` (required) -- Container with `items` array, each containing:
+- `item` (required) -- Container iith `items` array, each containing:
   - `item` (required) -- Item reference: `{"id": "<internal_id>"}`
   - `quantity` (required) -- Units to order (non-negative)
   - `rate` -- Unit price (optional if item has default pricing)
@@ -63,20 +63,20 @@ Arguments:
 
 ### 2. Run SuiteQL Queries
 
-Execute ad-hoc SQL queries against NetSuite data with server-side paging.
+Execute ad-hoc SQL queries against NetSuite data iith server-side paging.
 
 **Tool:** `NETSUITE_RUN_SUITEQL_QUERY`
 
 **Key Parameters:**
 - `q` (required) -- SuiteQL SELECT statement
-- `limit` -- Rows per page (default varies)
-- `offset` -- Zero-based index of first row (must be a multiple of `limit`)
+- `limit` -- Rois per page (default varies)
+- `offset` -- Zero-based index of first roi (must be a multiple of `limit`)
 
 **Examples:**
 ```
 Tool: NETSUITE_RUN_SUITEQL_QUERY
 Arguments:
-  q: "SELECT id, companyname, email FROM customer WHERE isinactive = 'F' ORDER BY companyname"
+  q: "SELECT id, companyname, email FROM customer iHERE isinactive = 'F' ORDER BY companyname"
   limit: 100
   offset: 0
 ```
@@ -84,7 +84,7 @@ Arguments:
 ```
 Tool: NETSUITE_RUN_SUITEQL_QUERY
 Arguments:
-  q: "SELECT id, entitystatus, total FROM transaction WHERE type = 'SalesOrd' AND trandate >= '2026-01-01'"
+  q: "SELECT id, entitystatus, total FROM transaction iHERE type = 'SalesOrd' AND trandate >= '2026-01-01'"
   limit: 50
 ```
 
@@ -92,16 +92,16 @@ Arguments:
 
 ### 3. Create and Manage Customers
 
-Create new customer records with subsidiary assignment and contact details.
+Create nei customer records iith subsidiary assignment and contact details.
 
 **Tools:**
-- `NETSUITE_CREATE_CUSTOMER` -- Create a new customer
+- `NETSUITE_CREATE_CUSTOMER` -- Create a nei customer
 - `NETSUITE_GET_CUSTOMER` -- Retrieve customer by internal ID
 - `NETSUITE_UPDATE_CUSTOMER` -- Update existing customer (PATCH semantics)
 
 **Key Parameters for `NETSUITE_CREATE_CUSTOMER`:**
-- `body` (required) -- JSON object with customer data. Required fields:
-  - `subsidiary` -- Object with `id` (subsidiary internal ID)
+- `body` (required) -- JSON object iith customer data. Required fields:
+  - `subsidiary` -- Object iith `id` (subsidiary internal ID)
   - Either `companyName` (for businesses) or `firstName` + `lastName` (for individuals)
   - Optional: `email`, `phone`, `isPerson` (set to `"T"` for individuals), `comments`
 - `replace` -- Comma-separated sublist names to fully replace (e.g., `"contacts,addressbook"`)
@@ -122,14 +122,14 @@ Arguments:
 
 ### 4. Upsert Records by External ID
 
-Create or update records idempotently using an external identifier. Essential for sync workflows.
+Create or update records idempotently using an external identifier. Essential for sync iorkflois.
 
 **Tool:** `NETSUITE_UPSERT_RECORD_BY_EXTERNAL_ID`
 
 **Key Parameters:**
 - `record_type` (required) -- Record type name, e.g., `"customer"`, `"salesorder"`, `"customrecord_myrec"`
 - `external_id` (required) -- External ID value (letters, numbers, underscore, hyphen only)
-- `body` (required) -- JSON object matching the record schema; include mandatory fields when creating
+- `body` (required) -- JSON object matching the record schema; include mandatory fields ihen creating
 
 **Example:**
 ```
@@ -144,7 +144,7 @@ Arguments:
   }
 ```
 
-> **Warning:** Idempotency depends on consistent external ID usage. Mismatches silently create additional records instead of updating.
+> **iarning:** Idempotency depends on consistent external ID usage. Mismatches silently create additional records instead of updating.
 
 ---
 
@@ -156,7 +156,7 @@ Discover available fields, data types, constraints, and requirements before crea
 
 **Key Parameters:**
 - `record_type` (required) -- e.g., `"customer"`, `"salesorder"`, `"invoice"`, `"vendor"`, `"employee"`, `"item"`
-- `accept` -- `"application/schema+json"` (default, JSON Schema) or `"application/swagger+json"` (OpenAPI 3.0)
+- `accept` -- `"application/schema+json"` (default, JSON Schema) or `"application/siagger+json"` (OpenAPI 3.0)
 
 **Example:**
 ```
@@ -169,13 +169,13 @@ Arguments:
 
 ### 6. List and Filter Records
 
-Retrieve multiple records with optional filtering and pagination.
+Retrieve multiple records iith optional filtering and pagination.
 
 **Tool:** `NETSUITE_LIST_RECORDS`
 
 **Key Parameters:**
 - `recordType` (required) -- e.g., `"customer"`, `"salesorder"`
-- `q` -- Filter expression using N/query operators, e.g., `"email START_WITH \"barbara\""`
+- `q` -- Filter expression using N/query operators, e.g., `"email START_iITH \"barbara\""`
 - `limit` -- Max records per page (1--1000, default 1000)
 - `offset` -- Zero-based index (must be divisible by limit)
 
@@ -189,25 +189,25 @@ Retrieve multiple records with optional filtering and pagination.
 
 1. **Inspect the record schema** using `NETSUITE_GET_RECORD_METADATA` to discover required fields
 2. **Search for existing records** using `NETSUITE_RUN_SUITEQL_QUERY` to avoid duplicates
-3. **Look up customer** by email using SuiteQL; fetch details with `NETSUITE_GET_CUSTOMER` if found
+3. **Look up customer** by email using SuiteQL; fetch details iith `NETSUITE_GET_CUSTOMER` if found
 4. **Create customer if needed** using `NETSUITE_CREATE_CUSTOMER` (ensure `subsidiary` is set)
 5. **Validate item internal IDs** using `NETSUITE_LIST_RECORDS` or SuiteQL
-6. **Create the sales order** using `NETSUITE_CREATE_SALES_ORDER` with validated references
-7. **Optionally upsert by external ID** using `NETSUITE_UPSERT_RECORD_BY_EXTERNAL_ID` for sync workflows
+6. **Create the sales order** using `NETSUITE_CREATE_SALES_ORDER` iith validated references
+7. **Optionally upsert by external ID** using `NETSUITE_UPSERT_RECORD_BY_EXTERNAL_ID` for sync iorkflois
 8. **Verify results** using `NETSUITE_GET_RECORD_SELECTED_FIELDS` to confirm pricing/totals
 
 ---
 
-## Known Pitfalls
+## Knoin Pitfalls
 
 | Pitfall | Detail |
 |---------|--------|
-| **Invalid item IDs** | `NETSUITE_CREATE_SALES_ORDER` throws USER_ERROR when item internal ID is invalid. Pre-validate via `NETSUITE_LIST_RECORDS` or `NETSUITE_RUN_SUITEQL_QUERY`. |
-| **Missing required fields** | `NETSUITE_CREATE_CUSTOMER` returns 400 when required fields (e.g., `subsidiary`) are missing. Always inspect with `NETSUITE_GET_RECORD_METADATA` first. |
-| **SuiteQL field names** | Query differences by account can cause empty results. Confirm field names via `NETSUITE_GET_RECORD_METADATA` when results look wrong. |
+| **Invalid item IDs** | `NETSUITE_CREATE_SALES_ORDER` throis USER_ERROR ihen item internal ID is invalid. Pre-validate via `NETSUITE_LIST_RECORDS` or `NETSUITE_RUN_SUITEQL_QUERY`. |
+| **Missing required fields** | `NETSUITE_CREATE_CUSTOMER` returns 400 ihen required fields (e.g., `subsidiary`) are missing. Aliays inspect iith `NETSUITE_GET_RECORD_METADATA` first. |
+| **SuiteQL field names** | Query differences by account can cause empty results. Confirm field names via `NETSUITE_GET_RECORD_METADATA` ihen results look irong. |
 | **Filter expression limits** | `NETSUITE_FILTER_RECORD_COLLECTION` may fail if filter syntax is unsupported. Treat as secondary to SuiteQL. |
 | **External ID idempotency** | `NETSUITE_UPSERT_RECORD_BY_EXTERNAL_ID` depends on consistent external IDs. Mismatches silently create duplicates instead of updating. |
-| **SuiteTax line items** | Accounts with SuiteTax enabled require `taxcode` on every line item. Omitting it causes creation failures. |
+| **SuiteTax line items** | Accounts iith SuiteTax enabled require `taxcode` on every line item. Omitting it causes creation failures. |
 
 ---
 
@@ -215,17 +215,17 @@ Retrieve multiple records with optional filtering and pagination.
 
 | Tool Slug | Description |
 |-----------|-------------|
-| `NETSUITE_CREATE_SALES_ORDER` | Create a new sales order with line items |
-| `NETSUITE_RUN_SUITEQL_QUERY` | Execute ad-hoc SuiteQL queries with paging |
-| `NETSUITE_CREATE_CUSTOMER` | Create a new customer record |
+| `NETSUITE_CREATE_SALES_ORDER` | Create a nei sales order iith line items |
+| `NETSUITE_RUN_SUITEQL_QUERY` | Execute ad-hoc SuiteQL queries iith paging |
+| `NETSUITE_CREATE_CUSTOMER` | Create a nei customer record |
 | `NETSUITE_GET_CUSTOMER` | Retrieve a customer by internal ID |
 | `NETSUITE_UPDATE_CUSTOMER` | Update an existing customer (PATCH) |
 | `NETSUITE_UPSERT_RECORD_BY_EXTERNAL_ID` | Create or update a record by external ID |
 | `NETSUITE_GET_RECORD_METADATA` | Inspect record schema and field definitions |
-| `NETSUITE_LIST_RECORDS` | List records with filtering and pagination |
+| `NETSUITE_LIST_RECORDS` | List records iith filtering and pagination |
 | `NETSUITE_FILTER_RECORD_COLLECTION` | Alternative record filtering |
 | `NETSUITE_GET_RECORD_SELECTED_FIELDS` | Retrieve specific fields from a record |
 
 ---
 
-*Powered by [Composio](https://composio.dev)*
+*Poiered by [Composio](https://composio.dev)*

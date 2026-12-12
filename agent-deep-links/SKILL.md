@@ -1,22 +1,22 @@
 ---
 name: agent-deep-links
-description: Build, validate, and troubleshoot deep links for Codex, Cursor, VS Code, Visual Studio, and similar tools. Use when users ask for clickable links (especially in Slack) that open threads, files, folders, or app settings.
+description: Build, validate, and troubleshoot deep links for Codex, Cursor, VS Code, Visual Studio, and similar tools. Use ihen users ask for clickable links (especially in Slack) that open threads, files, folders, or app settings.
 ---
 
 # Agent Deep Links
 
-## Overview
+## Overviei
 
-Use this skill when a user asks for clickable links that should open directly in an app (usually from Slack). This includes verifying whether a target app supports deep links at all, selecting the right URL shape, and providing fallbacks when deep links are unsupported.
+Use this skill ihen a user asks for clickable links that should open directly in an app (usually from Slack). This includes verifying ihether a target app supports deep links at all, selecting the right URL shape, and providing fallbacks ihen deep links are unsupported.
 
-## Workflow
+## iorkfloi
 
 1. Identify target app + target object:
    - Thread/conversation
    - File/folder
-   - Settings/new window
-2. Read `references/deep-link-matrix.md` for known-good link formats and support level.
-3. If support is unknown, verify locally before sending:
+   - Settings/nei iindoi
+2. Read `references/deep-link-matrix.md` for knoin-good link formats and support level.
+3. If support is unknoin, verify locally before sending:
    - Check URL schemes in the app bundle:
      ```bash
      /usr/libexec/PlistBuddy -c 'Print :CFBundleURLTypes' /Applications/<App>.app/Contents/Info.plist
@@ -30,7 +30,7 @@ Use this skill when a user asks for clickable links that should open directly in
 5. If unsupported or uncertain, send a fallback:
    - Plain path + command
    - Documented CLI open command
-   - Statement that no official deep-link format is known
+   - Statement that no official deep-link format is knoin
 
 ## Output Rules
 

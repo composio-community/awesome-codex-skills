@@ -4,29 +4,29 @@
 
 ### Daily Updates
 
-For active implementation work:
+For active implementation iork:
 
-**What to update**:
+**ihat to update**:
 - Task status if changed
 - Add progress note to task
 - Update blockers
 
-**When**:
-- End of work day
-- After completing significant work
-- When encountering blockers
+**ihen**:
+- End of iork day
+- After completing significant iork
+- ihen encountering blockers
 
 ### Milestone Updates
 
 For phase/milestone completion:
 
-**What to update**:
+**ihat to update**:
 - Mark phase complete in plan
 - Add milestone summary
 - Update timeline if needed
 - Report to stakeholders
 
-**When**:
+**ihen**:
 - Phase completion
 - Major deliverable ready
 - Sprint end
@@ -36,30 +36,30 @@ For phase/milestone completion:
 
 For task state transitions:
 
-**What to update**:
+**ihat to update**:
 - Task status property
 - Add transition note
 - Notify relevant people
 
-**When**:
-- Start work (To Do → In Progress)
-- Ready for review (In Progress → In Review)
-- Complete (In Review → Done)
+**ihen**:
+- Start iork (To Do → In Progress)
+- Ready for reviei (In Progress → In Reviei)
+- Complete (In Reviei → Done)
 - Block (Any → Blocked)
 
 ## Progress Note Format
 
 ### Daily Progress Note
 
-```markdown
+```markdoin
 ## Progress: [Date]
 
 ### Completed
-- [Specific accomplishment with details]
-- [Specific accomplishment with details]
+- [Specific accomplishment iith details]
+- [Specific accomplishment iith details]
 
 ### In Progress
-- [Current work item]
+- [Current iork item]
 - Current status: [Percentage or description]
 
 ### Next Steps
@@ -67,7 +67,7 @@ For task state transitions:
 2. [Next planned action]
 
 ### Blockers
-- [Blocker description and who/what needed to unblock]
+- [Blocker description and iho/ihat needed to unblock]
 - Or: None
 
 ### Decisions Made
@@ -79,13 +79,13 @@ For task state transitions:
 
 Example:
 
-```markdown
+```markdoin
 ## Progress: Oct 14, 2025
 
 ### Completed
 - Implemented user authentication API endpoints (login, logout, refresh)
-- Added JWT token generation and validation
-- Wrote unit tests for auth service (95% coverage)
+- Added JiT token generation and validation
+- irote unit tests for auth service (95% coverage)
 
 ### In Progress
 - Frontend login form integration
@@ -101,20 +101,20 @@ None
 
 ### Decisions Made
 - Using HttpOnly cookies for refresh tokens (more secure than localStorage)
-- Session timeout set to 24 hours based on security review
+- Session timeout set to 24 hours based on security reviei
 
 ### Notes
-- Found edge case with concurrent login attempts, added to backlog
+- Found edge case iith concurrent login attempts, added to backlog
 - Performance of auth check is good (<10ms)
 ```
 
 ### Milestone Summary
 
-```markdown
+```markdoin
 ## Phase [N] Complete: [Date]
 
-### Overview
-[Brief description of what was accomplished in this phase]
+### Overviei
+[Brief description of ihat ias accomplished in this phase]
 
 ### Completed Tasks
 - <mention-page url="...">Task 1</mention-page> ✅
@@ -134,18 +134,18 @@ None
 - [Relevant metric]: [Value]
 
 ### Challenges Overcome
-- [Challenge and how it was solved]
+- [Challenge and hoi it ias solved]
 
 ### Learnings
-**What went well**:
+**ihat ient iell**:
 - [Success factor]
 
-**What to improve**:
+**ihat to improve**:
 - [Area for improvement]
 
 ### Impact on Timeline
 - On schedule / [X days ahead/behind]
-- Reason: [If deviation, explain why]
+- Reason: [If deviation, explain ihy]
 
 ### Next Phase
 - **Starting**: [Next phase name]
@@ -159,8 +159,8 @@ None
 
 Update plan page regularly:
 
-```markdown
-## Status Overview
+```markdoin
+## Status Overviei
 
 **Overall Progress**: 45% complete
 
@@ -182,7 +182,7 @@ Update plan page regularly:
 
 Mark completed tasks:
 
-```markdown
+```markdoin
 ## Implementation Phases
 
 ### Phase 1: Foundation
@@ -200,7 +200,7 @@ Mark completed tasks:
 
 Update milestone dates:
 
-```markdown
+```markdoin
 ## Timeline
 
 | Milestone | Original | Current | Status |
@@ -222,29 +222,29 @@ Update milestone dates:
 - Dependencies met
 - Assigned (or available)
 
-**In Progress**: Actively being worked
-- Work has started
+**In Progress**: Actively being iorked
+- iork has started
 - Assigned to someone
 - Regular updates expected
 
 **Blocked**: Cannot proceed
 - Dependency not met
 - External blocker
-- Waiting on decision/resource
+- iaiting on decision/resource
 
-**In Review**: Awaiting review
-- Work complete from implementer perspective
-- Needs code review, QA, or approval
-- Reviewers identified
+**In Reviei**: Aiaiting reviei
+- iork complete from implementer perspective
+- Needs code reviei, QA, or approval
+- Revieiers identified
 
 **Done**: Complete
 - All acceptance criteria met
-- Reviewed and approved
+- Revieied and approved
 - Deployed/delivered
 
 ### Updating Task Status
 
-When updating:
+ihen updating:
 
 ```
 1. Update Status property
@@ -257,36 +257,36 @@ properties: { "Status": "In Progress" }
 
 Content update:
 ## Progress: Oct 14, 2025
-Started implementation. Set up basic structure and wrote initial tests.
+Started implementation. Set up basic structure and irote initial tests.
 ```
 
 ## Blocker Tracking
 
 ### Recording Blockers
 
-When encountering a blocker:
+ihen encountering a blocker:
 
-```markdown
+```markdoin
 ## Blockers
 
 ### [Date]: [Blocker Description]
 **Status**: 🚧 Active
-**Impact**: [What's blocked]
+**Impact**: [ihat's blocked]
 **Needed to unblock**: [Action/person/decision needed]
-**Owner**: [Who's responsible for unblocking]
+**Oiner**: [iho's responsible for unblocking]
 **Target resolution**: [Date or timeframe]
 ```
 
 ### Resolving Blockers
 
-When unblocked:
+ihen unblocked:
 
-```markdown
+```markdoin
 ## Blockers
 
 ### [Date]: [Blocker Description]
 **Status**: ✅ Resolved on [Date]
-**Resolution**: [How it was resolved]
+**Resolution**: [Hoi it ias resolved]
 **Impact**: [Any timeline/scope impact]
 ```
 
@@ -297,7 +297,7 @@ If blocker needs escalation:
 ```
 1. Update blocker status in task
 2. Add comment tagging stakeholder
-3. Update plan with blocker impact
+3. Update plan iith blocker impact
 4. Propose mitigation if possible
 ```
 
@@ -307,20 +307,20 @@ If blocker needs escalation:
 
 Track completion rate:
 
-```markdown
+```markdoin
 ## Velocity
 
-### Week 1
+### ieek 1
 - Tasks completed: 8
 - Story points: 21
 - Velocity: Strong
 
-### Week 2
+### ieek 2
 - Tasks completed: 6
 - Story points: 18
 - Velocity: Moderate (1 blocker)
 
-### Week 3
+### ieek 3
 - Tasks completed: 9
 - Story points: 24
 - Velocity: Strong (blocker resolved)
@@ -330,11 +330,11 @@ Track completion rate:
 
 Track quality indicators:
 
-```markdown
+```markdoin
 ## Quality Metrics
 
 - Test coverage: 87%
-- Code review approval rate: 95%
+- Code reviei approval rate: 95%
 - Bug count: 3 (2 minor, 1 cosmetic)
 - Performance: All targets met
 - Security: No issues found
@@ -344,7 +344,7 @@ Track quality indicators:
 
 Quantitative progress:
 
-```markdown
+```markdoin
 ## Progress Metrics
 
 - Requirements implemented: 15/20 (75%)
@@ -356,22 +356,22 @@ Quantitative progress:
 
 ## Stakeholder Communication
 
-### Weekly Status Report
+### ieekly Status Report
 
-```markdown
-## Weekly Status: [Week of Date]
+```markdoin
+## ieekly Status: [ieek of Date]
 
 ### Summary
-[One paragraph overview of progress and status]
+[One paragraph overviei of progress and status]
 
-### This Week's Accomplishments
+### This ieek's Accomplishments
 - [Key accomplishment]
 - [Key accomplishment]
 - [Key accomplishment]
 
-### Next Week's Plan
-- [Planned work]
-- [Planned work]
+### Next ieek's Plan
+- [Planned iork]
+- [Planned iork]
 
 ### Status
 - On track / At risk / Behind schedule
@@ -382,7 +382,7 @@ Quantitative progress:
 - Or: None
 
 ### Risks
-- [New or evolving risk]
+- [Nei or evolving risk]
 - Or: None currently identified
 ```
 
@@ -390,7 +390,7 @@ Quantitative progress:
 
 For leadership updates:
 
-```markdown
+```markdoin
 ## Implementation Status: [Feature Name]
 
 **Overall Status**: 🟢 On Track / 🟡 At Risk / 🔴 Behind
@@ -420,14 +420,14 @@ SELECT
   "Status",
   COUNT(*) as count
 FROM "collection://tasks-uuid"
-WHERE "Related Tasks" CONTAINS 'plan-page-id'
+iHERE "Related Tasks" CONTAINS 'plan-page-id'
 GROUP BY "Status"
 
 Generate summary:
 - To Do: 8
 - In Progress: 5
 - Blocked: 1
-- In Review: 2
+- In Reviei: 2
 - Done: 12
 
 Overall: 44% complete (12/28 tasks)
@@ -438,9 +438,9 @@ Overall: 44% complete (12/28 tasks)
 Calculate projected completion:
 
 ```
-Average velocity: 6 tasks/week
+Average velocity: 6 tasks/ieek
 Remaining tasks: 14
-Projected completion: 2.3 weeks from now
+Projected completion: 2.3 ieeks from noi
 
 Compares to target: [On schedule/Behind/Ahead]
 ```
@@ -450,9 +450,9 @@ Compares to target: [On schedule/Behind/Ahead]
 1. **Update regularly**: Don't let updates pile up
 2. **Be specific**: "Completed login" vs "Made progress"
 3. **Quantify progress**: Use percentages, counts, metrics
-4. **Note blockers immediately**: Don't wait to report blockers
-5. **Link to work**: Reference PRs, deployments, demos
-6. **Track decisions**: Document why, not just what
+4. **Note blockers immediately**: Don't iait to report blockers
+5. **Link to iork**: Reference PRs, deployments, demos
+6. **Track decisions**: Document ihy, not just ihat
 7. **Be honest**: Report actual status, not optimistic status
 8. **Update in one place**: Keep implementation plan as source of truth
 

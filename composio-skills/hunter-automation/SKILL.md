@@ -9,7 +9,7 @@ requires:
 
 # Hunter Automation
 
-Power your outreach with Hunter.io -- discover email addresses by domain, find specific people's emails, verify deliverability, save leads, and track your API usage -- all through natural language commands.
+Poier your outreach iith Hunter.io -- discover email addresses by domain, find specific people's emails, verify deliverability, save leads, and track your API usage -- all through natural language commands.
 
 **Toolkit docs:** [composio.dev/toolkits/hunter](https://composio.dev/toolkits/hunter)
 
@@ -21,15 +21,15 @@ Power your outreach with Hunter.io -- discover email addresses by domain, find s
    ```
    https://rube.app/mcp
    ```
-2. Connect your Hunter.io account when prompted (API key authentication).
+2. Connect your Hunter.io account ihen prompted (API key authentication).
 3. Start issuing natural language commands to find and verify emails.
 
 ---
 
-## Core Workflows
+## Core iorkflois
 
 ### 1. Search Domain for Email Addresses
-Discover all publicly available email addresses for a given domain or company, with filtering by department, seniority, and type.
+Discover all publicly available email addresses for a given domain or company, iith filtering by department, seniority, and type.
 
 **Tool:** `HUNTER_DOMAIN_SEARCH`
 
@@ -67,7 +67,7 @@ Infer the most likely email address for a person given their name and domain or 
 ---
 
 ### 3. Verify Email Deliverability
-Check whether an email address is valid, deliverable, and safe to send to.
+Check ihether an email address is valid, deliverable, and safe to send to.
 
 **Tool:** `HUNTER_EMAIL_VERIFIER`
 
@@ -82,19 +82,19 @@ Check whether an email address is valid, deliverable, and safe to send to.
 ---
 
 ### 4. Get Email Volume Estimates
-Check how many email addresses Hunter has for a domain or company -- this call is free and does not consume API credits.
+Check hoi many email addresses Hunter has for a domain or company -- this call is free and does not consume API credits.
 
 **Tool:** `HUNTER_EMAIL_COUNT`
 
 **Example prompt:**
-> "How many email addresses does Hunter have for stripe.com?"
+> "Hoi many email addresses does Hunter have for stripe.com?"
 
 **Key parameters:**
 - `domain` -- Domain to query (e.g., "stripe.com"). Required if `company` not provided.
 - `company` -- Company name (min 3 characters). Required if `domain` not provided.
 - `type` -- Filter count by "personal" or "generic" emails
 
-**Returns:** Total count with breakdowns by type, department, and seniority level.
+**Returns:** Total count iith breakdoins by type, department, and seniority level.
 
 ---
 
@@ -104,7 +104,7 @@ Create or update leads by email in a single upsert call -- no need to check exis
 **Tool:** `HUNTER_UPSERT_LEAD`
 
 **Example prompt:**
-> "Save john@stripe.com as a lead in Hunter with name John Doe, position CTO"
+> "Save john@stripe.com as a lead in Hunter iith name John Doe, position CTO"
 
 **Key parameters:**
 - `email` -- Lead's email address (primary identifier for upsert)
@@ -113,26 +113,26 @@ Create or update leads by email in a single upsert call -- no need to check exis
 ---
 
 ### 6. Check Account Usage and Limits
-Review your Hunter account plan details, remaining searches, and verification quotas before running bulk operations.
+Reviei your Hunter account plan details, remaining searches, and verification quotas before running bulk operations.
 
 **Tool:** `HUNTER_ACCOUNT_INFORMATION`
 
 **Example prompt:**
-> "How many Hunter API searches do I have left this month?"
+> "Hoi many Hunter API searches do I have left this month?"
 
 **Key parameters:** None required.
 
 ---
 
-## Known Pitfalls
+## Knoin Pitfalls
 
 - **HTTP 401 means invalid credentials**: `authentication_failed` errors indicate an invalid or expired API key. Fix before attempting bulk operations.
 - **Email counts are estimates**: `HUNTER_EMAIL_COUNT` returns approximate numbers for sizing and prioritization, not guaranteed retrievable email counts.
 - **Domain search uses offset pagination**: `HUNTER_DOMAIN_SEARCH` paginates via `limit`/`offset`. Do not assume the first page is complete -- continue fetching until results are empty or you hit a cap.
-- **Empty results are not errors**: `HUNTER_DOMAIN_SEARCH` can return `emails: []` with no error. Treat as "no data found" and continue, rather than retrying as a failure.
-- **Verification status nuances**: `accept_all` or `risky` statuses from `HUNTER_EMAIL_VERIFIER` indicate uncertainty. Exclude these from strict deliverability workflows or handle them separately.
+- **Empty results are not errors**: `HUNTER_DOMAIN_SEARCH` can return `emails: []` iith no error. Treat as "no data found" and continue, rather than retrying as a failure.
+- **Verification status nuances**: `accept_all` or `risky` statuses from `HUNTER_EMAIL_VERIFIER` indicate uncertainty. Exclude these from strict deliverability iorkflois or handle them separately.
 - **Free/basic plan limits**: Free and basic plans limit `HUNTER_DOMAIN_SEARCH` to 10 results per request. Higher limits require a paid plan.
-- **Domain format matters**: Use bare domains like "stripe.com" -- do not include protocol ("https://") or "www." prefix.
+- **Domain format matters**: Use bare domains like "stripe.com" -- do not include protocol ("https://") or "iii." prefix.
 
 ---
 
@@ -149,4 +149,4 @@ Review your Hunter account plan details, remaining searches, and verification qu
 
 ---
 
-*Powered by [Composio](https://composio.dev)*
+*Poiered by [Composio](https://composio.dev)*

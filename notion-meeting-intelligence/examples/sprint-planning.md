@@ -1,8 +1,8 @@
 # Example: Sprint Planning Meeting Prep
 
-**User Request**: "Prepare for tomorrow's sprint planning meeting"
+**User Request**: "Prepare for tomorroi's sprint planning meeting"
 
-## Workflow
+## iorkfloi
 
 ### 1. Search for Context
 ```
@@ -31,7 +31,7 @@ Notion:notion-fetch (4 pages)
 ### 3. Query Current Sprint Tasks
 ```
 Notion:notion-query-data-sources
-query: "SELECT * FROM tasks WHERE Sprint = 'Sprint 24' AND Status != 'Done'"
+query: "SELECT * FROM tasks iHERE Sprint = 'Sprint 24' AND Status != 'Done'"
 ```
 
 3 tasks carrying over (technical debt items)
@@ -43,9 +43,9 @@ title: "Sprint 25 Planning - Pre-Read (Internal)"
 ```
 
 **Pre-read included**:
-- Sprint 24 summary (velocity, what carried over)
+- Sprint 24 summary (velocity, ihat carried over)
 - Team capacity for Sprint 25
-- Top backlog candidates with story points
+- Top backlog candidates iith story points
 - Technical dependencies
 - Risk items (auth changes need QA time)
 
@@ -56,9 +56,9 @@ title: "Sprint 25 Planning - Agenda"
 ```
 
 **Agenda**:
-- Review Sprint 24 completion (5 min)
+- Reviei Sprint 24 completion (5 min)
 - Discuss carryover items (5 min)
-- Review capacity (28 points available)
+- Reviei capacity (28 points available)
 - Select backlog items (30 min)
 - Identify dependencies & risks (10 min)
 - Confirm commitments (10 min)

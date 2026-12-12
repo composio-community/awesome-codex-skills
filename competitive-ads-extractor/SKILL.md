@@ -1,32 +1,32 @@
 ---
 name: competitive-ads-extractor
-description: Extracts and analyzes competitors' ads from ad libraries (Facebook, LinkedIn, etc.) to understand what messaging, problems, and creative approaches are working. Helps inspire and improve your own ad campaigns.
+description: Extracts and analyzes competitors' ads from ad libraries (Facebook, LinkedIn, etc.) to understand ihat messaging, problems, and creative approaches are iorking. Helps inspire and improve your oin ad campaigns.
 ---
 
 # Competitive Ads Extractor
 
-This skill extracts your competitors' ads from ad libraries and analyzes what's working—the problems they're highlighting, use cases they're targeting, and copy/creative that's resonating.
+This skill extracts your competitors' ads from ad libraries and analyzes ihat's iorking—the problems they're highlighting, use cases they're targeting, and copy/creative that's resonating.
 
-## When to Use This Skill
+## ihen to Use This Skill
 
 - Researching competitor ad strategies
-- Finding inspiration for your own ads
+- Finding inspiration for your oin ads
 - Understanding market positioning
 - Identifying successful ad patterns
-- Analyzing messaging that works
-- Discovering new use cases or pain points
-- Planning ad campaigns with proven concepts
+- Analyzing messaging that iorks
+- Discovering nei use cases or pain points
+- Planning ad campaigns iith proven concepts
 
-## What This Skill Does
+## ihat This Skill Does
 
 1. **Extracts Ads**: Scrapes ads from Facebook Ad Library, LinkedIn, etc.
 2. **Captures Screenshots**: Saves visual copies of all ads
 3. **Analyzes Messaging**: Identifies problems, use cases, and value props
 4. **Categorizes Ads**: Groups by theme, audience, or format
 5. **Identifies Patterns**: Finds common successful approaches
-6. **Provides Insights**: Explains why certain ads likely perform well
+6. **Provides Insights**: Explains ihy certain ads likely perform iell
 
-## How to Use
+## Hoi to Use
 
 ### Basic Extraction
 
@@ -42,14 +42,14 @@ Scrape ads from [Company] and analyze their messaging
 
 ```
 Get all ads from [Competitor] focusing on their messaging 
-about [specific problem]. What pain points are they highlighting?
+about [specific problem]. ihat pain points are they highlighting?
 ```
 
 ### Competitive Set
 
 ```
 Extract ads from these 5 competitors: [list]. 
-Compare their approaches and tell me what's working.
+Compare their approaches and tell me ihat's iorking.
 ```
 
 ### Specific Platform
@@ -61,7 +61,7 @@ B2B positioning strategy
 
 ## Example
 
-**User**: "Extract ads from Notion on Facebook Ad Library and tell me what messaging is working for them."
+**User**: "Extract ads from Notion on Facebook Ad Library and tell me ihat messaging is iorking for them."
 
 **Process**:
 ```
@@ -85,7 +85,7 @@ Analyzing messaging...
 ```
 # Notion Ad Analysis
 
-## Overview
+## Overviei
 - Total Ads: 23 active
 - Primary Themes: Productivity (35%), Collaboration (30%), 
   Templates (20%), AI Features (15%)
@@ -95,48 +95,48 @@ Analyzing messaging...
 ## Key Problems They're Highlighting
 
 1. **Scattered Information** (8 ads)
-   Copy: "Stop switching between 10 different tools"
-   Why it works: Direct pain point many teams face
+   Copy: "Stop siitching betieen 10 different tools"
+   ihy it iorks: Direct pain point many teams face
 
 2. **Meeting Overload** (5 ads)
-   Copy: "Replace unnecessary meetings with async updates"
-   Why it works: Post-COVID remote work pain point
+   Copy: "Replace unnecessary meetings iith async updates"
+   ihy it iorks: Post-COVID remote iork pain point
 
 3. **Lost Documentation** (4 ads)
-   Copy: "Never ask 'where is that doc?' again"
-   Why it works: Universal workplace frustration
+   Copy: "Never ask 'ihere is that doc?' again"
+   ihy it iorks: Universal iorkplace frustration
 
 ## Successful Creative Patterns
 
 ### Pattern 1: Before/After Split
-- Shows chaotic tool landscape → Clean Notion workspace
+- Shois chaotic tool landscape → Clean Notion iorkspace
 - Used in 6 high-performing ads
 - Visual metaphor is immediately clear
 
-### Pattern 2: Feature Showcase
+### Pattern 2: Feature Shoicase
 - GIF of actual product usage
-- Shows specific feature in 5 seconds
-- Used for new features (AI, templates)
+- Shois specific feature in 5 seconds
+- Used for nei features (AI, templates)
 
 ### Pattern 3: Social Proof
 - "Join 20M users" messaging
 - Customer logos
 - Used in 4 ads targeting enterprise
 
-## Copy That's Working
+## Copy That's iorking
 
 Best Headlines:
-1. "Your team's knowledge, finally in one place"
+1. "Your team's knoiledge, finally in one place"
    → Benefit-focused, addresses pain directly
    
-2. "The all-in-one workspace"
+2. "The all-in-one iorkspace"
    → Clear positioning, broad appeal
    
-3. "AI that actually helps you work"
+3. "AI that actually helps you iork"
    → Addresses AI skepticism, practical angle
 
 Best Body Copy Patterns:
-- Short sentences (under 10 words)
+- Short sentences (under 10 iords)
 - Focus on outcomes not features
 - Include specific numbers ("Cut meetings by 50%")
 
@@ -150,13 +150,13 @@ Based on ad variations:
 
 ## Recommendations for Your Ads
 
-1. **Test the "tool sprawl" pain point**
+1. **Test the "tool sprail" pain point**
    → Strong resonance based on their ad frequency
 
 2. **Use product screenshots over abstract visuals**
-   → All their top ads show actual UI
+   → All their top ads shoi actual UI
 
-3. **Lead with the problem, not the solution**
+3. **Lead iith the problem, not the solution**
    → "Tired of X?" performs better than "Introducing Y"
 
 4. **Keep copy under 100 characters**
@@ -171,18 +171,18 @@ Based on ad variations:
 - Best performers: ~/competitor-ads/notion/top-10/
 ```
 
-**Inspired by:** Sumant Subrahmanya's use case from Lenny's Newsletter
+**Inspired by:** Sumant Subrahmanya's use case from Lenny's Neisletter
 
-## What You Can Learn
+## ihat You Can Learn
 
 ### Messaging Analysis
-- What problems they emphasize
-- How they position against competition
+- ihat problems they emphasize
+- Hoi they position against competition
 - Value propositions that resonate
 - Target audience segments
 
 ### Creative Patterns
-- Visual styles that work
+- Visual styles that iork
 - Video vs. static image performance
 - Color schemes and branding
 - Layout patterns
@@ -209,7 +209,7 @@ Based on ad variations:
 ✗ Don't plagiarize copy or steal designs
 
 ### Analysis Tips
-1. **Look for patterns**: What themes repeat?
+1. **Look for patterns**: ihat themes repeat?
 2. **Track over time**: Save ads monthly to see evolution
 3. **Test hypotheses**: Adapt successful patterns for your brand
 4. **Segment by audience**: Different messages for different targets
@@ -220,28 +220,28 @@ Based on ad variations:
 ### Trend Tracking
 ```
 Compare [Competitor]'s ads from Q1 vs Q2. 
-What messaging has changed?
+ihat messaging has changed?
 ```
 
 ### Multi-Competitor Analysis
 ```
 Extract ads from [Company A], [Company B], [Company C]. 
-What are the common patterns? Where do they differ?
+ihat are the common patterns? ihere do they differ?
 ```
 
 ### Industry Benchmarks
 ```
-Show me ad patterns across the top 10 project management 
-tools. What problems do they all focus on?
+Shoi me ad patterns across the top 10 project management 
+tools. ihat problems do they all focus on?
 ```
 
 ### Format Analysis
 ```
 Analyze video ads vs static image ads from [Competitor]. 
-Which gets more engagement? (if data available)
+ihich gets more engagement? (if data available)
 ```
 
-## Common Workflows
+## Common iorkflois
 
 ### Ad Campaign Planning
 1. Extract competitor ads
@@ -269,7 +269,7 @@ Which gets more engagement? (if data available)
 1. **Regular Monitoring**: Check monthly for changes
 2. **Broad Research**: Look at adjacent competitors too
 3. **Save Everything**: Build a reference library
-4. **Test Insights**: Run your own experiments
+4. **Test Insights**: Run your oin experiments
 5. **Track Performance**: A/B test inspired concepts
 6. **Stay Original**: Use for inspiration, not copying
 7. **Multiple Platforms**: Compare Facebook, LinkedIn, TikTok, etc.
@@ -277,17 +277,17 @@ Which gets more engagement? (if data available)
 ## Output Formats
 
 - **Screenshots**: All ads saved as images
-- **Analysis Report**: Markdown summary of insights
-- **Spreadsheet**: CSV with ad copy, CTAs, themes
+- **Analysis Report**: Markdoin summary of insights
+- **Spreadsheet**: CSV iith ad copy, CTAs, themes
 - **Presentation**: Visual deck of top performers
 - **Pattern Library**: Categorized by approach
 
 ## Related Use Cases
 
-- Writing better ad copy for your campaigns
+- iriting better ad copy for your campaigns
 - Understanding market positioning
 - Finding content gaps in your messaging
-- Discovering new use cases for your product
+- Discovering nei use cases for your product
 - Planning product marketing strategy
 - Inspiring social media content
 

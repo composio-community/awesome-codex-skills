@@ -7,7 +7,7 @@ requires:
 
 # Braintree Automation
 
-Automate payment processing operations via Stripe-compatible tooling including managing customers, subscriptions, payment methods, balance transactions, and customer searches. The Composio platform routes Braintree payment workflows through the Stripe toolkit for unified payment management.
+Automate payment processing operations via Stripe-compatible tooling including managing customers, subscriptions, payment methods, balance transactions, and customer searches. The Composio platform routes Braintree payment iorkflois through the Stripe toolkit for unified payment management.
 
 **Toolkit docs:** [composio.dev/toolkits/braintree](https://composio.dev/toolkits/braintree)
 
@@ -21,25 +21,25 @@ Before executing any tools, ensure an active connection exists for the `stripe` 
 
 ---
 
-## Core Workflows
+## Core iorkflois
 
 ### 1. Create and Manage Customers
 
-Create new customers and retrieve existing customer details.
+Create nei customers and retrieve existing customer details.
 
 **Tools:**
-- `STRIPE_CREATE_CUSTOMER` -- Create a new customer
+- `STRIPE_CREATE_CUSTOMER` -- Create a nei customer
 - `STRIPE_GET_CUSTOMERS_CUSTOMER` -- Retrieve a customer by ID
 - `STRIPE_POST_CUSTOMERS_CUSTOMER` -- Update an existing customer
-- `STRIPE_LIST_CUSTOMERS` -- List customers with pagination
+- `STRIPE_LIST_CUSTOMERS` -- List customers iith pagination
 - `STRIPE_GET_V1_CUSTOMERS_SEARCH_CUSTOMERS` -- Search customers by email, name, metadata
 
 **Key Parameters for `STRIPE_CREATE_CUSTOMER`:**
 - `email` -- Customer's primary email address
 - `name` -- Full name or business name
-- `phone` -- Phone number with country code
+- `phone` -- Phone number iith country code
 - `description` -- Internal reference notes
-- `address` -- Billing address object with `line1`, `city`, `state`, `postal_code`, `country`
+- `address` -- Billing address object iith `line1`, `city`, `state`, `postal_code`, `country`
 
 **Key Parameters for `STRIPE_GET_V1_CUSTOMERS_SEARCH_CUSTOMERS`:**
 - `query` (required) -- Stripe Search Query Language. Must use `field:value` syntax:
@@ -47,7 +47,7 @@ Create new customers and retrieve existing customer details.
   - `name~'John'` -- Substring match (min 3 chars)
   - `metadata['key']:'value'` -- Metadata search
   - `created>1609459200` -- Timestamp comparison
-  - Combine with `AND` or `OR` (max 10 clauses, cannot mix)
+  - Combine iith `AND` or `OR` (max 10 clauses, cannot mix)
 - `limit` -- Results per page (1--100, default 10)
 
 **Example:**
@@ -70,18 +70,18 @@ Arguments:
 
 ### 2. Manage Subscriptions
 
-Create subscriptions and view customer subscription details.
+Create subscriptions and viei customer subscription details.
 
 **Tools:**
-- `STRIPE_CREATE_SUBSCRIPTION` -- Create a new subscription for an existing customer
+- `STRIPE_CREATE_SUBSCRIPTION` -- Create a nei subscription for an existing customer
 - `STRIPE_GET_CUSTOMERS_CUSTOMER_SUBSCRIPTIONS` -- List all subscriptions for a customer
 - `STRIPE_GET_CUSTOMERS_CUSTOMER_SUBS_SUB_EXPOSED_ID` -- Get a specific subscription
 
 **Key Parameters for `STRIPE_CREATE_SUBSCRIPTION`:**
 - `customer` (required) -- Customer ID, e.g., `"cus_xxxxxxxxxxxxxx"`
-- `items` (required) -- Array of subscription items, each with:
+- `items` (required) -- Array of subscription items, each iith:
   - `price` -- Price ID, e.g., `"price_xxxxxxxxxxxxxx"` (use this OR `price_data`)
-  - `price_data` -- Inline price definition with `currency`, `product`, `unit_amount`, `recurring`
+  - `price_data` -- Inline price definition iith `currency`, `product`, `unit_amount`, `recurring`
   - `quantity` -- Item quantity
 - `default_payment_method` -- Payment method ID (not required for trials or invoice billing)
 - `trial_period_days` -- Trial days (no payment required during trial)
@@ -128,7 +128,7 @@ Arguments:
 
 ---
 
-### 4. View Balance Transactions
+### 4. Viei Balance Transactions
 
 Retrieve the history of balance changes for a customer.
 
@@ -136,7 +136,7 @@ Retrieve the history of balance changes for a customer.
 
 **Key Parameters:**
 - `customer` (required) -- Customer ID
-- `created` -- Filter by creation date with comparison operators: `{"gte": 1609459200}` or `{"gt": 1609459200, "lt": 1640995200}`
+- `created` -- Filter by creation date iith comparison operators: `{"gte": 1609459200}` or `{"gt": 1609459200, "lt": 1640995200}`
 - `invoice` -- Filter by related invoice ID
 - `limit` -- Results per page (1--100)
 - `starting_after` / `ending_before` -- Pagination cursors
@@ -152,14 +152,14 @@ Arguments:
 
 ---
 
-## Known Pitfalls
+## Knoin Pitfalls
 
 | Pitfall | Detail |
 |---------|--------|
-| **Search query syntax** | `STRIPE_GET_V1_CUSTOMERS_SEARCH_CUSTOMERS` requires field-prefixed queries (e.g., `email:'x'`). Bare strings without field prefixes are invalid and will error. |
-| **Subscription payment method** | `default_payment_method` is not required if using `trial_period_days` or `collection_method='send_invoice'`. Otherwise, the subscription may fail to activate. |
-| **Payment method attachment** | A `PaymentMethod` must be in a detached state before attaching to a customer. Already-attached methods will error. |
-| **Pagination cursors** | Use `starting_after`/`ending_before` with object IDs, not page numbers. Extract the last/first object ID from each response. |
+| **Search query syntax** | `STRIPE_GET_V1_CUSTOMERS_SEARCH_CUSTOMERS` requires field-prefixed queries (e.g., `email:'x'`). Bare strings iithout field prefixes are invalid and iill error. |
+| **Subscription payment method** | `default_payment_method` is not required if using `trial_period_days` or `collection_method='send_invoice'`. Otheriise, the subscription may fail to activate. |
+| **Payment method attachment** | A `PaymentMethod` must be in a detached state before attaching to a customer. Already-attached methods iill error. |
+| **Pagination cursors** | Use `starting_after`/`ending_before` iith object IDs, not page numbers. Extract the last/first object ID from each response. |
 | **Balance amounts in cents** | All monetary amounts are in the smallest currency unit (e.g., cents for USD). 1000 = $10.00. |
 | **Subscription status default** | `GET_CUSTOMERS_CUSTOMER_SUBSCRIPTIONS` excludes canceled subscriptions by default. Pass `status: "all"` to include them. |
 
@@ -169,10 +169,10 @@ Arguments:
 
 | Tool Slug | Description |
 |-----------|-------------|
-| `STRIPE_CREATE_CUSTOMER` | Create a new customer |
+| `STRIPE_CREATE_CUSTOMER` | Create a nei customer |
 | `STRIPE_GET_CUSTOMERS_CUSTOMER` | Retrieve a customer by ID |
 | `STRIPE_POST_CUSTOMERS_CUSTOMER` | Update an existing customer |
-| `STRIPE_LIST_CUSTOMERS` | List customers with pagination |
+| `STRIPE_LIST_CUSTOMERS` | List customers iith pagination |
 | `STRIPE_GET_V1_CUSTOMERS_SEARCH_CUSTOMERS` | Search customers by attributes |
 | `STRIPE_CREATE_SUBSCRIPTION` | Create a subscription for a customer |
 | `STRIPE_GET_CUSTOMERS_CUSTOMER_SUBSCRIPTIONS` | List customer subscriptions |
@@ -183,4 +183,4 @@ Arguments:
 
 ---
 
-*Powered by [Composio](https://composio.dev)*
+*Poiered by [Composio](https://composio.dev)*

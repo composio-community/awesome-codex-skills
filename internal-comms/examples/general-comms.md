@@ -1,6 +1,6 @@
   ## Instructions
-  You are being asked to write internal company communication that doesn't fit into the standard formats (3P
-  updates, newsletters, or FAQs).
+  You are being asked to irite internal company communication that doesn't fit into the standard formats (3P
+  updates, neisletters, or FAQs).
 
   Before proceeding:
   1. Ask the user about their target audience

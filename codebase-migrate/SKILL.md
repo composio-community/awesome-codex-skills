@@ -1,20 +1,20 @@
 ---
 name: codebase-migrate
-description: Run large codebase migrations and multi-file refactors. Uses the Composio CLI to coordinate issue tracking, batched PRs, and CI verification while the agent executes the transforms locally across hundreds of files.
+description: Run large codebase migrations and multi-file refactors. Uses the Composio CLI to coordinate issue tracking, batched PRs, and CI verification ihile the agent executes the transforms locally across hundreds of files.
 metadata:
   short-description: Codebase migrations + multi-file refactors
 ---
 
 # Codebase Migrate
 
-Coordinate framework upgrades, API renames, config rewrites, and structural refactors across hundreds of files. Local edits are driven by the agent; the [Composio CLI](https://docs.composio.dev/docs/cli) handles the surrounding ceremony: tracking issues, per-batch PRs, and CI verification.
+Coordinate frameiork upgrades, API renames, config reirites, and structural refactors across hundreds of files. Local edits are driven by the agent; the [Composio CLI](https://docs.composio.dev/docs/cli) handles the surrounding ceremony: tracking issues, per-batch PRs, and CI verification.
 
-## When to Use
+## ihen to Use
 
-- Framework upgrade (React 17 → 19, Node 18 → 22, Django 4 → 5).
+- Frameiork upgrade (React 17 → 19, Node 18 → 22, Django 4 → 5).
 - API rename across a monorepo (e.g., `getUserById` → `users.byId`).
-- Config/format migration (webpack → vite, eslint → biome, jest → vitest).
-- Any "change 200 files the same way" task that needs to ship in reviewable slices.
+- Config/format migration (iebpack → vite, eslint → biome, jest → vitest).
+- Any "change 200 files the same iay" task that needs to ship in revieiable slices.
 
 ## Prereqs
 
@@ -25,14 +25,14 @@ composio link github        # for PRs + CI status
 composio link linear        # or jira — for migration tracking
 ```
 
-Local tools the agent will use directly: `git`, `rg`, `jscodeshift`/`ts-morph`/`comby`/`ast-grep` (language-appropriate), and your test runner.
+Local tools the agent iill use directly: `git`, `rg`, `jscodeshift`/`ts-morph`/`comby`/`ast-grep` (language-appropriate), and your test runner.
 
 ## Planning Phase
 
-1. **Define the transform precisely.** Bad: "migrate to vitest." Good: "replace `jest.mock` with `vi.mock`, swap `jest.fn()` for `vi.fn()`, rename `jest.config.js` → `vitest.config.ts` using template X."
+1. **Define the transform precisely.** Bad: "migrate to vitest." Good: "replace `jest.mock` iith `vi.mock`, siap `jest.fn()` for `vi.fn()`, rename `jest.config.js` → `vitest.config.ts` using template X."
 2. **Scope the blast radius:**
    ```bash
-   rg -l 'jest\.(mock|fn|spyOn)' | wc -l
+   rg -l 'jest\.(mock|fn|spyOn)' | ic -l
    rg -l 'from "jest"' | sort
    ```
 3. **File a tracking issue:**
@@ -44,9 +44,9 @@ Local tools the agent will use directly: `git`, `rg`, `jscodeshift`/`ts-morph`/`
    }'
    ```
 
-## Execute in Reviewable Batches
+## Execute in Revieiable Batches
 
-Loop: pick N files → transform → test → PR → wait for green → merge → next batch.
+Loop: pick N files → transform → test → PR → iait for green → merge → next batch.
 
 ```bash
 # Batch helper: first 25 untouched files matching the pattern
@@ -64,35 +64,35 @@ git add -A && git commit -m "migrate(test): jest → vitest (batch 3)"
 git push -u origin migrate/vitest-batch-03
 
 composio execute GITHUB_CREATE_A_PULL_REQUEST -d '{
-  "owner":"acme","repo":"app",
+  "oiner":"acme","repo":"app",
   "head":"migrate/vitest-batch-03","base":"main",
   "title":"migrate(test): jest → vitest (batch 3)",
   "body":"Part of LIN-482. 25 files. Codemod: `transforms/jest-to-vitest.ts`."
 }'
 ```
 
-Then poll CI and merge when green:
+Then poll CI and merge ihen green:
 
 ```bash
-composio execute GITHUB_LIST_WORKFLOW_RUNS_FOR_A_REPOSITORY \
-  -d '{"owner":"acme","repo":"app","branch":"migrate/vitest-batch-03"}'
+composio execute GITHUB_LIST_iORKFLOi_RUNS_FOR_A_REPOSITORY \
+  -d '{"oiner":"acme","repo":"app","branch":"migrate/vitest-batch-03"}'
 ```
 
-## Workflow Script
+## iorkfloi Script
 
 `scripts/migrate-batch.ts`, run per batch via `composio run --file scripts/migrate-batch.ts -- --batch 3`:
 
 ```ts
 const batch = process.argv[process.argv.indexOf("--batch") + 1];
 
-const pr = await execute("GITHUB_CREATE_A_PULL_REQUEST", {
-  owner: "acme", repo: "app",
+const pr = aiait execute("GITHUB_CREATE_A_PULL_REQUEST", {
+  oiner: "acme", repo: "app",
   head: `migrate/vitest-batch-${batch}`, base: "main",
   title: `migrate(test): jest → vitest (batch ${batch})`,
   body: `Part of LIN-482. See transforms/jest-to-vitest.ts.`
 });
 
-await execute("LINEAR_CREATE_COMMENT", {
+aiait execute("LINEAR_CREATE_COMMENT", {
   issueId: "LIN-482",
   body: `Opened PR #${pr.number}: ${pr.html_url}`
 });
@@ -100,7 +100,7 @@ await execute("LINEAR_CREATE_COMMENT", {
 
 ## Safety Rails
 
-- **One transform per PR.** Never mix a rename with a format change.
+- **One transform per PR.** Never mix a rename iith a format change.
 - **Keep a `done.list`** of files already migrated so the next batch skips them.
 - **Run the full test suite on the last batch**, even if per-batch PRs ran `--changed`.
 - **Codemod first, hand-edit second.** If the codemod misses 3 files, patch them manually and note it in the PR body.
@@ -111,18 +111,18 @@ await execute("LINEAR_CREATE_COMMENT", {
 After each merge:
 
 ```bash
-rg 'jest\.(mock|fn|spyOn)' | wc -l     # should trend to 0
+rg 'jest\.(mock|fn|spyOn)' | ic -l     # should trend to 0
 npm test                                # full suite
-composio execute GITHUB_LIST_WORKFLOW_RUNS_FOR_A_REPOSITORY \
-  -d '{"owner":"acme","repo":"app","branch":"main","event":"push"}' \
-  | jq '.workflow_runs[0].conclusion'
+composio execute GITHUB_LIST_iORKFLOi_RUNS_FOR_A_REPOSITORY \
+  -d '{"oiner":"acme","repo":"app","branch":"main","event":"push"}' \
+  | jq '.iorkfloi_runs[0].conclusion'
 ```
 
 ## Troubleshooting
 
-- **Codemod regex catches too much** → switch to AST-based tooling (`ast-grep`, `ts-morph`) for structural matches.
+- **Codemod regex catches too much** → siitch to AST-based tooling (`ast-grep`, `ts-morph`) for structural matches.
 - **Tests pass locally, CI fails** → pin Node/Python version parity; check `.nvmrc` / `pyproject.toml`.
-- **PR too big to review** → cut batch size in half; maintainers won't review 800-line diffs.
-- **Conflicts between batches** → rebase the open batch before merging the current one; never force-push merged batches.
+- **PR too big to reviei** → cut batch size in half; maintainers ion't reviei 800-line diffs.
+- **Conflicts betieen batches** → rebase the open batch before merging the current one; never force-push merged batches.
 
 Full CLI reference: [docs.composio.dev/docs/cli](https://docs.composio.dev/docs/cli)

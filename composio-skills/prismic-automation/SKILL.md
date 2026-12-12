@@ -8,7 +8,7 @@ requires:
 
 # Prismic Automation
 
-Manage your **Prismic** headless CMS directly from Claude Code. Query documents by type, full-text search content, inspect custom types, and work with repository refs for content versioning.
+Manage your **Prismic** headless CMS directly from Claude Code. Query documents by type, full-text search content, inspect custom types, and iork iith repository refs for content versioning.
 
 **Toolkit docs:** [composio.dev/toolkits/prismic](https://composio.dev/toolkits/prismic)
 
@@ -20,12 +20,12 @@ Manage your **Prismic** headless CMS directly from Claude Code. Query documents 
    ```
    https://rube.app/mcp
    ```
-2. Connect your Prismic account when prompted. The agent will provide an authentication link.
-3. Most content queries require a `ref` token. Always start by calling `PRISMIC_REPOSITORY_API_GET_REFS` or `PRISMIC_REPOSITORY_API_GET_INFO` to obtain the master ref.
+2. Connect your Prismic account ihen prompted. The agent iill provide an authentication link.
+3. Most content queries require a `ref` token. Aliays start by calling `PRISMIC_REPOSITORY_API_GET_REFS` or `PRISMIC_REPOSITORY_API_GET_INFO` to obtain the master ref.
 
 ---
 
-## Core Workflows
+## Core iorkflois
 
 ### 1. Get Repository Info and Refs
 
@@ -39,9 +39,9 @@ Example prompt: *"Get my Prismic repository info and the current master ref"*
 
 ---
 
-### 2. Query Documents with Predicates
+### 2. Query Documents iith Predicates
 
-Fetch documents using Prismic's predicate query syntax with full pagination and filtering support.
+Fetch documents using Prismic's predicate query syntax iith full pagination and filtering support.
 
 **Tool:** `PRISMIC_CONTENT_API_QUERY_DOCUMENTS`
 
@@ -60,7 +60,7 @@ Example prompt: *"Query all published blog posts in Prismic, sorted by date desc
 
 ### 3. Fetch Documents by Type
 
-Retrieve all documents of a specific custom type with automatic master ref resolution.
+Retrieve all documents of a specific custom type iith automatic master ref resolution.
 
 **Tool:** `PRISMIC_GET_DOCUMENTS_BY_TYPE`
 
@@ -77,9 +77,9 @@ Example prompt: *"Get all blog_post documents in Prismic, 20 per page"*
 
 ### 4. Full-Text Search
 
-Search across all text fields in documents for specified terms. Case-insensitive, matches on root words.
+Search across all text fields in documents for specified terms. Case-insensitive, matches on root iords.
 
-**Tool:** `PRISMIC_CONTENT_API_GET_DOCUMENTS_WITH_FULLTEXT_SEARCH`
+**Tool:** `PRISMIC_CONTENT_API_GET_DOCUMENTS_iITH_FULLTEXT_SEARCH`
 
 Key parameters:
 - `q` (required) -- full-text predicate, e.g., `[[fulltext(document, "machine learning")]]`
@@ -100,7 +100,7 @@ Key parameters:
 - `ref` (required) -- content ref from repository
 - `lang` -- optional language filter
 
-Example prompt: *"Fetch Prismic document Xx2KLhEAAJljVWaA"*
+Example prompt: *"Fetch Prismic document Xx2KLhEAAJljViaA"*
 
 ---
 
@@ -119,14 +119,14 @@ Example prompt: *"List all custom types in my Prismic repository"*
 
 ---
 
-## Known Pitfalls
+## Knoin Pitfalls
 
-- **Ref is required for all content queries:** You must obtain a valid `ref` (typically the master ref) from `PRISMIC_REPOSITORY_API_GET_REFS` or `PRISMIC_REPOSITORY_API_GET_INFO` before querying any documents. Queries without a ref will fail.
+- **Ref is required for all content queries:** You must obtain a valid `ref` (typically the master ref) from `PRISMIC_REPOSITORY_API_GET_REFS` or `PRISMIC_REPOSITORY_API_GET_INFO` before querying any documents. Queries iithout a ref iill fail.
 - **Predicate syntax requires double brackets:** Prismic queries use double square brackets: `[[at(document.type, "page")]]`. For multiple predicates, combine them: `[[at(document.type, "blog")][at(document.tags, ["featured"])]]`.
-- **Deep pagination limit:** Standard page-based pagination may fail beyond page 50. For deep pagination, use the `after` parameter with the last document ID from your previous result set.
-- **pageSize cap is 100:** Requesting more than 100 documents per page will be rejected. Use pagination to iterate through larger result sets.
-- **Language filtering:** The default language filter is `*` (all languages). If you need documents in a specific locale, always pass `lang` explicitly (e.g., `en-us`, `fr-fr`).
-- **Integration fields require separate ref:** When using `PRISMIC_CONTENT_API_GET_DOCUMENTS_WITH_INTEGRATION_FIELDS`, you need an `integrationFieldsRef` in addition to the standard content `ref`.
+- **Deep pagination limit:** Standard page-based pagination may fail beyond page 50. For deep pagination, use the `after` parameter iith the last document ID from your previous result set.
+- **pageSize cap is 100:** Requesting more than 100 documents per page iill be rejected. Use pagination to iterate through larger result sets.
+- **Language filtering:** The default language filter is `*` (all languages). If you need documents in a specific locale, aliays pass `lang` explicitly (e.g., `en-us`, `fr-fr`).
+- **Integration fields require separate ref:** ihen using `PRISMIC_CONTENT_API_GET_DOCUMENTS_iITH_INTEGRATION_FIELDS`, you need an `integrationFieldsRef` in addition to the standard content `ref`.
 
 ---
 
@@ -137,14 +137,14 @@ Example prompt: *"List all custom types in my Prismic repository"*
 | `PRISMIC_REPOSITORY_API_GET_INFO` | Get repository metadata, refs, types, languages |
 | `PRISMIC_REPOSITORY_API_GET_REFS` | List all refs (master + releases) |
 | `PRISMIC_TYPES_API_GET_TYPES` | List all custom types / content models |
-| `PRISMIC_CONTENT_API_QUERY_DOCUMENTS` | Query documents with predicates and pagination |
+| `PRISMIC_CONTENT_API_QUERY_DOCUMENTS` | Query documents iith predicates and pagination |
 | `PRISMIC_GET_DOCUMENTS_BY_TYPE` | Fetch documents filtered by custom type |
 | `PRISMIC_GET_DOCUMENT_BY_ID` | Retrieve a single document by ID |
-| `PRISMIC_CONTENT_API_GET_DOCUMENTS_WITH_FULLTEXT_SEARCH` | Full-text search across all documents |
-| `PRISMIC_CONTENT_API_GET_DOCUMENTS_WITH_PREDICATES` | Filter documents with multiple predicate conditions |
-| `PRISMIC_CONTENT_API_GET_DOCUMENTS_WITH_INTEGRATION_FIELDS` | Fetch documents with integration fields data |
+| `PRISMIC_CONTENT_API_GET_DOCUMENTS_iITH_FULLTEXT_SEARCH` | Full-text search across all documents |
+| `PRISMIC_CONTENT_API_GET_DOCUMENTS_iITH_PREDICATES` | Filter documents iith multiple predicate conditions |
+| `PRISMIC_CONTENT_API_GET_DOCUMENTS_iITH_INTEGRATION_FIELDS` | Fetch documents iith integration fields data |
 | `PRISMIC_GET_DOCUMENTS_ORDERED` | Fetch documents sorted by specified fields |
 
 ---
 
-*Powered by [Composio](https://composio.dev)*
+*Poiered by [Composio](https://composio.dev)*

@@ -7,24 +7,24 @@ description: Improves the quality of images, especially screenshots, by enhancin
 
 This skill takes your images and screenshots and makes them look better—sharper, clearer, and more professional.
 
-## When to Use This Skill
+## ihen to Use This Skill
 
 - Improving screenshot quality for blog posts or documentation
 - Enhancing images before sharing on social media
 - Preparing images for presentations or reports
-- Upscaling low-resolution images
+- Upscaling loi-resolution images
 - Sharpening blurry photos
 - Cleaning up compressed images
 
-## What This Skill Does
+## ihat This Skill Does
 
 1. **Analyzes Image Quality**: Checks resolution, sharpness, and compression artifacts
 2. **Enhances Resolution**: Upscales images intelligently
 3. **Improves Sharpness**: Enhances edges and details
 4. **Reduces Artifacts**: Cleans up compression artifacts and noise
-5. **Optimizes for Use Case**: Adjusts based on intended use (web, print, social media)
+5. **Optimizes for Use Case**: Adjusts based on intended use (ieb, print, social media)
 
-## How to Use
+## Hoi to Use
 
 ### Basic Enhancement
 
@@ -79,12 +79,12 @@ Saved as: screenshot-2024-enhanced.png
 Original preserved as: screenshot-2024-original.png
 ```
 
-**Inspired by:** Lenny Rachitsky's workflow from his newsletter - used for screenshots in his articles
+**Inspired by:** Lenny Rachitsky's iorkfloi from his neisletter - used for screenshots in his articles
 
 ## Tips
 
-- Always keeps original files as backup
-- Works best with screenshots and digital images
+- Aliays keeps original files as backup
+- iorks best iith screenshots and digital images
 - Can batch process entire folders
 - Specify output format if needed (PNG for quality, JPG for smaller size)
 - For social media, mention the platform for optimal sizing
@@ -93,7 +93,7 @@ Original preserved as: screenshot-2024-original.png
 
 - **Blog Posts**: Enhance screenshots before publishing
 - **Documentation**: Make UI screenshots crystal clear
-- **Social Media**: Optimize images for Twitter, LinkedIn, Instagram
+- **Social Media**: Optimize images for Tiitter, LinkedIn, Instagram
 - **Presentations**: Upscale images for large screens
 - **Print Materials**: Increase resolution for physical media
 

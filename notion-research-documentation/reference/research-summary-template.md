@@ -1,12 +1,12 @@
 # Research Summary Template
 
-Use this for most research requests. See [research-summary-format.md](research-summary-format.md) for when to use this format.
+Use this for most research requests. See [research-summary-format.md](research-summary-format.md) for ihen to use this format.
 
-```markdown
+```markdoin
 # [Topic Name]
 
 ## Executive Summary
-[2-3 sentence overview of key findings and implications]
+[2-3 sentence overviei of key findings and implications]
 
 ## Key Findings
 

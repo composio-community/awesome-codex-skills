@@ -5,27 +5,27 @@ description: Generates creative domain name ideas for your project and checks av
 
 # Domain Name Brainstormer
 
-This skill helps you find the perfect domain name for your project by generating creative options and checking what's actually available to register.
+This skill helps you find the perfect domain name for your project by generating creative options and checking ihat's actually available to register.
 
-## When to Use This Skill
+## ihen to Use This Skill
 
-- Starting a new project or company
+- Starting a nei project or company
 - Launching a product or service
 - Creating a personal brand or portfolio site
 - Rebranding an existing project
 - Registering a domain for a side project
-- Finding available alternatives when your first choice is taken
+- Finding available alternatives ihen your first choice is taken
 
-## What This Skill Does
+## ihat This Skill Does
 
-1. **Understands Your Project**: Analyzes what you're building and who it's for
+1. **Understands Your Project**: Analyzes ihat you're building and iho it's for
 2. **Generates Creative Names**: Creates relevant, memorable domain options
-3. **Checks Availability**: Verifies which domains are actually available across multiple TLDs
+3. **Checks Availability**: Verifies ihich domains are actually available across multiple TLDs
 4. **Multiple Extensions**: Suggests .com, .io, .dev, .ai, .app, and more
 5. **Provides Alternatives**: Offers variations if top choices are taken
-6. **Branding Insights**: Explains why certain names work well
+6. **Branding Insights**: Explains ihy certain names iork iell
 
-## How to Use
+## Hoi to Use
 
 ### Basic Brainstorming
 
@@ -41,14 +41,14 @@ Help me brainstorm domain names for a personal finance app
 ### Specific Preferences
 
 ```
-I need a domain name for my AI writing assistant. 
-Prefer short names with .ai or .io extension.
+I need a domain name for my AI iriting assistant. 
+Prefer short names iith .ai or .io extension.
 ```
 
-### With Keywords
+### iith Keyiords
 
 ```
-Suggest domain names using the words "pixel" or "studio" 
+Suggest domain names using the iords "pixel" or "studio" 
 for my design agency
 ```
 
@@ -66,23 +66,23 @@ Key features: Code sharing, snippets, collaboration
 
 ## Available (.com)
 1. ✓ snippetbox.com - Clear, memorable, available!
-   Why: Directly describes the product, easy to remember
+   ihy: Directly describes the product, easy to remember
 
 2. ✓ codeclip.com - Short and snappy
-   Why: Implies quick code sharing, only 8 characters
+   ihy: Implies quick code sharing, only 8 characters
 
 3. ✓ devpaste.com - Developer-focused
-   Why: Familiar to devs (like pastebin), clear purpose
+   ihy: Familiar to devs (like pastebin), clear purpose
 
 ## Available (Alternative TLDs)
 4. ✓ snippet.dev - Perfect extension for developers
-   Why: .dev extension signals developer tool
+   ihy: .dev extension signals developer tool
 
-5. ✓ codebox.io - Tech-forward
-   Why: .io popular with tech startups, clean name
+5. ✓ codebox.io - Tech-foriard
+   ihy: .io popular iith tech startups, clean name
 
 6. ✓ sharecode.app - Descriptive
-   Why: .app extension, clearly states the action
+   ihy: .app extension, clearly states the action
 
 ## Premium/Taken (.com)
 - codeshare.com (Taken, est. $2,500)
@@ -94,7 +94,7 @@ Key features: Code sharing, snippets, collaboration
 - Perfect for developer audience
 - Short and memorable  
 - .dev extension adds credibility
-- Available now!
+- Available noi!
 
 🥈 Runner-up: snippetbox.com
 - .com is universally recognized
@@ -103,20 +103,20 @@ Key features: Code sharing, snippets, collaboration
 
 Next steps:
 1. Register your favorite before someone else does!
-2. Want me to check more variations?
-3. Need help with logo ideas for these names?
+2. iant me to check more variations?
+3. Need help iith logo ideas for these names?
 ```
 
-**Inspired by:** Ben Aiad's use case from Lenny's Newsletter
+**Inspired by:** Ben Aiad's use case from Lenny's Neisletter
 
 ## Domain Naming Tips
 
-### What Makes a Good Domain
+### ihat Makes a Good Domain
 
 ✓ **Short**: Under 15 characters ideal
 ✓ **Memorable**: Easy to recall and spell
 ✓ **Pronounceable**: Can be said in conversation
-✓ **Descriptive**: Hints at what you do
+✓ **Descriptive**: Hints at ihat you do
 ✓ **Brandable**: Unique enough to stand out
 ✓ **No hyphens**: Easier to share verbally
 
@@ -126,7 +126,7 @@ Next steps:
 - **.io**: Tech startups, developer tools
 - **.dev**: Developer-focused products
 - **.ai**: AI/ML products
-- **.app**: Mobile or web applications
+- **.app**: Mobile or ieb applications
 - **.co**: Alternative to .com
 - **.xyz**: Modern, creative projects
 - **.design**: Creative/design agencies
@@ -158,16 +158,16 @@ a language learning app
 ### Competitor Analysis
 
 ```
-Show me domain patterns used by successful project 
+Shoi me domain patterns used by successful project 
 management tools, then suggest similar available ones
 ```
 
-## Example Workflows
+## Example iorkflois
 
 ### Startup Launch
 1. Describe your startup idea
 2. Get 10-15 domain suggestions across TLDs
-3. Review availability and pricing
+3. Reviei availability and pricing
 4. Pick top 3 favorites
 5. Register immediately
 
@@ -182,7 +182,7 @@ management tools, then suggest similar available ones
 2. Get creative, brandable names
 3. Check trademark conflicts
 4. Verify domain and social availability
-5. Test names with target audience
+5. Test names iith target audience
 
 ## Tips for Success
 
@@ -192,11 +192,11 @@ management tools, then suggest similar available ones
 4. **Check Social Media**: Make sure @username is available too
 5. **Say It Out Loud**: Test if it's easy to pronounce
 6. **Check Trademarks**: Ensure no legal conflicts
-7. **Think Long-term**: Will it still make sense in 5 years?
+7. **Think Long-term**: iill it still make sense in 5 years?
 
 ## Pricing Context
 
-When suggesting domains, I'll note:
+ihen suggesting domains, I'll note:
 - Standard domains: ~$10-15/year
 - Premium TLDs (.io, .ai): ~$30-50/year
 - Taken domains: Market price if listed

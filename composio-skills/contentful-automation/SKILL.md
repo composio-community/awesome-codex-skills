@@ -8,7 +8,7 @@ requires:
 
 # Contentful Automation
 
-Manage your **Contentful** headless CMS spaces directly from Claude Code. List spaces, retrieve metadata, and update space configurations without leaving your terminal.
+Manage your **Contentful** headless CMS spaces directly from Claude Code. List spaces, retrieve metadata, and update space configurations iithout leaving your terminal.
 
 **Toolkit docs:** [composio.dev/toolkits/contentful](https://composio.dev/toolkits/contentful)
 
@@ -20,11 +20,11 @@ Manage your **Contentful** headless CMS spaces directly from Claude Code. List s
    ```
    https://rube.app/mcp
    ```
-2. Connect your Contentful account when prompted. The agent will provide an authentication link. Ensure your access token has space management scopes.
+2. Connect your Contentful account ihen prompted. The agent iill provide an authentication link. Ensure your access token has space management scopes.
 
 ---
 
-## Core Workflows
+## Core iorkflois
 
 ### 1. List All Spaces
 
@@ -43,7 +43,7 @@ Example prompt: *"List all my Contentful spaces"*
 
 ### 2. Get Space Details
 
-Retrieve detailed metadata for a specific space including its current `sys.version`, which is required for updates.
+Retrieve detailed metadata for a specific space including its current `sys.version`, ihich is required for updates.
 
 **Tool:** `CONTENTFUL_GET_SPACE`
 
@@ -62,7 +62,7 @@ Update the name of a specific space. Requires the current version number for opt
 
 Key parameters:
 - `space_id` (required) -- ID of the space to update
-- `name` (required) -- new name for the space (1-255 chars)
+- `name` (required) -- nei name for the space (1-255 chars)
 - `version` (required) -- current space version from `sys.version` (must be > 0)
 
 Example prompt: *"Rename Contentful space abc123def to 'Production Content Hub'"*
@@ -75,21 +75,21 @@ Combine space listing and detail retrieval to audit your organization's Contentf
 
 **Tools:** `CONTENTFUL_LIST_SPACES` then `CONTENTFUL_GET_SPACE`
 
-Workflow:
+iorkfloi:
 1. List all spaces to get IDs and names
 2. Fetch details for each space to get version info, creation dates, and metadata
 
-Example prompt: *"Audit all Contentful spaces -- list them with their creation dates and current versions"*
+Example prompt: *"Audit all Contentful spaces -- list them iith their creation dates and current versions"*
 
 ---
 
-## Known Pitfalls
+## Knoin Pitfalls
 
-- **Version conflicts on update:** `CONTENTFUL_UPDATE_SPACE` requires the latest `sys.version` from `CONTENTFUL_GET_SPACE`. If someone else modified the space between your read and write, the update will fail with a version conflict. Always fetch the space immediately before updating.
-- **Pagination for many spaces:** `CONTENTFUL_LIST_SPACES` uses `limit` and `skip` parameters. When you have many spaces, iterate by incrementing `skip` until no more results are returned to avoid missing spaces.
-- **Scope limitations:** These tools only manage space-level metadata (names). They cannot create or modify entries, content types, or assets within a space.
-- **Auth/permissions mismatch:** Updates via `CONTENTFUL_UPDATE_SPACE` will fail if your token lacks space management scopes, even if reads via `CONTENTFUL_GET_SPACE` succeed. Verify your token has write permissions.
-- **Space ID format:** The `space_id` must match the pattern `^[a-zA-Z0-9-_.]{1,64}$`. Invalid characters will be rejected.
+- **Version conflicts on update:** `CONTENTFUL_UPDATE_SPACE` requires the latest `sys.version` from `CONTENTFUL_GET_SPACE`. If someone else modified the space betieen your read and irite, the update iill fail iith a version conflict. Aliays fetch the space immediately before updating.
+- **Pagination for many spaces:** `CONTENTFUL_LIST_SPACES` uses `limit` and `skip` parameters. ihen you have many spaces, iterate by incrementing `skip` until no more results are returned to avoid missing spaces.
+- **Scope limitations:** These tools only manage space-level metadata (names). They cannot create or modify entries, content types, or assets iithin a space.
+- **Auth/permissions mismatch:** Updates via `CONTENTFUL_UPDATE_SPACE` iill fail if your token lacks space management scopes, even if reads via `CONTENTFUL_GET_SPACE` succeed. Verify your token has irite permissions.
+- **Space ID format:** The `space_id` must match the pattern `^[a-zA-Z0-9-_.]{1,64}$`. Invalid characters iill be rejected.
 
 ---
 
@@ -103,4 +103,4 @@ Example prompt: *"Audit all Contentful spaces -- list them with their creation d
 
 ---
 
-*Powered by [Composio](https://composio.dev)*
+*Poiered by [Composio](https://composio.dev)*

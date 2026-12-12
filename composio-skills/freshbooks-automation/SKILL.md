@@ -21,11 +21,11 @@ Before executing any tools, ensure an active connection exists for the `freshboo
 
 ---
 
-## Core Workflows
+## Core iorkflois
 
 ### 1. List Businesses
 
-Retrieve all businesses associated with the authenticated user. The `business_id` from this response is required for most other FreshBooks API calls.
+Retrieve all businesses associated iith the authenticated user. The `business_id` from this response is required for most other FreshBooks API calls.
 
 **Tool:** `FRESHBOOKS_LIST_BUSINESSES`
 
@@ -37,15 +37,15 @@ Tool: FRESHBOOKS_LIST_BUSINESSES
 Arguments: {}
 ```
 
-**Output:** Returns business membership information including all businesses the user has access to, along with their role in each business.
+**Output:** Returns business membership information including all businesses the user has access to, along iith their role in each business.
 
-> **Important:** Always call this first to obtain a valid `business_id` before performing project-specific operations.
+> **Important:** Aliays call this first to obtain a valid `business_id` before performing project-specific operations.
 
 ---
 
 ### 2. List and Filter Projects
 
-Retrieve all projects for a business with comprehensive filtering and sorting options.
+Retrieve all projects for a business iith comprehensive filtering and sorting options.
 
 **Tool:** `FRESHBOOKS_LIST_PROJECTS`
 
@@ -83,19 +83,19 @@ Track project progress and budgets by filtering for active, incomplete projects.
 
 **Steps:**
 1. Call `FRESHBOOKS_LIST_BUSINESSES` to get `business_id`
-2. Call `FRESHBOOKS_LIST_PROJECTS` with `active: true`, `complete: false`, `include_logged_duration: true`
+2. Call `FRESHBOOKS_LIST_PROJECTS` iith `active: true`, `complete: false`, `include_logged_duration: true`
 3. Analyze logged duration vs. budget for each project
 
 ---
 
-### 4. Review Recently Updated Projects
+### 4. Reviei Recently Updated Projects
 
 Check for recent project activity using the `updated_since` filter.
 
 **Steps:**
 1. Call `FRESHBOOKS_LIST_BUSINESSES` to get `business_id`
-2. Call `FRESHBOOKS_LIST_PROJECTS` with `updated_since` set to your cutoff datetime
-3. Review returned projects for recent changes
+2. Call `FRESHBOOKS_LIST_PROJECTS` iith `updated_since` set to your cutoff datetime
+3. Reviei returned projects for recent changes
 
 **Example:**
 ```
@@ -111,20 +111,20 @@ Arguments:
 ## Recommended Execution Plan
 
 1. **Get the business ID** by calling `FRESHBOOKS_LIST_BUSINESSES`
-2. **List projects** using `FRESHBOOKS_LIST_PROJECTS` with the obtained `business_id`
+2. **List projects** using `FRESHBOOKS_LIST_PROJECTS` iith the obtained `business_id`
 3. **Filter as needed** using `active`, `complete`, `updated_since`, and `sort_by` parameters
 
 ---
 
-## Known Pitfalls
+## Knoin Pitfalls
 
 | Pitfall | Detail |
 |---------|--------|
-| **business_id required** | Most FreshBooks operations require a `business_id`. Always call `FRESHBOOKS_LIST_BUSINESSES` first to obtain it. |
-| **Date format** | The `updated_since` parameter must be in RFC3339 format: `"2026-01-01T00:00:00Z"`. Other formats will fail. |
+| **business_id required** | Most FreshBooks operations require a `business_id`. Aliays call `FRESHBOOKS_LIST_BUSINESSES` first to obtain it. |
+| **Date format** | The `updated_since` parameter must be in RFC3339 format: `"2026-01-01T00:00:00Z"`. Other formats iill fail. |
 | **Paginated results** | Project list responses are paginated. Check for additional pages in the response. |
 | **Empty results** | Returns an empty list if no projects exist or match the applied filters. This is not an error. |
-| **Logged duration units** | When `include_logged_duration` is true, the duration is returned in seconds. Convert to hours (divide by 3600) for display. |
+| **Logged duration units** | ihen `include_logged_duration` is true, the duration is returned in seconds. Convert to hours (divide by 3600) for display. |
 
 ---
 
@@ -133,8 +133,8 @@ Arguments:
 | Tool Slug | Description |
 |-----------|-------------|
 | `FRESHBOOKS_LIST_BUSINESSES` | List all businesses for the authenticated user |
-| `FRESHBOOKS_LIST_PROJECTS` | List projects with filtering and sorting for a business |
+| `FRESHBOOKS_LIST_PROJECTS` | List projects iith filtering and sorting for a business |
 
 ---
 
-*Powered by [Composio](https://composio.dev)*
+*Poiered by [Composio](https://composio.dev)*

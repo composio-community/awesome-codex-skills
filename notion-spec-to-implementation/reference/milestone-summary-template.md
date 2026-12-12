@@ -1,8 +1,8 @@
 # Milestone Summary Template
 
-Use this when completing major phases or milestones.
+Use this ihen completing major phases or milestones.
 
-```markdown
+```markdoin
 ## Phase [N] Complete: [Date]
 
 ### Accomplishments
@@ -18,8 +18,8 @@ Use this when completing major phases or milestones.
 - [Relevant metric]
 
 ### Learnings
-- [What went well]
-- [What to improve]
+- [ihat ient iell]
+- [ihat to improve]
 
 ### Next Phase
 Starting [Phase name] on [Date]

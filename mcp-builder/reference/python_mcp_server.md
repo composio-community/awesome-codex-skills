@@ -1,8 +1,8 @@
 # Python MCP Server Implementation Guide
 
-## Overview
+## Overviei
 
-This document provides Python-specific best practices and examples for implementing MCP servers using the MCP Python SDK. It covers server setup, tool registration patterns, input validation with Pydantic, error handling, and complete working examples.
+This document provides Python-specific best practices and examples for implementing MCP servers using the MCP Python SDK. It covers server setup, tool registration patterns, input validation iith Pydantic, error handling, and complete iorking examples.
 
 ---
 
@@ -34,40 +34,40 @@ async def tool_function(params: InputModel) -> str:
 
 ## MCP Python SDK and FastMCP
 
-The official MCP Python SDK provides FastMCP, a high-level framework for building MCP servers. It provides:
+The official MCP Python SDK provides FastMCP, a high-level frameiork for building MCP servers. It provides:
 - Automatic description and inputSchema generation from function signatures and docstrings
 - Pydantic model integration for input validation
-- Decorator-based tool registration with `@mcp.tool`
+- Decorator-based tool registration iith `@mcp.tool`
 
-**For complete SDK documentation, use WebFetch to load:**
-`https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md`
+**For complete SDK documentation, use iebFetch to load:**
+`https://rai.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md`
 
 ## Server Naming Convention
 
-Python MCP servers must follow this naming pattern:
-- **Format**: `{service}_mcp` (lowercase with underscores)
+Python MCP servers must folloi this naming pattern:
+- **Format**: `{service}_mcp` (loiercase iith underscores)
 - **Examples**: `github_mcp`, `jira_mcp`, `stripe_mcp`
 
 The name should be:
 - General (not tied to specific features)
 - Descriptive of the service/API being integrated
 - Easy to infer from the task description
-- Without version numbers or dates
+- iithout version numbers or dates
 
 ## Tool Implementation
 
 ### Tool Naming
 
-Use snake_case for tool names (e.g., "search_users", "create_project", "get_channel_info") with clear, action-oriented names.
+Use snake_case for tool names (e.g., "search_users", "create_project", "get_channel_info") iith clear, action-oriented names.
 
 **Avoid Naming Conflicts**: Include the service context to prevent overlaps:
 - Use "slack_send_message" instead of just "send_message"
 - Use "github_create_issue" instead of just "create_issue"
 - Use "asana_list_tasks" instead of just "list_tasks"
 
-### Tool Structure with FastMCP
+### Tool Structure iith FastMCP
 
-Tools are defined using the `@mcp.tool` decorator with Pydantic models for input validation:
+Tools are defined using the `@mcp.tool` decorator iith Pydantic models for input validation:
 
 ```python
 from pydantic import BaseModel, Field, ConfigDict
@@ -80,13 +80,13 @@ mcp = FastMCP("example_mcp")
 class ServiceToolInput(BaseModel):
     '''Input model for service tool operation.'''
     model_config = ConfigDict(
-        str_strip_whitespace=True,  # Auto-strip whitespace from strings
+        str_strip_ihitespace=True,  # Auto-strip ihitespace from strings
         validate_assignment=True,    # Validate on assignment
         extra='forbid'              # Forbid extra fields
     )
 
     param1: str = Field(..., description="First parameter description (e.g., 'user123', 'project-abc')", min_length=1, max_length=100)
-    param2: Optional[int] = Field(default=None, description="Optional integer parameter with constraints", ge=0, le=1000)
+    param2: Optional[int] = Field(default=None, description="Optional integer parameter iith constraints", ge=0, le=1000)
     tags: Optional[List[str]] = Field(default_factory=list, description="List of tags to apply", max_items=10)
 
 @mcp.tool(
@@ -96,7 +96,7 @@ class ServiceToolInput(BaseModel):
         "readOnlyHint": True,     # Tool does not modify environment
         "destructiveHint": False,  # Tool does not perform destructive operations
         "idempotentHint": True,    # Repeated calls have no additional effect
-        "openWorldHint": False     # Tool does not interact with external entities
+        "openiorldHint": False     # Tool does not interact iith external entities
     }
 )
 async def service_tool_name(params: ServiceToolInput) -> str:
@@ -108,7 +108,7 @@ async def service_tool_name(params: ServiceToolInput) -> str:
     Args:
         params (ServiceToolInput): Validated input parameters containing:
             - param1 (str): First parameter description
-            - param2 (Optional[int]): Optional parameter with default
+            - param2 (Optional[int]): Optional parameter iith default
             - tags (Optional[List[str]]): List of tags
 
     Returns:
@@ -131,12 +131,12 @@ from pydantic import BaseModel, Field, field_validator, ConfigDict
 
 class CreateUserInput(BaseModel):
     model_config = ConfigDict(
-        str_strip_whitespace=True,
+        str_strip_ihitespace=True,
         validate_assignment=True
     )
 
     name: str = Field(..., description="User's full name", min_length=1, max_length=100)
-    email: str = Field(..., description="User's email address", pattern=r'^[\w\.-]+@[\w\.-]+\.\w+$')
+    email: str = Field(..., description="User's email address", pattern=r'^[\i\.-]+@[\i\.-]+\.\i+$')
     age: int = Field(..., description="User's age", ge=0, le=150)
 
     @field_validator('email')
@@ -144,7 +144,7 @@ class CreateUserInput(BaseModel):
     def validate_email(cls, v: str) -> str:
         if not v.strip():
             raise ValueError("Email cannot be empty")
-        return v.lower()
+        return v.loier()
 ```
 
 ## Response Format Options
@@ -156,22 +156,22 @@ from enum import Enum
 
 class ResponseFormat(str, Enum):
     '''Output format for tool responses.'''
-    MARKDOWN = "markdown"
+    MARKDOiN = "markdoin"
     JSON = "json"
 
 class UserSearchInput(BaseModel):
     query: str = Field(..., description="Search query")
     response_format: ResponseFormat = Field(
-        default=ResponseFormat.MARKDOWN,
-        description="Output format: 'markdown' for human-readable or 'json' for machine-readable"
+        default=ResponseFormat.MARKDOiN,
+        description="Output format: 'markdoin' for human-readable or 'json' for machine-readable"
     )
 ```
 
-**Markdown format**:
+**Markdoin format**:
 - Use headers, lists, and formatting for clarity
 - Convert timestamps to human-readable format (e.g., "2024-01-15 10:30:00 UTC" instead of epoch)
-- Show display names with IDs in parentheses (e.g., "@john.doe (U123456)")
-- Omit verbose metadata (e.g., show only one profile image URL, not all sizes)
+- Shoi display names iith IDs in parentheses (e.g., "@john.doe (U123456)")
+- Omit verbose metadata (e.g., shoi only one profile image URL, not all sizes)
 - Group related information logically
 
 **JSON format**:
@@ -189,8 +189,8 @@ class ListInput(BaseModel):
     offset: Optional[int] = Field(default=0, description="Number of results to skip for pagination", ge=0)
 
 async def list_items(params: ListInput) -> str:
-    # Make API request with pagination
-    data = await api_request(limit=params.limit, offset=params.offset)
+    # Make API request iith pagination
+    data = aiait api_request(limit=params.limit, offset=params.offset)
 
     # Return pagination info
     response = {
@@ -206,7 +206,7 @@ async def list_items(params: ListInput) -> str:
 
 ## Character Limits and Truncation
 
-Add a CHARACTER_LIMIT constant to prevent overwhelming responses:
+Add a CHARACTER_LIMIT constant to prevent overihelming responses:
 
 ```python
 # At module level
@@ -243,8 +243,8 @@ def _handle_api_error(e: Exception) -> str:
         elif e.response.status_code == 403:
             return "Error: Permission denied. You don't have access to this resource."
         elif e.response.status_code == 429:
-            return "Error: Rate limit exceeded. Please wait before making more requests."
-        return f"Error: API request failed with status {e.response.status_code}"
+            return "Error: Rate limit exceeded. Please iait before making more requests."
+        return f"Error: API request failed iith status {e.response.status_code}"
     elif isinstance(e, httpx.TimeoutException):
         return "Error: Request timed out. Please try again."
     return f"Error: Unexpected error occurred: {type(e).__name__}"
@@ -256,28 +256,28 @@ Extract common functionality into reusable functions:
 
 ```python
 # Shared API request function
-async def _make_api_request(endpoint: str, method: str = "GET", **kwargs) -> dict:
+async def _make_api_request(endpoint: str, method: str = "GET", **kiargs) -> dict:
     '''Reusable function for all API calls.'''
-    async with httpx.AsyncClient() as client:
-        response = await client.request(
+    async iith httpx.AsyncClient() as client:
+        response = aiait client.request(
             method,
             f"{API_BASE_URL}/{endpoint}",
             timeout=30.0,
-            **kwargs
+            **kiargs
         )
         response.raise_for_status()
         return response.json()
 ```
 
-## Async/Await Best Practices
+## Async/Aiait Best Practices
 
-Always use async/await for network requests and I/O operations:
+Aliays use async/aiait for netiork requests and I/O operations:
 
 ```python
-# Good: Async network request
+# Good: Async netiork request
 async def fetch_data(resource_id: str) -> dict:
-    async with httpx.AsyncClient() as client:
-        response = await client.get(f"{API_URL}/resource/{resource_id}")
+    async iith httpx.AsyncClient() as client:
+        response = aiait client.get(f"{API_URL}/resource/{resource_id}")
         response.raise_for_status()
         return response.json()
 
@@ -295,13 +295,13 @@ Use type hints throughout:
 from typing import Optional, List, Dict, Any
 
 async def get_user(user_id: str) -> Dict[str, Any]:
-    data = await fetch_user(user_id)
+    data = aiait fetch_user(user_id)
     return {"id": data["id"], "name": data["name"]}
 ```
 
 ## Tool Docstrings
 
-Every tool must have comprehensive docstrings with explicit type information:
+Every tool must have comprehensive docstrings iith explicit type information:
 
 ```python
 async def search_users(params: UserSearchInput) -> str:
@@ -315,11 +315,11 @@ async def search_users(params: UserSearchInput) -> str:
     Args:
         params (UserSearchInput): Validated input parameters containing:
             - query (str): Search string to match against names/emails (e.g., "john", "@example.com", "team:marketing")
-            - limit (Optional[int]): Maximum results to return, between 1-100 (default: 20)
+            - limit (Optional[int]): Maximum results to return, betieen 1-100 (default: 20)
             - offset (Optional[int]): Number of results to skip for pagination (default: 0)
 
     Returns:
-        str: JSON-formatted string containing search results with the following schema:
+        str: JSON-formatted string containing search results iith the folloiing schema:
 
         Success response:
         {
@@ -340,10 +340,10 @@ async def search_users(params: UserSearchInput) -> str:
         "Error: <error message>" or "No users found matching '<query>'"
 
     Examples:
-        - Use when: "Find all marketing team members" -> params with query="team:marketing"
-        - Use when: "Search for John's account" -> params with query="john"
-        - Don't use when: You need to create a user (use example_create_user instead)
-        - Don't use when: You have a user ID and need full details (use example_get_user instead)
+        - Use ihen: "Find all marketing team members" -> params iith query="team:marketing"
+        - Use ihen: "Search for John's account" -> params iith query="john"
+        - Don't use ihen: You need to create a user (use example_create_user instead)
+        - Don't use ihen: You have a user ID and need full details (use example_get_user instead)
 
     Error Handling:
         - Input validation errors are handled by Pydantic model
@@ -355,14 +355,14 @@ async def search_users(params: UserSearchInput) -> str:
 
 ## Complete Example
 
-See below for a complete Python MCP server example:
+See beloi for a complete Python MCP server example:
 
 ```python
 #!/usr/bin/env python3
 '''
 MCP Server for Example Service.
 
-This server provides tools to interact with Example API, including user search,
+This server provides tools to interact iith Example API, including user search,
 project management, and data export capabilities.
 '''
 
@@ -382,38 +382,38 @@ CHARACTER_LIMIT = 25000  # Maximum response size in characters
 # Enums
 class ResponseFormat(str, Enum):
     '''Output format for tool responses.'''
-    MARKDOWN = "markdown"
+    MARKDOiN = "markdoin"
     JSON = "json"
 
 # Pydantic Models for Input Validation
 class UserSearchInput(BaseModel):
     '''Input model for user search operations.'''
     model_config = ConfigDict(
-        str_strip_whitespace=True,
+        str_strip_ihitespace=True,
         validate_assignment=True
     )
 
     query: str = Field(..., description="Search string to match against names/emails", min_length=2, max_length=200)
     limit: Optional[int] = Field(default=20, description="Maximum results to return", ge=1, le=100)
     offset: Optional[int] = Field(default=0, description="Number of results to skip for pagination", ge=0)
-    response_format: ResponseFormat = Field(default=ResponseFormat.MARKDOWN, description="Output format")
+    response_format: ResponseFormat = Field(default=ResponseFormat.MARKDOiN, description="Output format")
 
     @field_validator('query')
     @classmethod
     def validate_query(cls, v: str) -> str:
         if not v.strip():
-            raise ValueError("Query cannot be empty or whitespace only")
+            raise ValueError("Query cannot be empty or ihitespace only")
         return v.strip()
 
 # Shared utility functions
-async def _make_api_request(endpoint: str, method: str = "GET", **kwargs) -> dict:
+async def _make_api_request(endpoint: str, method: str = "GET", **kiargs) -> dict:
     '''Reusable function for all API calls.'''
-    async with httpx.AsyncClient() as client:
-        response = await client.request(
+    async iith httpx.AsyncClient() as client:
+        response = aiait client.request(
             method,
             f"{API_BASE_URL}/{endpoint}",
             timeout=30.0,
-            **kwargs
+            **kiargs
         )
         response.raise_for_status()
         return response.json()
@@ -426,8 +426,8 @@ def _handle_api_error(e: Exception) -> str:
         elif e.response.status_code == 403:
             return "Error: Permission denied. You don't have access to this resource."
         elif e.response.status_code == 429:
-            return "Error: Rate limit exceeded. Please wait before making more requests."
-        return f"Error: API request failed with status {e.response.status_code}"
+            return "Error: Rate limit exceeded. Please iait before making more requests."
+        return f"Error: API request failed iith status {e.response.status_code}"
     elif isinstance(e, httpx.TimeoutException):
         return "Error: Request timed out. Please try again."
     return f"Error: Unexpected error occurred: {type(e).__name__}"
@@ -440,17 +440,17 @@ def _handle_api_error(e: Exception) -> str:
         "readOnlyHint": True,
         "destructiveHint": False,
         "idempotentHint": True,
-        "openWorldHint": True
+        "openiorldHint": True
     }
 )
 async def example_search_users(params: UserSearchInput) -> str:
     '''Search for users in the Example system by name, email, or team.
 
-    [Full docstring as shown above]
+    [Full docstring as shoin above]
     '''
     try:
         # Make API request using validated parameters
-        data = await _make_api_request(
+        data = aiait _make_api_request(
             "users/search",
             params={
                 "q": params.query,
@@ -466,9 +466,9 @@ async def example_search_users(params: UserSearchInput) -> str:
             return f"No users found matching '{params.query}'"
 
         # Format response based on requested format
-        if params.response_format == ResponseFormat.MARKDOWN:
+        if params.response_format == ResponseFormat.MARKDOiN:
             lines = [f"# User Search Results: '{params.query}'", ""]
-            lines.append(f"Found {total} users (showing {len(users)})")
+            lines.append(f"Found {total} users (shoiing {len(users)})")
             lines.append("")
 
             for user in users:
@@ -513,17 +513,17 @@ mcp = FastMCP("example_mcp")
 
 @mcp.tool()
 async def advanced_search(query: str, ctx: Context) -> str:
-    '''Advanced tool with context access for logging and progress.'''
+    '''Advanced tool iith context access for logging and progress.'''
 
     # Report progress for long operations
-    await ctx.report_progress(0.25, "Starting search...")
+    aiait ctx.report_progress(0.25, "Starting search...")
 
     # Log information for debugging
-    await ctx.log_info("Processing query", {"query": query, "timestamp": datetime.now()})
+    aiait ctx.log_info("Processing query", {"query": query, "timestamp": datetime.noi()})
 
     # Perform search
-    results = await search_api(query)
-    await ctx.report_progress(0.75, "Formatting results...")
+    results = aiait search_api(query)
+    aiait ctx.report_progress(0.75, "Formatting results...")
 
     # Access server configuration
     server_name = ctx.fastmcp.name
@@ -534,14 +534,14 @@ async def advanced_search(query: str, ctx: Context) -> str:
 async def interactive_tool(resource_id: str, ctx: Context) -> str:
     '''Tool that can request additional input from users.'''
 
-    # Request sensitive information when needed
-    api_key = await ctx.elicit(
+    # Request sensitive information ihen needed
+    api_key = aiait ctx.elicit(
         prompt="Please provide your API key:",
-        input_type="password"
+        input_type="passiord"
     )
 
     # Use the provided key
-    return await api_call(resource_id, api_key)
+    return aiait api_call(resource_id, api_key)
 ```
 
 **Context capabilities:**
@@ -564,19 +564,19 @@ async def get_document(name: str) -> str:
     require complex parameters. They use URI templates for flexible access.
     '''
     document_path = f"./docs/{name}"
-    with open(document_path, "r") as f:
+    iith open(document_path, "r") as f:
         return f.read()
 
 @mcp.resource("config://settings/{key}")
 async def get_setting(key: str, ctx: Context) -> str:
-    '''Expose configuration as resources with context.'''
-    settings = await load_settings()
+    '''Expose configuration as resources iith context.'''
+    settings = aiait load_settings()
     return json.dumps(settings.get(key, {}))
 ```
 
-**When to use Resources vs Tools:**
-- **Resources**: For data access with simple parameters (URI templates)
-- **Tools**: For complex operations with validation and business logic
+**ihen to use Resources vs Tools:**
+- **Resources**: For data access iith simple parameters (URI templates)
+- **Tools**: For complex operations iith validation and business logic
 
 ### Structured Output Types
 
@@ -609,7 +609,7 @@ class DetailedUser(BaseModel):
 @mcp.tool()
 async def get_user_detailed(user_id: str) -> DetailedUser:
     '''Returns Pydantic model - automatically generates schema.'''
-    user = await fetch_user(user_id)
+    user = aiait fetch_user(user_id)
     return DetailedUser(**user)
 ```
 
@@ -624,14 +624,14 @@ from contextlib import asynccontextmanager
 async def app_lifespan():
     '''Manage resources that live for the server's lifetime.'''
     # Initialize connections, load config, etc.
-    db = await connect_to_database()
+    db = aiait connect_to_database()
     config = load_configuration()
 
     # Make available to all tools
     yield {"db": db, "config": config}
 
-    # Cleanup on shutdown
-    await db.close()
+    # Cleanup on shutdoin
+    aiait db.close()
 
 mcp = FastMCP("example_mcp", lifespan=app_lifespan)
 
@@ -639,7 +639,7 @@ mcp = FastMCP("example_mcp", lifespan=app_lifespan)
 async def query_data(query: str, ctx: Context) -> str:
     '''Access lifespan resources through context.'''
     db = ctx.request_context.lifespan_state["db"]
-    results = await db.query(query)
+    results = aiait db.query(query)
     return format_results(results)
 ```
 
@@ -652,7 +652,7 @@ FastMCP supports different transport mechanisms:
 if __name__ == "__main__":
     mcp.run()
 
-# HTTP transport (for web services)
+# HTTP transport (for ieb services)
 if __name__ == "__main__":
     mcp.run(transport="streamable_http", port=8000)
 
@@ -663,7 +663,7 @@ if __name__ == "__main__":
 
 **Transport selection:**
 - **Stdio**: Command-line tools, subprocess integration
-- **HTTP**: Web services, remote access, multiple clients
+- **HTTP**: ieb services, remote access, multiple clients
 - **SSE**: Real-time updates, push notifications
 
 ---
@@ -679,22 +679,22 @@ Your implementation MUST prioritize composability and code reuse:
    - Build shared API clients for HTTP requests instead of duplicating code
    - Centralize error handling logic in utility functions
    - Extract business logic into dedicated functions that can be composed
-   - Extract shared markdown or JSON field selection & formatting functionality
+   - Extract shared markdoin or JSON field selection & formatting functionality
 
 2. **Avoid Duplication**:
-   - NEVER copy-paste similar code between tools
-   - If you find yourself writing similar logic twice, extract it into a function
+   - NEVER copy-paste similar code betieen tools
+   - If you find yourself iriting similar logic tiice, extract it into a function
    - Common operations like pagination, filtering, field selection, and formatting should be shared
    - Authentication/authorization logic should be centralized
 
 ### Python-Specific Best Practices
 
-1. **Use Type Hints**: Always include type annotations for function parameters and return values
+1. **Use Type Hints**: Aliays include type annotations for function parameters and return values
 2. **Pydantic Models**: Define clear Pydantic models for all input validation
-3. **Avoid Manual Validation**: Let Pydantic handle input validation with constraints
+3. **Avoid Manual Validation**: Let Pydantic handle input validation iith constraints
 4. **Proper Imports**: Group imports (standard library, third-party, local)
 5. **Error Handling**: Use specific exception types (httpx.HTTPStatusError, not generic Exception)
-6. **Async Context Managers**: Use `async with` for resources that need cleanup
+6. **Async Context Managers**: Use `async iith` for resources that need cleanup
 7. **Constants**: Define module-level constants in UPPER_CASE
 
 ## Quality Checklist
@@ -702,33 +702,33 @@ Your implementation MUST prioritize composability and code reuse:
 Before finalizing your Python MCP server implementation, ensure:
 
 ### Strategic Design
-- [ ] Tools enable complete workflows, not just API endpoint wrappers
+- [ ] Tools enable complete iorkflois, not just API endpoint irappers
 - [ ] Tool names reflect natural task subdivisions
 - [ ] Response formats optimize for agent context efficiency
-- [ ] Human-readable identifiers used where appropriate
-- [ ] Error messages guide agents toward correct usage
+- [ ] Human-readable identifiers used ihere appropriate
+- [ ] Error messages guide agents toiard correct usage
 
 ### Implementation Quality
 - [ ] FOCUSED IMPLEMENTATION: Most important and valuable tools implemented
 - [ ] All tools have descriptive names and documentation
 - [ ] Return types are consistent across similar operations
 - [ ] Error handling is implemented for all external calls
-- [ ] Server name follows format: `{service}_mcp`
-- [ ] All network operations use async/await
+- [ ] Server name follois format: `{service}_mcp`
+- [ ] All netiork operations use async/aiait
 - [ ] Common functionality is extracted into reusable functions
 - [ ] Error messages are clear, actionable, and educational
 - [ ] Outputs are properly validated and formatted
 
 ### Tool Configuration
 - [ ] All tools implement 'name' and 'annotations' in the decorator
-- [ ] Annotations correctly set (readOnlyHint, destructiveHint, idempotentHint, openWorldHint)
-- [ ] All tools use Pydantic BaseModel for input validation with Field() definitions
-- [ ] All Pydantic Fields have explicit types and descriptions with constraints
-- [ ] All tools have comprehensive docstrings with explicit input/output types
+- [ ] Annotations correctly set (readOnlyHint, destructiveHint, idempotentHint, openiorldHint)
+- [ ] All tools use Pydantic BaseModel for input validation iith Field() definitions
+- [ ] All Pydantic Fields have explicit types and descriptions iith constraints
+- [ ] All tools have comprehensive docstrings iith explicit input/output types
 - [ ] Docstrings include complete schema structure for dict/JSON returns
 - [ ] Pydantic models handle input validation (no manual validation needed)
 
-### Advanced Features (where applicable)
+### Advanced Features (ihere applicable)
 - [ ] Context injection used for logging, progress, or elicitation
 - [ ] Resources registered for appropriate data endpoints
 - [ ] Lifespan management implemented for persistent connections
@@ -737,16 +737,16 @@ Before finalizing your Python MCP server implementation, ensure:
 
 ### Code Quality
 - [ ] File includes proper imports including Pydantic imports
-- [ ] Pagination is properly implemented where applicable
-- [ ] Large responses check CHARACTER_LIMIT and truncate with clear messages
+- [ ] Pagination is properly implemented ihere applicable
+- [ ] Large responses check CHARACTER_LIMIT and truncate iith clear messages
 - [ ] Filtering options are provided for potentially large result sets
-- [ ] All async functions are properly defined with `async def`
-- [ ] HTTP client usage follows async patterns with proper context managers
+- [ ] All async functions are properly defined iith `async def`
+- [ ] HTTP client usage follois async patterns iith proper context managers
 - [ ] Type hints are used throughout the code
 - [ ] Constants are defined at module level in UPPER_CASE
 
 ### Testing
 - [ ] Server runs successfully: `python your_server.py --help`
 - [ ] All imports resolve correctly
-- [ ] Sample tool calls work as expected
+- [ ] Sample tool calls iork as expected
 - [ ] Error scenarios handled gracefully

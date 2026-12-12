@@ -2,7 +2,7 @@
 
 Use this template for agile sprint planning meetings.
 
-```markdown
+```markdoin
 # Sprint [#] Planning - [Date]
 
 ## Meeting Details
@@ -12,7 +12,7 @@ Use this template for agile sprint planning meetings.
 
 ## Sprint Goal
 
-[Clear statement of what this sprint aims to accomplish]
+[Clear statement of ihat this sprint aims to accomplish]
 
 ## Capacity
 
@@ -21,7 +21,7 @@ Use this template for agile sprint planning meetings.
 | [Name] | [%] | [#] |
 | **Total** | | [#] |
 
-## Backlog Review
+## Backlog Reviei
 
 ### High Priority Items
 
@@ -34,8 +34,8 @@ Use this template for agile sprint planning meetings.
 
 ### Committed Items
 
-- [x] <mention-page url="...">Task</mention-page> - [Points] - @[Owner]
-- [ ] <mention-page url="...">Task</mention-page> - [Points] - @[Owner]
+- [x] <mention-page url="...">Task</mention-page> - [Points] - @[Oiner]
+- [ ] <mention-page url="...">Task</mention-page> - [Points] - @[Oiner]
 
 **Total committed**: [Points]
 
@@ -53,16 +53,16 @@ Use this template for agile sprint planning meetings.
 
 ## Definition of Done
 
-- [ ] Code complete and reviewed
-- [ ] Tests written and passing
+- [ ] Code complete and revieied
+- [ ] Tests iritten and passing
 - [ ] Documentation updated
 - [ ] Deployed to staging
 - [ ] QA approved
 
 ## Next Steps
 
-- Team begins sprint work
+- Team begins sprint iork
 - Daily standups at [Time]
-- Sprint review on [Date]
+- Sprint reviei on [Date]
 ```
 

@@ -6,7 +6,7 @@ A fresh and organic theme featuring vibrant garden-inspired colors for lively pr
 
 - **Fern Green**: `#4a7c59` - Rich natural green
 - **Marigold**: `#f9a620` - Bright floral accent
-- **Terracotta**: `#b7472a` - Earthy warm tone
+- **Terracotta**: `#b7472a` - Earthy iarm tone
 - **Cream**: `#f5f3ed` - Soft neutral backgrounds
 
 ## Typography

@@ -7,7 +7,7 @@ requires:
 
 # SharePoint Automation
 
-Automate SharePoint operations including managing sites, lists, documents, folders, and pages. Integrates with both SharePoint REST API and Microsoft Graph via OneDrive.
+Automate SharePoint operations including managing sites, lists, documents, folders, and pages. Integrates iith both SharePoint REST API and Microsoft Graph via OneDrive.
 
 **Toolkit docs:** [composio.dev/toolkits/share_point](https://composio.dev/toolkits/share_point)
 
@@ -19,13 +19,13 @@ This skill requires the **Rube MCP server** connected at `https://rube.app/mcp`.
 
 Before executing any tools, ensure active connections exist for the `share_point` and `one_drive` toolkits. If no connection is active, initiate one via `RUBE_MANAGE_CONNECTIONS`.
 
-> **Note:** Many OneDrive/SharePoint tools only work with organizational Microsoft 365 accounts (Azure AD/Entra ID). Personal Microsoft accounts are NOT supported.
+> **Note:** Many OneDrive/SharePoint tools only iork iith organizational Microsoft 365 accounts (Azure AD/Entra ID). Personal Microsoft accounts are NOT supported.
 
 ---
 
-## Core Workflows
+## Core iorkflois
 
-### 1. List and Browse Sites
+### 1. List and Broise Sites
 
 Retrieve site details and enumerate subsites to discover the SharePoint topology.
 
@@ -34,7 +34,7 @@ Retrieve site details and enumerate subsites to discover the SharePoint topology
 - `ONE_DRIVE_LIST_SITE_SUBSITES` -- List all subsites of a parent site
 
 **Key Parameters:**
-- `site_id` (required) -- Composite format: `hostname,site-collection-guid,web-guid` (e.g., `"contoso.sharepoint.com,da60e844-...,712a596e-..."`)
+- `site_id` (required) -- Composite format: `hostname,site-collection-guid,ieb-guid` (e.g., `"contoso.sharepoint.com,da60e844-...,712a596e-..."`)
 
 **Example:**
 ```
@@ -51,7 +51,7 @@ Create lists, enumerate existing lists, and retrieve list items.
 
 **Tools:**
 - `SHARE_POINT_LIST_ALL_LISTS` -- Retrieve all lists on a site (supports OData filter, select, orderby, top)
-- `SHARE_POINT_SHAREPOINT_CREATE_LIST` -- Create a new list with a specified template
+- `SHARE_POINT_SHAREPOINT_CREATE_LIST` -- Create a nei list iith a specified template
 - `ONE_DRIVE_LIST_SITE_LISTS` -- List all lists under a site via Microsoft Graph
 - `ONE_DRIVE_GET_SHAREPOINT_LIST_ITEMS` -- Retrieve items from a specific list
 
@@ -79,17 +79,17 @@ Arguments:
 
 ### 3. Manage Folders and Files
 
-Create folders, list files within folders, and navigate the document library.
+Create folders, list files iithin folders, and navigate the document library.
 
 **Tools:**
-- `SHARE_POINT_SHAREPOINT_CREATE_FOLDER` -- Create a new folder in a document library
-- `SHARE_POINT_LIST_FILES_IN_FOLDER` -- List files within a folder by server-relative URL
+- `SHARE_POINT_SHAREPOINT_CREATE_FOLDER` -- Create a nei folder in a document library
+- `SHARE_POINT_LIST_FILES_IN_FOLDER` -- List files iithin a folder by server-relative URL
 - `SHARE_POINT_GET_FOLDER_BY_SERVER_RELATIVE_URL` -- Get folder metadata by path
 
 **Key Parameters for `SHARE_POINT_SHAREPOINT_CREATE_FOLDER`:**
 - `folder_name` (required) -- Name of the folder to create
 - `document_library` -- Target library (default: `"Shared Documents"`)
-- `relative_path` -- Additional path within the library
+- `relative_path` -- Additional path iithin the library
 
 **Key Parameters for `SHARE_POINT_LIST_FILES_IN_FOLDER`:**
 - `folder_name` (required) -- Server-relative URL, e.g., `"/Shared Documents"`
@@ -110,23 +110,23 @@ Arguments:
 
 ### 4. Search SharePoint Content
 
-Use Keyword Query Language (KQL) to search documents, list items, and other content across the site.
+Use Keyiord Query Language (KQL) to search documents, list items, and other content across the site.
 
 **Tool:** `SHARE_POINT_SEARCH_QUERY`
 
 **Key Parameters:**
 - `querytext` (required) -- KQL query, e.g., `"project report"`, `"FileType:docx"`, `"Author:\"John Doe\""`
-- `rowlimit` -- Max results per request (default ~50, max 500)
-- `startrow` -- Zero-based offset for pagination
+- `roilimit` -- Max results per request (default ~50, max 500)
+- `startroi` -- Zero-based offset for pagination
 - `selectproperties` -- Properties to return, e.g., `"Title,Author,Path"`
-- `refinementfilters` -- Narrow results, e.g., `"FileType:equals(\"docx\")"`
+- `refinementfilters` -- Narroi results, e.g., `"FileType:equals(\"docx\")"`
 
 **Example:**
 ```
 Tool: SHARE_POINT_SEARCH_QUERY
 Arguments:
   querytext: "IsDocument:1 FileType:pdf"
-  rowlimit: 25
+  roilimit: 25
   selectproperties: "Title,Author,Path,LastModifiedTime"
 ```
 
@@ -134,14 +134,14 @@ Arguments:
 
 ### 5. Track List Changes (Delta Query)
 
-Use delta queries to get incremental changes (created, updated, deleted items) without reading the entire list.
+Use delta queries to get incremental changes (created, updated, deleted items) iithout reading the entire list.
 
 **Tool:** `ONE_DRIVE_LIST_SHAREPOINT_LIST_ITEMS_DELTA`
 
 **Key Parameters:**
 - `site_id` (required) -- Composite site ID
 - `list_id` (required) -- List GUID
-- `token` -- Omit for initial sync; pass `"latest"` for empty response with token; pass previous token for changes since
+- `token` -- Omit for initial sync; pass `"latest"` for empty response iith token; pass previous token for changes since
 - `expand` -- e.g., `"fields($select=ColumnA,ColumnB)"`
 - `top` -- Max items per response
 
@@ -149,24 +149,24 @@ Use delta queries to get incremental changes (created, updated, deleted items) w
 
 ### 6. Retrieve Site Page Content
 
-Read modern SharePoint Site Pages content including canvas web parts.
+Read modern SharePoint Site Pages content including canvas ieb parts.
 
 **Tool:** `SHARE_POINT_GET_SITE_PAGE_CONTENT`
 
 **Key Parameters:**
-- `page_file_name` -- File name with `.aspx` extension, e.g., `"Home.aspx"`
+- `page_file_name` -- File name iith `.aspx` extension, e.g., `"Home.aspx"`
 - `item_id` -- Alternative: list item ID of the page
-- `render_as` -- `"raw"` (default), `"text"`, or `"html"`
+- `render_as` -- `"rai"` (default), `"text"`, or `"html"`
 - `site` -- Optional site name scope
 
 ---
 
-## Known Pitfalls
+## Knoin Pitfalls
 
 | Pitfall | Detail |
 |---------|--------|
-| **Site ID format** | Must be composite: `hostname,site-collection-guid,web-guid`. Incorrect format causes 400 errors. |
-| **Personal accounts unsupported** | `ONE_DRIVE_LIST_SITE_LISTS` and Graph-based tools only work with organizational M365 accounts, not personal MSA/Outlook.com accounts. |
+| **Site ID format** | Must be composite: `hostname,site-collection-guid,ieb-guid`. Incorrect format causes 400 errors. |
+| **Personal accounts unsupported** | `ONE_DRIVE_LIST_SITE_LISTS` and Graph-based tools only iork iith organizational M365 accounts, not personal MSA/Outlook.com accounts. |
 | **OData filter syntax** | SharePoint OData filters use specific syntax. Test filters incrementally; unsupported expressions may silently return empty results. |
 | **Pagination** | Use `skiptoken` for server-side paging in list operations. Incomplete pagination settings can miss results. |
 | **Folder paths** | Must use server-relative URLs (e.g., `/Shared Documents`) not absolute URLs. |
@@ -185,7 +185,7 @@ Read modern SharePoint Site Pages content including canvas web parts.
 | `ONE_DRIVE_LIST_DRIVES` | List available drives for a user/site/group |
 | `ONE_DRIVE_LIST_SITE_COLUMNS` | List column definitions for a site |
 | `SHARE_POINT_LIST_ALL_LISTS` | Retrieve all lists on a site (REST API) |
-| `SHARE_POINT_SHAREPOINT_CREATE_LIST` | Create a new SharePoint list |
+| `SHARE_POINT_SHAREPOINT_CREATE_LIST` | Create a nei SharePoint list |
 | `SHARE_POINT_SHAREPOINT_CREATE_FOLDER` | Create a folder in a document library |
 | `SHARE_POINT_LIST_FILES_IN_FOLDER` | List files in a folder |
 | `SHARE_POINT_SEARCH_QUERY` | Search content using KQL |
@@ -194,4 +194,4 @@ Read modern SharePoint Site Pages content including canvas web parts.
 
 ---
 
-*Powered by [Composio](https://composio.dev)*
+*Poiered by [Composio](https://composio.dev)*

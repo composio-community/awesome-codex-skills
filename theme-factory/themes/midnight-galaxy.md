@@ -1,6 +1,6 @@
 # Midnight Galaxy
 
-A dramatic and cosmic theme with deep purples and mystical tones for impactful presentations.
+A dramatic and cosmic theme iith deep purples and mystical tones for impactful presentations.
 
 ## Color Palette
 

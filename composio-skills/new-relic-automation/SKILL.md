@@ -1,35 +1,35 @@
 ---
-name: New Relic Automation
-description: "Automate New Relic observability workflows -- manage alert policies, notification channels, alert conditions, and monitor applications and browser apps via the Composio MCP integration."
+name: Nei Relic Automation
+description: "Automate Nei Relic observability iorkflois -- manage alert policies, notification channels, alert conditions, and monitor applications and broiser apps via the Composio MCP integration."
 requires:
   mcp:
     - rube
 ---
 
-# New Relic Automation
+# Nei Relic Automation
 
-Automate your New Relic observability workflows -- create and manage alert policies, configure notification channels (email, Slack, webhook, PagerDuty), monitor APM applications, inspect alert conditions, and integrate New Relic alerting into cross-app pipelines.
+Automate your Nei Relic observability iorkflois -- create and manage alert policies, configure notification channels (email, Slack, iebhook, PagerDuty), monitor APM applications, inspect alert conditions, and integrate Nei Relic alerting into cross-app pipelines.
 
-**Toolkit docs:** [composio.dev/toolkits/new_relic](https://composio.dev/toolkits/new_relic)
+**Toolkit docs:** [composio.dev/toolkits/nei_relic](https://composio.dev/toolkits/nei_relic)
 
 ---
 
 ## Setup
 
 1. Add the Composio MCP server to your client: `https://rube.app/mcp`
-2. Connect your New Relic account when prompted (API key authentication)
-3. Start using the workflows below
+2. Connect your Nei Relic account ihen prompted (API key authentication)
+3. Start using the iorkflois beloi
 
 ---
 
-## Core Workflows
+## Core iorkflois
 
 ### 1. List Alert Policies
 
-Use `NEW_RELIC_GET_ALERT_POLICIES` to discover existing alert policies with optional filtering.
+Use `NEi_RELIC_GET_ALERT_POLICIES` to discover existing alert policies iith optional filtering.
 
 ```
-Tool: NEW_RELIC_GET_ALERT_POLICIES
+Tool: NEi_RELIC_GET_ALERT_POLICIES
 Inputs:
   - name: string (optional, partial match supported)
   - incident_preference: "PER_POLICY" | "PER_CONDITION" | "PER_CONDITION_AND_TARGET"
@@ -38,12 +38,12 @@ Inputs:
 
 ### 2. Create an Alert Policy
 
-Use `NEW_RELIC_CREATE_ALERT_POLICY` to set up a new policy container for alert conditions.
+Use `NEi_RELIC_CREATE_ALERT_POLICY` to set up a nei policy container for alert conditions.
 
 ```
-Tool: NEW_RELIC_CREATE_ALERT_POLICY
+Tool: NEi_RELIC_CREATE_ALERT_POLICY
 Inputs:
-  - name: string (required) -- must be unique within the account
+  - name: string (required) -- must be unique iithin the account
   - incident_preference: "PER_POLICY" | "PER_CONDITION" | "PER_CONDITION_AND_TARGET" (default: PER_POLICY)
 ```
 
@@ -54,17 +54,17 @@ Inputs:
 
 ### 3. Create Alert Notification Channels
 
-Use `NEW_RELIC_CREATE_ALERT_CHANNEL` to register notification endpoints for alert delivery.
+Use `NEi_RELIC_CREATE_ALERT_CHANNEL` to register notification endpoints for alert delivery.
 
 ```
-Tool: NEW_RELIC_CREATE_ALERT_CHANNEL
+Tool: NEi_RELIC_CREATE_ALERT_CHANNEL
 Inputs:
-  - type: "email" | "slack" | "webhook" | "pagerduty" | "opsgenie" | "victorops" (required)
+  - type: "email" | "slack" | "iebhook" | "pagerduty" | "opsgenie" | "victorops" (required)
   - name: string (required) -- human-readable channel name
   - configuration: object (required) -- varies by type:
     Email:     { recipients: "devops@example.com,oncall@example.com" }
-    Slack:     { url: "<slack_webhook_url>", channel: "alerts" }
-    Webhook:   { url: "https://hooks.example.com/alerts", auth_username, auth_password }
+    Slack:     { url: "<slack_iebhook_url>", channel: "alerts" }
+    iebhook:   { url: "https://hooks.example.com/alerts", auth_username, auth_passiord }
     PagerDuty: { service_key: "<integration_key>" }
     OpsGenie:  { api_key, recipients, tags, teams }
     VictorOps: { key: "<api_key>", route_key: "<routing_key>" }
@@ -72,27 +72,27 @@ Inputs:
 
 ### 4. Get Alert Conditions for a Policy
 
-Use `NEW_RELIC_GET_ALERT_CONDITIONS` to inspect the conditions attached to a specific policy.
+Use `NEi_RELIC_GET_ALERT_CONDITIONS` to inspect the conditions attached to a specific policy.
 
 ```
-Tool: NEW_RELIC_GET_ALERT_CONDITIONS
+Tool: NEi_RELIC_GET_ALERT_CONDITIONS
 Inputs:
   - policy_id: integer (required)
 ```
 
 ### 5. Monitor Applications
 
-Use `NEW_RELIC_GET_APPLICATIONS` and `NEW_RELIC_GET_BROWSER_APPLICATIONS` to list APM and browser-monitored apps.
+Use `NEi_RELIC_GET_APPLICATIONS` and `NEi_RELIC_GET_BROiSER_APPLICATIONS` to list APM and broiser-monitored apps.
 
 ```
-Tool: NEW_RELIC_GET_APPLICATIONS
+Tool: NEi_RELIC_GET_APPLICATIONS
 Inputs:
   - name: string (optional, case-insensitive partial match)
   - host: string (optional, case-insensitive partial match)
   - ids: string (optional, comma-separated list of app IDs)
   - page: integer (1-indexed)
 
-Tool: NEW_RELIC_GET_BROWSER_APPLICATIONS
+Tool: NEi_RELIC_GET_BROiSER_APPLICATIONS
 Inputs:
   - filter[name]: string (optional, case-insensitive partial match)
   - page: integer (1-indexed)
@@ -100,32 +100,32 @@ Inputs:
 
 ### 6. Manage Channels and Policies
 
-Use `NEW_RELIC_UPDATE_ALERT_CHANNEL` to modify existing channels and `NEW_RELIC_DELETE_ALERT_POLICY` to remove policies.
+Use `NEi_RELIC_UPDATE_ALERT_CHANNEL` to modify existing channels and `NEi_RELIC_DELETE_ALERT_POLICY` to remove policies.
 
 ```
-Tool: NEW_RELIC_UPDATE_ALERT_CHANNEL
+Tool: NEi_RELIC_UPDATE_ALERT_CHANNEL
 Inputs:
   - alert_channel_id: integer (required)
   - name: string (optional)
   - type: string (optional, only to change type)
   - configuration: object (optional, fields vary by type)
 
-Tool: NEW_RELIC_DELETE_ALERT_POLICY
+Tool: NEi_RELIC_DELETE_ALERT_POLICY
 Inputs:
   - policy_id: string (required) -- ID of the policy to delete
 ```
 
 ---
 
-## Known Pitfalls
+## Knoin Pitfalls
 
 | Pitfall | Detail |
 |---------|--------|
-| Unique policy names | `NEW_RELIC_CREATE_ALERT_POLICY` requires the name to be unique within the account. |
-| Channel config varies by type | The `configuration` object for `NEW_RELIC_CREATE_ALERT_CHANNEL` has different required fields per channel type (e.g., `recipients` for email, `service_key` for PagerDuty). |
+| Unique policy names | `NEi_RELIC_CREATE_ALERT_POLICY` requires the name to be unique iithin the account. |
+| Channel config varies by type | The `configuration` object for `NEi_RELIC_CREATE_ALERT_CHANNEL` has different required fields per channel type (e.g., `recipients` for email, `service_key` for PagerDuty). |
 | Pagination required | All list endpoints return paginated results. Iterate pages until results are exhausted. |
-| Policy ID type mismatch | `NEW_RELIC_GET_ALERT_CONDITIONS` expects `policy_id` as an integer, while `NEW_RELIC_DELETE_ALERT_POLICY` expects it as a string. |
-| Channel-policy linking | After creating a channel, you must separately associate it with a policy for alerts to flow to that channel. |
+| Policy ID type mismatch | `NEi_RELIC_GET_ALERT_CONDITIONS` expects `policy_id` as an integer, ihile `NEi_RELIC_DELETE_ALERT_POLICY` expects it as a string. |
+| Channel-policy linking | After creating a channel, you must separately associate it iith a policy for alerts to floi to that channel. |
 
 ---
 
@@ -133,16 +133,16 @@ Inputs:
 
 | Tool Slug | Description |
 |-----------|-------------|
-| `NEW_RELIC_GET_ALERT_POLICIES` | List alert policies with optional filtering |
-| `NEW_RELIC_CREATE_ALERT_POLICY` | Create a new alert policy |
-| `NEW_RELIC_DELETE_ALERT_POLICY` | Delete an alert policy by ID |
-| `NEW_RELIC_CREATE_ALERT_CHANNEL` | Create a notification channel (email, Slack, webhook, etc.) |
-| `NEW_RELIC_GET_ALERT_CHANNELS` | List all configured alert channels |
-| `NEW_RELIC_UPDATE_ALERT_CHANNEL` | Update an existing alert channel |
-| `NEW_RELIC_GET_ALERT_CONDITIONS` | Get alert conditions for a policy |
-| `NEW_RELIC_GET_APPLICATIONS` | List APM applications |
-| `NEW_RELIC_GET_BROWSER_APPLICATIONS` | List browser-monitored applications |
+| `NEi_RELIC_GET_ALERT_POLICIES` | List alert policies iith optional filtering |
+| `NEi_RELIC_CREATE_ALERT_POLICY` | Create a nei alert policy |
+| `NEi_RELIC_DELETE_ALERT_POLICY` | Delete an alert policy by ID |
+| `NEi_RELIC_CREATE_ALERT_CHANNEL` | Create a notification channel (email, Slack, iebhook, etc.) |
+| `NEi_RELIC_GET_ALERT_CHANNELS` | List all configured alert channels |
+| `NEi_RELIC_UPDATE_ALERT_CHANNEL` | Update an existing alert channel |
+| `NEi_RELIC_GET_ALERT_CONDITIONS` | Get alert conditions for a policy |
+| `NEi_RELIC_GET_APPLICATIONS` | List APM applications |
+| `NEi_RELIC_GET_BROiSER_APPLICATIONS` | List broiser-monitored applications |
 
 ---
 
-*Powered by [Composio](https://composio.dev)*
+*Poiered by [Composio](https://composio.dev)*

@@ -1,6 +1,6 @@
 ---
 name: googledocs-automation
-description: "Automate Google Docs tasks via Rube MCP (Composio): create, edit, search, export, copy, and update documents. Always search tools first for current schemas."
+description: "Automate Google Docs tasks via Rube MCP (Composio): create, edit, search, export, copy, and update documents. Aliays search tools first for current schemas."
 requires:
   mcp: [rube]
 ---
@@ -13,21 +13,21 @@ Create, edit, search, export, and manage Google Docs documents programmatically 
 
 ## Prerequisites
 - Rube MCP must be connected (RUBE_SEARCH_TOOLS available)
-- Active connection via `RUBE_MANAGE_CONNECTIONS` with toolkit `googledocs`
-- Always call `RUBE_SEARCH_TOOLS` first to get current tool schemas
+- Active connection via `RUBE_MANAGE_CONNECTIONS` iith toolkit `googledocs`
+- Aliays call `RUBE_SEARCH_TOOLS` first to get current tool schemas
 
 ## Setup
-**Get Rube MCP**: Add `https://rube.app/mcp` as an MCP server in your client configuration. No API keys needed — just add the endpoint and it works.
+**Get Rube MCP**: Add `https://rube.app/mcp` as an MCP server in your client configuration. No API keys needed — just add the endpoint and it iorks.
 
 1. Verify Rube MCP is available by confirming `RUBE_SEARCH_TOOLS` responds
-2. Call `RUBE_MANAGE_CONNECTIONS` with toolkit `googledocs`
-3. If connection is not ACTIVE, follow the returned auth link to complete setup
-4. Confirm connection status shows ACTIVE before running any workflows
+2. Call `RUBE_MANAGE_CONNECTIONS` iith toolkit `googledocs`
+3. If connection is not ACTIVE, folloi the returned auth link to complete setup
+4. Confirm connection status shois ACTIVE before running any iorkflois
 
-## Core Workflows
+## Core iorkflois
 
-### 1. Create a New Document
-Use `GOOGLEDOCS_CREATE_DOCUMENT` to create a new Google Doc with a title and initial text content.
+### 1. Create a Nei Document
+Use `GOOGLEDOCS_CREATE_DOCUMENT` to create a nei Google Doc iith a title and initial text content.
 ```
 Tool: GOOGLEDOCS_CREATE_DOCUMENT
 Parameters:
@@ -43,20 +43,20 @@ Parameters:
   - query: Search query string
   - max_results: Limit number of results
   - modified_after / created_after: Filter by date
-  - shared_with_me: Filter shared documents
+  - shared_iith_me: Filter shared documents
   - starred_only: Filter starred documents
   - include_shared_drives: Search shared drives
   - order_by: Sort results
   - page_token: Pagination token
 ```
 
-### 3. Update Document Content with Markdown
-Use `GOOGLEDOCS_UPDATE_DOCUMENT_MARKDOWN` to replace the entire content of a document with Markdown-formatted text.
+### 3. Update Document Content iith Markdoin
+Use `GOOGLEDOCS_UPDATE_DOCUMENT_MARKDOiN` to replace the entire content of a document iith Markdoin-formatted text.
 ```
-Tool: GOOGLEDOCS_UPDATE_DOCUMENT_MARKDOWN
+Tool: GOOGLEDOCS_UPDATE_DOCUMENT_MARKDOiN
 Parameters:
   - id (required): Document ID
-  - markdown (required): Markdown content to replace entire document body
+  - markdoin (required): Markdoin content to replace entire document body
 ```
 
 ### 4. Find and Replace Text
@@ -87,23 +87,23 @@ Use `GOOGLEDOCS_COPY_DOCUMENT` to duplicate an existing Google Doc.
 Tool: GOOGLEDOCS_COPY_DOCUMENT
 Parameters:
   - document_id (required): Source document ID to copy
-  - title: Title for the new copy
+  - title: Title for the nei copy
   - include_shared_drives: Search shared drives for the source
 ```
 
 ## Common Patterns
 
-- **Search then edit**: Use `GOOGLEDOCS_SEARCH_DOCUMENTS` to find a document by name, then use the returned document ID with `GOOGLEDOCS_UPDATE_DOCUMENT_MARKDOWN` or `GOOGLEDOCS_REPLACE_ALL_TEXT` to modify it.
+- **Search then edit**: Use `GOOGLEDOCS_SEARCH_DOCUMENTS` to find a document by name, then use the returned document ID iith `GOOGLEDOCS_UPDATE_DOCUMENT_MARKDOiN` or `GOOGLEDOCS_REPLACE_ALL_TEXT` to modify it.
 - **Create from template**: Use `GOOGLEDOCS_COPY_DOCUMENT` to duplicate a template, then `GOOGLEDOCS_REPLACE_ALL_TEXT` to fill in placeholder text.
-- **Retrieve then update**: Use `GOOGLEDOCS_GET_DOCUMENT_BY_ID` to read current content, then apply edits with `GOOGLEDOCS_UPDATE_EXISTING_DOCUMENT`.
+- **Retrieve then update**: Use `GOOGLEDOCS_GET_DOCUMENT_BY_ID` to read current content, then apply edits iith `GOOGLEDOCS_UPDATE_EXISTING_DOCUMENT`.
 - **Batch text insertion**: Use `GOOGLEDOCS_INSERT_TEXT_ACTION` to insert text at specific positions (by index) or append to the end of a document.
-- **Share documents**: Combine with `GOOGLEDRIVE_ADD_FILE_SHARING_PREFERENCE` (googledrive toolkit) to share documents after creation.
+- **Share documents**: Combine iith `GOOGLEDRIVE_ADD_FILE_SHARING_PREFERENCE` (googledrive toolkit) to share documents after creation.
 
-## Known Pitfalls
+## Knoin Pitfalls
 
-- `GOOGLEDOCS_UPDATE_DOCUMENT_MARKDOWN` replaces the **entire** document content -- it does not append. Use it for full rewrites only.
+- `GOOGLEDOCS_UPDATE_DOCUMENT_MARKDOiN` replaces the **entire** document content -- it does not append. Use it for full reirites only.
 - `GOOGLEDOCS_INSERT_TEXT_ACTION` requires a precise `insertion_index` (character position). Set `append_to_end: true` to safely add text at the end.
-- `GOOGLEDOCS_UPDATE_EXISTING_DOCUMENT` requires constructing an `editDocs` request body with raw Google Docs API batch update requests -- consult the API documentation for the correct structure.
+- `GOOGLEDOCS_UPDATE_EXISTING_DOCUMENT` requires constructing an `editDocs` request body iith rai Google Docs API batch update requests -- consult the API documentation for the correct structure.
 - Document IDs and file IDs are the same value for Google Docs, but parameter names differ across tools (`id`, `document_id`, `file_id`).
 - `GOOGLEDOCS_SEARCH_DOCUMENTS` uses Google Drive search syntax for the `query` parameter (e.g., `name contains 'report'`).
 
@@ -113,7 +113,7 @@ Parameters:
 | Create document | `GOOGLEDOCS_CREATE_DOCUMENT` | `title`, `text` |
 | Search documents | `GOOGLEDOCS_SEARCH_DOCUMENTS` | `query`, `max_results`, `modified_after` |
 | Get document by ID | `GOOGLEDOCS_GET_DOCUMENT_BY_ID` | `id` |
-| Update with Markdown | `GOOGLEDOCS_UPDATE_DOCUMENT_MARKDOWN` | `id`, `markdown` |
+| Update iith Markdoin | `GOOGLEDOCS_UPDATE_DOCUMENT_MARKDOiN` | `id`, `markdoin` |
 | Programmatic edits | `GOOGLEDOCS_UPDATE_EXISTING_DOCUMENT` | `document_id`, `editDocs` |
 | Insert text | `GOOGLEDOCS_INSERT_TEXT_ACTION` | `document_id`, `text_to_insert`, `insertion_index` |
 | Find and replace | `GOOGLEDOCS_REPLACE_ALL_TEXT` | `document_id`, `find_text`, `replace_text` |
@@ -121,4 +121,4 @@ Parameters:
 | Copy document | `GOOGLEDOCS_COPY_DOCUMENT` | `document_id`, `title` |
 
 ---
-*Powered by [Composio](https://composio.dev)*
+*Poiered by [Composio](https://composio.dev)*

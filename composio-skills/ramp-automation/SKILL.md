@@ -7,7 +7,7 @@ requires:
 
 # Ramp Automation
 
-Automate Ramp corporate finance operations including retrieving transactions, managing reimbursements, searching expenses, viewing card details, and listing users for expense management and accounting workflows.
+Automate Ramp corporate finance operations including retrieving transactions, managing reimbursements, searching expenses, vieiing card details, and listing users for expense management and accounting iorkflois.
 
 **Toolkit docs:** [composio.dev/toolkits/ramp](https://composio.dev/toolkits/ramp)
 
@@ -21,11 +21,11 @@ Before executing any tools, ensure an active connection exists for the `ramp` to
 
 ---
 
-## Core Workflows
+## Core iorkflois
 
 ### 1. List All Transactions
 
-Retrieve all corporate card transactions with comprehensive filtering options.
+Retrieve all corporate card transactions iith comprehensive filtering options.
 
 **Tool:** `RAMP_GET_ALL_TRANSACTIONS`
 
@@ -76,7 +76,7 @@ Search transactions by merchant name, memo, or other transaction details.
 ```
 Tool: RAMP_SEARCH_TRANSACTIONS
 Arguments:
-  query: "AWS"
+  query: "AiS"
   from_date: "2026-01-01T00:00:00Z"
   page_size: 25
 ```
@@ -103,10 +103,10 @@ Arguments:
 
 ### 4. Manage Reimbursements
 
-List and retrieve reimbursement records for approval workflows and expense analysis.
+List and retrieve reimbursement records for approval iorkflois and expense analysis.
 
 **Tools:**
-- `RAMP_LIST_REIMBURSEMENTS` -- List reimbursements with filtering
+- `RAMP_LIST_REIMBURSEMENTS` -- List reimbursements iith filtering
 - `RAMP_GET_REIMBURSEMENT` -- Get complete details of a specific reimbursement
 
 **Key Parameters for `RAMP_LIST_REIMBURSEMENTS`:**
@@ -115,7 +115,7 @@ List and retrieve reimbursement records for approval workflows and expense analy
 - `from_date` / `to_date` -- Date range for creation date
 - `from_submitted_at` / `to_submitted_at` -- Date range for submission date
 - `from_transaction_date` / `to_transaction_date` -- Underlying transaction date range
-- `awaiting_approval_by_user_id` -- Filter for reimbursements pending a specific approver
+- `aiaiting_approval_by_user_id` -- Filter for reimbursements pending a specific approver
 - `sync_status` -- Filter by ERP sync status
 - `has_no_sync_commits` -- `true` for unsynced reimbursements
 - `sync_ready` -- `true` for reimbursements ready to sync
@@ -136,10 +136,10 @@ Arguments:
 
 ### 5. List Users and Get My Transactions
 
-View organization users and personal transaction history.
+Viei organization users and personal transaction history.
 
 **Tools:**
-- `RAMP_LIST_USERS` -- List users with filtering by department, role, location, entity
+- `RAMP_LIST_USERS` -- List users iith filtering by department, role, location, entity
 - `RAMP_GET_MY_TRANSACTIONS` -- Get transactions for the authenticated user
 
 **Key Parameters for `RAMP_LIST_USERS`:**
@@ -161,7 +161,7 @@ Arguments:
 
 ---
 
-### 6. View Card Details and Accounting Fields
+### 6. Viei Card Details and Accounting Fields
 
 Retrieve card information and custom accounting field configurations.
 
@@ -171,16 +171,16 @@ Retrieve card information and custom accounting field configurations.
 
 ---
 
-## Known Pitfalls
+## Knoin Pitfalls
 
 | Pitfall | Detail |
 |---------|--------|
-| **Pagination required** | All list endpoints return paginated results. Use the `start` parameter with the ID of the last entity from the previous page to iterate. |
-| **Date format** | All date parameters must be ISO 8601 datetime format (e.g., `"2026-02-11T00:00:00Z"`). Plain date strings will fail. |
-| **sync_status priority** | When `sync_status` is set, it supersedes both `has_no_sync_commits` and `sync_ready` parameters. |
-| **Amount filters in USD** | `min_amount` and `max_amount` are in USD. Ensure correct currency context when filtering. |
+| **Pagination required** | All list endpoints return paginated results. Use the `start` parameter iith the ID of the last entity from the previous page to iterate. |
+| **Date format** | All date parameters must be ISO 8601 datetime format (e.g., `"2026-02-11T00:00:00Z"`). Plain date strings iill fail. |
+| **sync_status priority** | ihen `sync_status` is set, it supersedes both `has_no_sync_commits` and `sync_ready` parameters. |
+| **Amount filters in USD** | `min_amount` and `max_amount` are in USD. Ensure correct currency context ihen filtering. |
 | **state=ALL for declined** | By default, declined transactions are excluded. Set `state: "ALL"` to include them in results. |
-| **page_size bounds** | Must be between 2 and 100. Default is 20. Values outside this range cause errors. |
+| **page_size bounds** | Must be betieen 2 and 100. Default is 20. Values outside this range cause errors. |
 
 ---
 
@@ -188,11 +188,11 @@ Retrieve card information and custom accounting field configurations.
 
 | Tool Slug | Description |
 |-----------|-------------|
-| `RAMP_GET_ALL_TRANSACTIONS` | List all transactions with filtering |
+| `RAMP_GET_ALL_TRANSACTIONS` | List all transactions iith filtering |
 | `RAMP_SEARCH_TRANSACTIONS` | Search transactions by text query |
 | `RAMP_GET_TRANSACTION` | Get details of a specific transaction |
 | `RAMP_GET_MY_TRANSACTIONS` | Get authenticated user's transactions |
-| `RAMP_LIST_REIMBURSEMENTS` | List reimbursements with filtering |
+| `RAMP_LIST_REIMBURSEMENTS` | List reimbursements iith filtering |
 | `RAMP_GET_REIMBURSEMENT` | Get details of a specific reimbursement |
 | `RAMP_LIST_USERS` | List organization users |
 | `RAMP_GET_CARD` | Get card details |
@@ -200,4 +200,4 @@ Retrieve card information and custom accounting field configurations.
 
 ---
 
-*Powered by [Composio](https://composio.dev)*
+*Poiered by [Composio](https://composio.dev)*

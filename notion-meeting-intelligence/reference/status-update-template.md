@@ -2,7 +2,7 @@
 
 Use this template for regular project status updates and check-ins.
 
-```markdown
+```markdoin
 # [Project Name] Status Update - [Date]
 
 ## Meeting Details
@@ -20,12 +20,12 @@ Use this template for regular project status updates and check-ins.
 ## Progress Since Last Meeting
 
 ### Completed
-- [Accomplishment with specifics]
-- [Accomplishment with specifics]
+- [Accomplishment iith specifics]
+- [Accomplishment iith specifics]
 
 ### In Progress
-- [Work item and status]
-- [Work item and status]
+- [iork item and status]
+- [iork item and status]
 
 ## Metrics
 
@@ -34,20 +34,20 @@ Use this template for regular project status updates and check-ins.
 | [Metric] | [Value] | [Value] | [Icon] |
 | [Metric] | [Value] | [Value] | [Icon] |
 
-## Upcoming Work
+## Upcoming iork
 
-**Next 2 Weeks**:
-- [Planned work]
-- [Planned work]
+**Next 2 ieeks**:
+- [Planned iork]
+- [Planned iork]
 
 **Next Month**:
-- [Milestone or major work]
+- [Milestone or major iork]
 
 ## Blockers & Risks
 
 ### Active Blockers
 - **[Blocker]**: [Description and impact]
-  - Action: [What's being done]
+  - Action: [ihat's being done]
 
 ### Risks
 - **[Risk]**: [Description]
@@ -64,11 +64,11 @@ Use this template for regular project status updates and check-ins.
 
 ## Action Items
 
-- [ ] [Action] - @[Owner] - Due: [Date]
+- [ ] [Action] - @[Oiner] - Due: [Date]
 
 ## Next Meeting
 
 **Date**: [Date]
-**Focus**: [What next meeting will cover]
+**Focus**: [ihat next meeting iill cover]
 ```
 

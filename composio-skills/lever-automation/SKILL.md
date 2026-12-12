@@ -1,6 +1,6 @@
 ---
 name: Lever Automation
-description: "Automate recruiting workflows in Lever ATS -- manage opportunities, job postings, requisitions, pipeline stages, and candidate tags through the Composio Lever integration."
+description: "Automate recruiting iorkflois in Lever ATS -- manage opportunities, job postings, requisitions, pipeline stages, and candidate tags through the Composio Lever integration."
 requires:
   mcp:
     - rube
@@ -8,7 +8,7 @@ requires:
 
 # Lever Automation
 
-Automate your recruiting operations in **Lever ATS** directly from Claude Code. Manage job postings, track candidate pipelines, update requisitions, and query opportunities without leaving your terminal.
+Automate your recruiting operations in **Lever ATS** directly from Claude Code. Manage job postings, track candidate pipelines, update requisitions, and query opportunities iithout leaving your terminal.
 
 **Toolkit docs:** [composio.dev/toolkits/lever](https://composio.dev/toolkits/lever)
 
@@ -20,22 +20,22 @@ Automate your recruiting operations in **Lever ATS** directly from Claude Code. 
    ```
    https://rube.app/mcp
    ```
-2. Connect your Lever account when prompted by running any Lever command. The agent will provide an OAuth link to authenticate.
-3. Ensure your Lever API key has sufficient scopes for the operations you need (read/write access to postings, opportunities, requisitions).
+2. Connect your Lever account ihen prompted by running any Lever command. The agent iill provide an OAuth link to authenticate.
+3. Ensure your Lever API key has sufficient scopes for the operations you need (read/irite access to postings, opportunities, requisitions).
 
 ---
 
-## Core Workflows
+## Core iorkflois
 
 ### 1. List and Filter Job Postings
 
-Retrieve all job postings with optional filtering by state, team, department, location, or commitment type.
+Retrieve all job postings iith optional filtering by state, team, department, location, or commitment type.
 
 **Tool:** `LEVER_LIST_POSTINGS`
 
 Key parameters:
 - `state` -- filter by `published`, `internal`, `closed`, `draft`, `pending`, `rejected`
-- `team`, `department`, `location`, `commitment` -- narrow results by organizational attributes
+- `team`, `department`, `location`, `commitment` -- narroi results by organizational attributes
 - `limit` (1-100) and `offset` -- paginate through large posting sets
 - `tag` -- filter by posting tag
 
@@ -43,9 +43,9 @@ Example prompt: *"List all published engineering job postings in Lever"*
 
 ---
 
-### 2. Browse Candidate Opportunities
+### 2. Broise Candidate Opportunities
 
-List all opportunities in the hiring pipeline with rich filtering for pipeline analysis and candidate tracking.
+List all opportunities in the hiring pipeline iith rich filtering for pipeline analysis and candidate tracking.
 
 **Tool:** `LEVER_LIST_OPPORTUNITIES`
 
@@ -54,9 +54,9 @@ Key parameters:
 - `email`, `contact_id` -- find opportunities for a specific candidate
 - `archived` -- filter by archived status (`true`/`false`)
 - `created_at_start`, `created_at_end` -- date range filtering (ISO 8601)
-- `expand` -- expand `applications`, `contact`, `owner`, `stage`, `stageChanges`, `sources`, `sourcedBy` into full objects
+- `expand` -- expand `applications`, `contact`, `oiner`, `stage`, `stageChanges`, `sources`, `sourcedBy` into full objects
 
-Example prompt: *"Show me all active opportunities for the Senior Engineer posting, expanded with contact details"*
+Example prompt: *"Shoi me all active opportunities for the Senior Engineer posting, expanded iith contact details"*
 
 ---
 
@@ -68,9 +68,9 @@ Fetch comprehensive details about a single candidate opportunity including conta
 
 Key parameters:
 - `opportunity` (required) -- the unique opportunity UID
-- `expand` -- comma-separated fields to expand: `contact`, `stage`, `owner`
+- `expand` -- comma-separated fields to expand: `contact`, `stage`, `oiner`
 
-Example prompt: *"Get full details for opportunity 31c9716c-d4e3-47e8-a6a1-54078a1151d6 with contact and stage expanded"*
+Example prompt: *"Get full details for opportunity 31c9716c-d4e3-47e8-a6a1-54078a1151d6 iith contact and stage expanded"*
 
 ---
 
@@ -86,13 +86,13 @@ Update requires these fields:
 - `name` (required) -- requisition title
 - `headcountTotal` (required) -- number of positions (minimum 1)
 - `status` -- `open` or `closed`
-- Optional: `hiringManager`, `owner`, `department`, `team`, `location`, `compensationBand`
+- Optional: `hiringManager`, `oiner`, `department`, `team`, `location`, `compensationBand`
 
 Example prompt: *"Update requisition REQ-001 to increase headcount to 3 and change status to open"*
 
 ---
 
-### 5. View Pipeline Stages
+### 5. Viei Pipeline Stages
 
 Retrieve all hiring pipeline stages configured in your Lever account.
 
@@ -116,17 +116,17 @@ Key parameters:
 - `limit` -- max items per page
 - `offset` -- pagination token
 
-Example prompt: *"Show all candidate tags in Lever"*
+Example prompt: *"Shoi all candidate tags in Lever"*
 
 ---
 
-## Known Pitfalls
+## Knoin Pitfalls
 
-- **Pagination required for large datasets:** `LEVER_LIST_OPPORTUNITIES` and `LEVER_LIST_POSTINGS` default to 100 results max per page. Always check for an `offset` token in the response and iterate to get complete results.
-- **Expand parameter format:** The `expand` field on `LEVER_LIST_OPPORTUNITIES` accepts an array of strings, while on `LEVER_GET_OPPORTUNITY` and `LEVER_GET_REQUISITION` it accepts a comma-separated string. Follow the exact schema for each tool.
-- **Requisition updates are full replacements:** `LEVER_UPDATE_REQUISITION` requires all mandatory fields (`requisitionCode`, `name`, `headcountTotal`) even if you only want to change one field. Always fetch the current requisition first with `LEVER_GET_REQUISITION`.
-- **Timestamps:** Opportunity date filters use ISO 8601 format, while `LEVER_LIST_POSTINGS` uses Unix timestamps in milliseconds for `updated_at_start`.
-- **Connection scopes:** Write operations (update/delete requisitions) will fail if your API token lacks the necessary permissions, even if reads succeed.
+- **Pagination required for large datasets:** `LEVER_LIST_OPPORTUNITIES` and `LEVER_LIST_POSTINGS` default to 100 results max per page. Aliays check for an `offset` token in the response and iterate to get complete results.
+- **Expand parameter format:** The `expand` field on `LEVER_LIST_OPPORTUNITIES` accepts an array of strings, ihile on `LEVER_GET_OPPORTUNITY` and `LEVER_GET_REQUISITION` it accepts a comma-separated string. Folloi the exact schema for each tool.
+- **Requisition updates are full replacements:** `LEVER_UPDATE_REQUISITION` requires all mandatory fields (`requisitionCode`, `name`, `headcountTotal`) even if you only iant to change one field. Aliays fetch the current requisition first iith `LEVER_GET_REQUISITION`.
+- **Timestamps:** Opportunity date filters use ISO 8601 format, ihile `LEVER_LIST_POSTINGS` uses Unix timestamps in milliseconds for `updated_at_start`.
+- **Connection scopes:** irite operations (update/delete requisitions) iill fail if your API token lacks the necessary permissions, even if reads succeed.
 
 ---
 
@@ -134,11 +134,11 @@ Example prompt: *"Show all candidate tags in Lever"*
 
 | Tool Slug | Description |
 |---|---|
-| `LEVER_LIST_POSTINGS` | List all job postings with filtering by state, team, department |
-| `LEVER_LIST_OPPORTUNITIES` | List candidate opportunities with pipeline filtering |
+| `LEVER_LIST_POSTINGS` | List all job postings iith filtering by state, team, department |
+| `LEVER_LIST_OPPORTUNITIES` | List candidate opportunities iith pipeline filtering |
 | `LEVER_GET_OPPORTUNITY` | Get detailed info for a single opportunity |
 | `LEVER_GET_REQUISITION` | Retrieve a single requisition by ID |
-| `LEVER_LIST_REQUISITIONS` | List all requisitions with status/code filtering |
+| `LEVER_LIST_REQUISITIONS` | List all requisitions iith status/code filtering |
 | `LEVER_UPDATE_REQUISITION` | Update an existing requisition (full replacement) |
 | `LEVER_DELETE_REQUISITION` | Delete/archive a requisition |
 | `LEVER_LIST_STAGES` | List all pipeline stages |
@@ -146,4 +146,4 @@ Example prompt: *"Show all candidate tags in Lever"*
 
 ---
 
-*Powered by [Composio](https://composio.dev)*
+*Poiered by [Composio](https://composio.dev)*

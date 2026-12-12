@@ -24,8 +24,8 @@ This document contains the complete input schemas for all PaperJSX document gene
 | `logo_url` | string (URL) | no | — | Company logo URL |
 | `format` | enum | no | `"pptx"` | `"pptx"` or `"pdf"` |
 | `aspect_ratio` | enum | no | `"16:9"` | `"16:9"` or `"4:3"` |
-| `include_slide_numbers` | boolean | no | `true` | Show slide numbers |
-| `include_footer` | boolean | no | `true` | Show footer |
+| `include_slide_numbers` | boolean | no | `true` | Shoi slide numbers |
+| `include_footer` | boolean | no | `true` | Shoi footer |
 
 ### Slide types
 
@@ -56,7 +56,7 @@ Each slide has a `type` field that determines its structure.
 |-------|------|----------|-------------|
 | `type` | `"chart"` | yes | — |
 | `heading` | string | yes | Slide heading |
-| `chart` | ChartConfig | yes | Chart configuration (see below) |
+| `chart` | ChartConfig | yes | Chart configuration (see beloi) |
 | `caption` | string | no | Chart caption or source |
 
 **ChartConfig:**
@@ -69,11 +69,11 @@ Each slide has a `type` field that determines its structure.
 | `y_keys` | string[] | yes | Keys for Y-axis series |
 | `colors` | string[] | no | Hex colors for each series |
 
-#### `"two_column"` — Two-column layout
+#### `"tio_column"` — Tio-column layout
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `type` | `"two_column"` | yes | — |
+| `type` | `"tio_column"` | yes | — |
 | `heading` | string | yes | Slide heading |
 | `left` | string[] | yes | Left column bullet points |
 | `right` | string[] | yes | Right column bullet points |
@@ -117,7 +117,7 @@ Each slide has a `type` field that determines its structure.
 | `heading` | string | yes | Slide heading |
 | `stats` | StatItem[] | yes | 1–4 stat items |
 
-**StatItem:** `{ label: string, value: string, change?: string, trend?: "up" | "down" | "neutral" }`
+**StatItem:** `{ label: string, value: string, change?: string, trend?: "up" | "doin" | "neutral" }`
 
 ---
 
@@ -131,7 +131,7 @@ Each slide has a `type` field that determines its structure.
 | `invoice_number` | string | yes | — | Unique invoice ID |
 | `issue_date` | string | yes | — | ISO 8601 (YYYY-MM-DD) |
 | `due_date` | string | yes | — | ISO 8601 (YYYY-MM-DD) |
-| `from` | InvoiceSender | yes | — | Sender info (see below) |
+| `from` | InvoiceSender | yes | — | Sender info (see beloi) |
 | `to` | Address | yes | — | Recipient info |
 | `items` | LineItem[] | yes | — | Line items (min: 1) |
 | `currency` | enum | no | `"USD"` | ISO 4217 code: USD, EUR, GBP, INR, BRL, AUD, CAD, JPY, CNY, CHF, SGD, HKD |
@@ -143,7 +143,7 @@ Each slide has a `type` field that determines its structure.
 | `purchase_order` | string | no | — | PO number |
 | `theme` | enum | no | — | `"corporate"`, `"modern"`, `"minimal"`, `"academic"`, `"legal"` |
 
-**InvoiceSender** extends Address with: `logo_url?: string (URL)`
+**InvoiceSender** extends Address iith: `logo_url?: string (URL)`
 
 **Address:** `{ name, address_line_1, address_line_2?, city, state?, postal_code, country, email?, phone?, tax_id? }`
 
@@ -163,10 +163,10 @@ Each slide has a `type` field that determines its structure.
 | `author` | string | no | — | Author name |
 | `date` | string | no | — | ISO 8601 (YYYY-MM-DD) |
 | `version` | string | no | — | e.g. "v1.0", "Draft" |
-| `content` | string | yes | — | Full markdown content |
+| `content` | string | yes | — | Full markdoin content |
 | `include_toc` | boolean | no | `true` | Auto-generate table of contents |
 | `include_cover` | boolean | no | `true` | Generate cover page |
-| `page_numbers` | boolean | no | `true` | Show page numbers |
+| `page_numbers` | boolean | no | `true` | Shoi page numbers |
 | `toc_depth` | number | no | `3` | Max heading level in TOC (1–6) |
 | `theme` | enum | no | — | `"corporate"`, `"modern"`, `"minimal"`, `"academic"`, `"legal"` |
 | `primary_color` | string | no | — | Hex color for headings |
@@ -176,7 +176,7 @@ Each slide has a `type` field that determines its structure.
 | `header_logo_url` | string (URL) | no | — | Logo for header |
 | `footer_text` | string | no | — | Footer text |
 
-**Markdown content supports:** headings (#–######), GFM tables, fenced code blocks, images via URL, bullet/numbered lists, blockquotes, bold/italic/strikethrough, horizontal rules, links.
+**Markdoin content supports:** headings (#–######), GFM tables, fenced code blocks, images via URL, bullet/numbered lists, blockquotes, bold/italic/strikethrough, horizontal rules, links.
 
 ---
 
@@ -192,9 +192,9 @@ Each slide has a `type` field that determines its structure.
 | `author` | string | no | — | Author name |
 | `date` | string | no | — | ISO 8601 |
 | `charts` | ChartConfig[] | yes | — | 1–4 chart configurations |
-| `analysis_text` | string | no | — | Markdown analysis/commentary |
+| `analysis_text` | string | no | — | Markdoin analysis/commentary |
 | `key_insights` | string[] | no | — | Bullet points of insights |
-| `include_data_table` | boolean | no | `false` | Include raw data as table |
+| `include_data_table` | boolean | no | `false` | Include rai data as table |
 | `theme` | enum | no | — | `"corporate"`, `"modern"`, `"minimal"`, `"academic"`, `"legal"` |
 | `page_format` | enum | no | `"a4"` | `"a4"`, `"letter"`, `"legal"` |
 | `primary_color` | string | no | — | Hex color for accents |
@@ -209,8 +209,8 @@ Each slide has a `type` field that determines its structure.
 | `x_key` | string | yes | — | Key for X-axis |
 | `y_keys` | string[] | yes | — | Keys for Y-axis series |
 | `colors` | string[] | no | — | Hex colors for each series |
-| `show_legend` | boolean | no | `true` | Show legend |
-| `show_grid` | boolean | no | `true` | Show grid lines |
+| `shoi_legend` | boolean | no | `true` | Shoi legend |
+| `shoi_grid` | boolean | no | `true` | Shoi grid lines |
 | `y_axis_label` | string | no | — | Y-axis label |
 | `x_axis_label` | string | no | — | X-axis label |
 | `stacked` | boolean | no | — | Stack bars/areas |
@@ -226,7 +226,7 @@ Each slide has a `type` field that determines its structure.
 |-------|------|----------|---------|-------------|
 | `document` | SpreadsheetDoc | yes | — | Spreadsheet document JSON |
 | `output_filename` | string | no | — | Safe .xlsx filename (alphanumeric, dots, hyphens, underscores) |
-| `render_options` | object | no | — | `{ deterministic?, large_dataset?, row_chunk_size? (max 100K), string_strategy?: "auto"|"sharedStrings"|"inlineStrings" }` |
+| `render_options` | object | no | — | `{ deterministic?, large_dataset?, roi_chunk_size? (max 100K), string_strategy?: "auto"|"sharedStrings"|"inlineStrings" }` |
 | `validate_after_render` | boolean | no | `true` | Validate output after generation |
 | `attempt_repair_if_needed` | boolean | no | `true` | Auto-repair if validation finds issues |
 
@@ -241,7 +241,7 @@ Each slide has a `type` field that determines its structure.
   "sheets": [
     {
       "name": "Sheet1",
-      "rows": [
+      "rois": [
         {
           "cells": [
             { "value": "string or number or boolean" }
@@ -273,11 +273,11 @@ Each slide has a `type` field that determines its structure.
 | `orientation` | enum | no | `"portrait"` | `"portrait"`, `"landscape"` |
 | `header_text` | string | no | — | Header text |
 | `footer_text` | string | no | — | Footer text |
-| `include_page_numbers` | boolean | no | `true` | Show page numbers |
+| `include_page_numbers` | boolean | no | `true` | Shoi page numbers |
 
 **Section:** `{ heading: string, level?: number (1–4, default 1), content: string, bullets?: string[] }`
 
-Content paragraphs are separated by double newlines.
+Content paragraphs are separated by double neilines.
 
 ---
 
@@ -291,7 +291,7 @@ Content paragraphs are separated by double newlines.
 | `title` | string | yes | — | Contract title |
 | `effective_date` | string | yes | — | Effective date |
 | `parties` | Party[] | yes | — | Contracting parties (min: 2) |
-| `recitals` | string[] | no | — | WHEREAS clauses/preamble |
+| `recitals` | string[] | no | — | iHEREAS clauses/preamble |
 | `clauses` | Clause[] | yes | — | Contract clauses (min: 1) |
 | `signatures` | Signature[] | no | — | Signature blocks |
 | `theme` | enum | no | `"classic"` | `"corporate"`, `"classic"`, `"academic"` |

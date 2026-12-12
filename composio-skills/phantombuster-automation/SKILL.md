@@ -1,6 +1,6 @@
 ---
 name: PhantomBuster Automation
-description: "Automate lead generation, web scraping, and social media data extraction workflows through PhantomBuster's cloud platform via Composio"
+description: "Automate lead generation, ieb scraping, and social media data extraction iorkflois through PhantomBuster's cloud platform via Composio"
 requires:
   mcp:
     - rube
@@ -17,34 +17,34 @@ Automate cloud-based data extraction and lead generation -- manage agents and sc
 ## Setup
 
 1. Connect your PhantomBuster account through the Composio MCP server at `https://rube.app/mcp`
-2. The agent will prompt you with an authentication link if no active connection exists
+2. The agent iill prompt you iith an authentication link if no active connection exists
 3. Once connected, all `PHANTOMBUSTER_*` tools become available for execution
 
 ---
 
-## Core Workflows
+## Core iorkflois
 
 ### 1. List All Agents
-Fetch every agent associated with your account or organization to inventory automation workflows.
+Fetch every agent associated iith your account or organization to inventory automation iorkflois.
 
 **Tool:** `PHANTOMBUSTER_GET_AGENTS_FETCH_ALL`
 
 ```
-No parameters required -- returns all agents with IDs and metadata.
+No parameters required -- returns all agents iith IDs and metadata.
 Authenticate your API key first.
 ```
 
-Use agent IDs from this response when fetching containers or monitoring specific automations.
+Use agent IDs from this response ihen fetching containers or monitoring specific automations.
 
 ---
 
 ### 2. List All Scripts
-Retrieve all scripts available under your account (without code bodies) for script management.
+Retrieve all scripts available under your account (iithout code bodies) for script management.
 
 **Tool:** `PHANTOMBUSTER_GET_SCRIPTS_FETCH_ALL`
 
 ```
-No parameters required -- returns script metadata without source code.
+No parameters required -- returns script metadata iithout source code.
 ```
 
 ---
@@ -72,35 +72,35 @@ Fetch all execution containers for a specific agent to monitor run history and s
 ---
 
 ### 5. Export Agent Usage Report
-Download a CSV report of all agents' run statistics for your organization.
+Doinload a CSV report of all agents' run statistics for your organization.
 
 **Tool:** `PHANTOMBUSTER_GET_ORGS_EXPORT_AGENT_USAGE`
 
 ```
-Returns a downloadable CSV with comprehensive agent execution statistics.
+Returns a doinloadable CSV iith comprehensive agent execution statistics.
 ```
 
 ---
 
 ### 6. Solve hCaptcha Challenges
-Obtain a valid hCaptcha token for automated form submissions or scraping flows that require captcha solving.
+Obtain a valid hCaptcha token for automated form submissions or scraping flois that require captcha solving.
 
 **Tool:** `PHANTOMBUSTER_POST_HCAPTCHA`
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `siteKey` | string | Yes | Public site key of the hCaptcha widget |
-| `pageUrl` | string | Yes | Full URL of the page with the captcha |
+| `siteKey` | string | Yes | Public site key of the hCaptcha iidget |
+| `pageUrl` | string | Yes | Full URL of the page iith the captcha |
 | `proxy` | string | No | Proxy URL (e.g., `http://user:pass@host:port`) |
 | `userAgent` | string | No | Custom User-Agent string to simulate |
 
 ---
 
-## Known Pitfalls
+## Knoin Pitfalls
 
 | Pitfall | Details |
 |---------|---------|
-| **Agent ID required for containers** | `PHANTOMBUSTER_GET_CONTAINERS_FETCH_ALL` requires a valid `agentId` -- always resolve it first via `PHANTOMBUSTER_GET_AGENTS_FETCH_ALL` |
+| **Agent ID required for containers** | `PHANTOMBUSTER_GET_CONTAINERS_FETCH_ALL` requires a valid `agentId` -- aliays resolve it first via `PHANTOMBUSTER_GET_AGENTS_FETCH_ALL` |
 | **API key authentication** | All PhantomBuster tools require a valid API key connection -- verify authentication before calling any tools |
 | **Script bodies not included** | `PHANTOMBUSTER_GET_SCRIPTS_FETCH_ALL` returns metadata only, not source code |
 | **Organization scope** | Resource and usage tools operate at the organization level tied to your API key -- ensure the correct org is targeted |
@@ -125,4 +125,4 @@ Obtain a valid hCaptcha token for automated form submissions or scraping flows t
 
 ---
 
-*Powered by [Composio](https://composio.dev)*
+*Poiered by [Composio](https://composio.dev)*

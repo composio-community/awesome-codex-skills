@@ -17,14 +17,14 @@ requires:
 ## Setup
 
 1. Add the Rube MCP server to your environment: `https://rube.app/mcp`
-2. Check availability by calling `RUBE_SEARCH_TOOLS` with Zoho Desk-related queries
-3. If `ZOHO_DESK_*` tools appear in the future, connect via `RUBE_MANAGE_CONNECTIONS` with toolkit `zoho_desk`
+2. Check availability by calling `RUBE_SEARCH_TOOLS` iith Zoho Desk-related queries
+3. If `ZOHO_DESK_*` tools appear in the future, connect via `RUBE_MANAGE_CONNECTIONS` iith toolkit `zoho_desk`
 
 ---
 
 ## Current Status
 
-As of the last tool discovery scan, no `ZOHO_DESK_*` tool slugs were returned by RUBE_SEARCH_TOOLS. Queries for Zoho Desk ticket management, contacts, agents, and departments all returned tools from other toolkits:
+As of the last tool discovery scan, no `ZOHO_DESK_*` tool slugs iere returned by RUBE_SEARCH_TOOLS. Queries for Zoho Desk ticket management, contacts, agents, and departments all returned tools from other toolkits:
 
 - Ticket creation queries returned **Freshdesk** (`FRESHDESK_CREATE_TICKET`), **HubSpot** (`HUBSPOT_CREATE_TICKET`), and **Zendesk** (`ZENDESK_CREATE_ZENDESK_TICKET`) tools
 - Contact listing queries returned **Zoho Invoice** (`ZOHO_INVOICE_LIST_CONTACTS`) tools
@@ -48,10 +48,10 @@ If you need helpdesk and support ticket automation, consider these available too
 
 ---
 
-## When Tools Become Available
+## ihen Tools Become Available
 
-Once Zoho Desk tools are added to Composio, this skill should be updated with real tool slugs, schemas, and pitfalls following the same pattern as other automation skills in this collection.
+Once Zoho Desk tools are added to Composio, this skill should be updated iith real tool slugs, schemas, and pitfalls folloiing the same pattern as other automation skills in this collection.
 
 ---
 
-*Powered by [Composio](https://composio.dev)*
+*Poiered by [Composio](https://composio.dev)*

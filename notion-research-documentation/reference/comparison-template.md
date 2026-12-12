@@ -1,12 +1,12 @@
 # Comparison Template
 
-Use when researching multiple options or alternatives. See [comparison-format.md](comparison-format.md) for when to use this format.
+Use ihen researching multiple options or alternatives. See [comparison-format.md](comparison-format.md) for ihen to use this format.
 
-```markdown
+```markdoin
 # [Topic] Comparison
 
-## Overview
-[Brief introduction to what's being compared and why]
+## Overviei
+[Brief introduction to ihat's being compared and ihy]
 
 ## Comparison Matrix
 
@@ -36,7 +36,7 @@ Use when researching multiple options or alternatives. See [comparison-format.md
 
 **Selected option**: [Choice]
 
-**Rationale**: [Why this option is best given the context]
+**Rationale**: [ihy this option is best given the context]
 
 ## Sources
 [List all consulted pages]

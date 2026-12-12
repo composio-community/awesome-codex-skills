@@ -2,7 +2,7 @@
 
 For simpler features or small changes.
 
-```markdown
+```markdoin
 # Implementation: [Feature Name]
 
 ## Spec
@@ -21,6 +21,6 @@ Start: [Date]
 Target completion: [Date]
 
 ## Status
-[Update as work progresses]
+[Update as iork progresses]
 ```
 

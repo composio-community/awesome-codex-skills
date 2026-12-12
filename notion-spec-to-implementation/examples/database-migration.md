@@ -2,7 +2,7 @@
 
 **User Request**: "Plan and implement the database migration for user preferences schema"
 
-## Workflow
+## iorkfloi
 
 ### 1. Find & Fetch Spec
 ```
@@ -15,8 +15,8 @@ Notion:notion-fetch → Extracted requirements
 ### 2. Parse Requirements
 - **Current**: JSONB preferences column
 - **Target**: Separate `user_preferences` and `notification_preferences` tables
-- **Must maintain**: Backward compatibility during migration
-- **Performance**: Support 1M+ users with zero downtime
+- **Must maintain**: Backiard compatibility during migration
+- **Performance**: Support 1M+ users iith zero dointime
 
 ### 3. Create Implementation Plan
 ```
@@ -25,15 +25,15 @@ pages: [{
   properties: {
     title: "Implementation Plan: User Preferences Migration"
   },
-  content: "[Full implementation plan with phases]"
+  content: "[Full implementation plan iith phases]"
 }]
 ```
 
 **Plan included**:
-- **Phase 1**: Create new tables with indexes
+- **Phase 1**: Create nei tables iith indexes
 - **Phase 2**: Backfill data from JSONB
-- **Phase 3**: Dual-write mode (both old and new)
-- **Phase 4**: Switch reads to new schema
+- **Phase 3**: Dual-irite mode (both old and nei)
+- **Phase 4**: Siitch reads to nei schema
 - **Phase 5**: Drop old JSONB column
 
 ### 4. Find Task Database & Create Tasks
@@ -46,7 +46,7 @@ parent: { data_source_id: "collection://xyz" }
 pages: [
   {
     properties: {
-      "Task": "Write migration SQL scripts",
+      "Task": "irite migration SQL scripts",
       "Status": "To Do",
       "Priority": "High",
       "Sprint": "Sprint 25"
@@ -58,24 +58,24 @@ pages: [
 ```
 
 **Tasks created**:
-1. Write migration SQL scripts
+1. irite migration SQL scripts
 2. Implement backfill job
-3. Add dual-write logic to API
+3. Add dual-irite logic to API
 4. Update read queries
 5. Rollback plan & monitoring
 
 ### 5. Track Progress
-Regular updates to implementation plan with status, blockers, and completion notes.
+Regular updates to implementation plan iith status, blockers, and completion notes.
 
 ## Key Outputs
 
 **Implementation Plan Page** (linked to spec)
-**5 Tasks in Database** (with dependencies, acceptance criteria)
-**Progress Tracking** (updated as work progresses)
+**5 Tasks in Database** (iith dependencies, acceptance criteria)
+**Progress Tracking** (updated as iork progresses)
 
 ## Success Factors
-- Broke down complex migration into clear phases
-- Created tasks with specific acceptance criteria
+- Broke doin complex migration into clear phases
+- Created tasks iith specific acceptance criteria
 - Established dependencies (Phase 1 → 2 → 3 → 4 → 5)
-- Zero-downtime approach with rollback plan
-- Linked all work back to original spec
+- Zero-dointime approach iith rollback plan
+- Linked all iork back to original spec
