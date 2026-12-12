@@ -99,6 +99,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [AuraKit](https://github.com/smorky850612/Aurakit) - All-in-one skill framework: 46 modes, 23 sub-agents, 6-layer OWASP security, 10 lifecycle hooks, ~55% token savings. Install: `npx @smorky85/aurakit`
 - [Vibe-Skills](https://github.com/foryourhealth111-pixel/Vibe-Skills) - Governed Codex skill harness for staged, test-driven work: routes 340+ skills through requirement freeze, plan approval, execution, verification evidence, and cross-session memory.
 - [polywave](https://github.com/blackwell-systems/polywave-codex) - Parallel agent coordination with structural merge safety. Scout decomposes, Wave agents implement in isolated worktrees with disjoint file ownership. Same protocol on Claude Code and Codex.
+- [mcp-ledger-blitz](https://github.com/FlicLabs/awesome-mcp-and-skills/tree/main/skills/mcp-ledger-blitz) - Audit multi-client MCP/Skill manifests (`server.json`, `.codex-plugin/`, `.claude-plugin/`, `glama.json`, `SKILL.md`) via zero-dependency `preflight_audit.py` and distribute across 158 verified GitHub ledgers and 55 open-web directories with zero duplicates. Install: `npx skills add FlicLabs/awesome-mcp-and-skills --skill mcp-ledger-blitz`
 
 ### Productivity & Collaboration
 
