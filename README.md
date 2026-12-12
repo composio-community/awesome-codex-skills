@@ -142,6 +142,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [raffle-winner-picker/](./raffle-winner-picker/) - Randomly select winners with audit-friendly logs.
 - [langsmith-fetch/](./langsmith-fetch/) - Pull LangSmith project/test data for analysis.
 - [helium-mcp/](./helium-mcp/) - Search real-time news with bias scoring, get live market data, ML options pricing, and balanced news synthesis via MCP.
+- [domainsense](https://github.com/FlicLabs/domainsense-mcp) - Zero-auth live IANA RDAP & Cloudflare DNS-over-HTTPS (NS/A/AAAA/MX/TXT/CAA) domain lookups, 1,435+ IANA delegated TLD Atlas, 4-domain comparison, Verisign DNIB market pulse, and optional Stripe concierge acquisition via Streamable HTTP MCP (`https://domainsense.org/mcp`). Install: `npx skills add FlicLabs/domainsense-mcp`
 
 ### Meta & Utilities
 
