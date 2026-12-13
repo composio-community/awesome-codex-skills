@@ -142,6 +142,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [raffle-winner-picker/](./raffle-winner-picker/) - Randomly select winners with audit-friendly logs.
 - [langsmith-fetch/](./langsmith-fetch/) - Pull LangSmith project/test data for analysis.
 - [helium-mcp/](./helium-mcp/) - Search real-time news with bias scoring, get live market data, ML options pricing, and balanced news synthesis via MCP.
+- [creditable](https://github.com/FlicLabs/creditable-mcp/tree/main/skills/creditable) - Compare investor submission routes, check startup credit options, and validate a founder-approved application to Creditable.
 
 ### Meta & Utilities
 
