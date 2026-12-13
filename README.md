@@ -142,6 +142,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [raffle-winner-picker/](./raffle-winner-picker/) - Randomly select winners with audit-friendly logs.
 - [langsmith-fetch/](./langsmith-fetch/) - Pull LangSmith project/test data for analysis.
 - [helium-mcp/](./helium-mcp/) - Search real-time news with bias scoring, get live market data, ML options pricing, and balanced news synthesis via MCP.
+- [ThsFund-Skill](https://github.com/Hithink-Tech-Org/ThsFund-Skill) - External repo: Official Tonghuashun iFund agent skill for Codex, Claude Code, and Cursor. Supports read-only China OTC fund portfolio diagnostics, <7-day 1.5% redemption-fee warnings, and 0%-fee wallet subscriptions with mandatory human confirmation.
 
 ### Meta & Utilities
 
