@@ -142,6 +142,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [raffle-winner-picker/](./raffle-winner-picker/) - Randomly select winners with audit-friendly logs.
 - [langsmith-fetch/](./langsmith-fetch/) - Pull LangSmith project/test data for analysis.
 - [helium-mcp/](./helium-mcp/) - Search real-time news with bias scoring, get live market data, ML options pricing, and balanced news synthesis via MCP.
+- [holosol-superrpc/](./holosol-superrpc/) - Query multi-chain Solana and 13 EVM JSON-RPC endpoints, live cross-chain bridge quotes, and verifiable on-chain market states via zero-key Streamable HTTP MCP.
 
 ### Meta & Utilities
 
