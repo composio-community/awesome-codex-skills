@@ -142,6 +142,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [raffle-winner-picker/](./raffle-winner-picker/) - Randomly select winners with audit-friendly logs.
 - [langsmith-fetch/](./langsmith-fetch/) - Pull LangSmith project/test data for analysis.
 - [helium-mcp/](./helium-mcp/) - Search real-time news with bias scoring, get live market data, ML options pricing, and balanced news synthesis via MCP.
+- [Rank By AI skills](https://github.com/meestierolff/rankbyai-skills) - Audit a local business for AI answers: the directories and review sites the answers lean on for its trade and place, whether AI crawlers may read the site, buyer questions, and service page drafts. No account or key.
 
 ### Meta & Utilities
 
