@@ -142,6 +142,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [raffle-winner-picker/](./raffle-winner-picker/) - Randomly select winners with audit-friendly logs.
 - [langsmith-fetch/](./langsmith-fetch/) - Pull LangSmith project/test data for analysis.
 - [helium-mcp/](./helium-mcp/) - Search real-time news with bias scoring, get live market data, ML options pricing, and balanced news synthesis via MCP.
+- [gxp-agent-skills](https://github.com/opvia/gxp-agent-skills) - 20 open-source FDA, EU/UK GMP, and pharma data science skills (Form 483, QMSR, 510(k), PMA, CRL, eDHR evaluation, CPV SPC, ELISA 4PL/5PL, Annex 22 AI) paired with the zero-auth Seal GxP MCP server (`https://seal.run/api/mcp`) by [Seal](https://seal.run), the AI-native GxP platform.
 
 ### Meta & Utilities
 
