@@ -121,6 +121,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [Taisly Agent Kit](https://github.com/taisly/agent) - Publish approved short-form videos from Codex with a bundled skill, CLI, and remote MCP server for TikTok, Instagram Reels, YouTube Shorts, X, and Facebook.
 
 ### Communication & Writing
+- [Autotouch AI MCP](https://github.com/Autotouch-AI/autotouch-mcp) - External repo: remote MCP server for B2B outbound sales engagement via OAuth — search leads and companies, manage multichannel sequences, and review AI-drafted outreach.
 - [codex-sms-verification](https://github.com/virtualsms-io/codex-sms-verification) - External repo: real-SIM SMS verification for AI agents via VirtualSMS MCP. 145+ countries, 2000+ services, both hosted (mcp.virtualsms.io) and local stdio transports.
 
 - [email-draft-polish/](./email-draft-polish/) - Draft, rewrite, or condense emails for the right tone and audience.
