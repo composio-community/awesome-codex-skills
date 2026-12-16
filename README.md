@@ -155,6 +155,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [template-skill/](./template-skill/) - Starter template for building new skills.
 - [skill-installer/](./skill-installer/) - Helper scripts to install skills from curated lists or GitHub paths.
 - [skill-creator/](./skill-creator/) - Guidance for building effective Codex skills with progressive disclosure.
+- [ai-video-agent-skills](https://github.com/rhinorescuejason-cpu/ai-video-agent-skills) - 37 MIT-licensed Codex & GPT-6.3 Astra video workflow skills for local FFmpeg mastering, WhisperX captions, 9:16 Shorts safe-zone QC, EDL/FCPXML exports, and Skydive/Freefall NLE voice macros.
 
 ## Using Skills in Codex
 
