@@ -155,6 +155,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [template-skill/](./template-skill/) - Starter template for building new skills.
 - [skill-installer/](./skill-installer/) - Helper scripts to install skills from curated lists or GitHub paths.
 - [skill-creator/](./skill-creator/) - Guidance for building effective Codex skills with progressive disclosure.
+- [softos](https://github.com/theguysaccount/softos) - External repo: local versioned fact memory, secret/PII redaction before cloud calls, encrypted P2P device thread sync, and optional Apple Silicon MLX LoRA consolidation via a 12-tool stdio MCP server (requires local Python 3.11+ `softos` CLI).
 
 ## Using Skills in Codex
 
