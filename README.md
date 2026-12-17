@@ -98,6 +98,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [webapp-testing/](./webapp-testing/) - Run targeted web app tests and summarize results.
 - [AuraKit](https://github.com/smorky850612/Aurakit) - All-in-one skill framework: 46 modes, 23 sub-agents, 6-layer OWASP security, 10 lifecycle hooks, ~55% token savings. Install: `npx @smorky85/aurakit`
 - [Vibe-Skills](https://github.com/foryourhealth111-pixel/Vibe-Skills) - Governed Codex skill harness for staged, test-driven work: routes 340+ skills through requirement freeze, plan approval, execution, verification evidence, and cross-session memory.
+- [OmAgents](https://github.com/omagents/omagents) - Multi-host agent toolkit with 34 skills (19 OmAgents + 15 Superpowers), MCP configuration for search fallback, Context7, codegraph, GitHub, and agentmemory, deep research, and persistent/project Python environments; uses Codex-native subagents. Install: `npx @omagents/omagents-codex`
 - [polywave](https://github.com/blackwell-systems/polywave-codex) - Parallel agent coordination with structural merge safety. Scout decomposes, Wave agents implement in isolated worktrees with disjoint file ownership. Same protocol on Claude Code and Codex.
 
 ### Productivity & Collaboration
