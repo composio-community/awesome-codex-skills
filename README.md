@@ -142,6 +142,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [raffle-winner-picker/](./raffle-winner-picker/) - Randomly select winners with audit-friendly logs.
 - [langsmith-fetch/](./langsmith-fetch/) - Pull LangSmith project/test data for analysis.
 - [helium-mcp/](./helium-mcp/) - Search real-time news with bias scoring, get live market data, ML options pricing, and balanced news synthesis via MCP.
+- [joinguard](https://github.com/alphaleapjasper/joinguard) - Check agent-written SQL for fan-out joins, missing business filters and wrong label values before it runs, then run it read-only. Works with SQLite, DuckDB and PostgreSQL. Install: `python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py --repo alphaleapjasper/joinguard --path skills/joinguard --name joinguard`
 
 ### Meta & Utilities
 
