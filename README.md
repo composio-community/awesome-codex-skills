@@ -152,6 +152,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [slack-gif-creator/](./slack-gif-creator/) - Generate GIFs for Slack with captions and styling.
 - [theme-factory/](./theme-factory/) - Create reusable theme tokens and palettes.
 - [video-downloader/](./video-downloader/) - Download and prepare videos for offline review.
+- [shorts-finisher/](./shorts-finisher/) - Finishing pass for AI-generated short videos: Hook Finder (best 3s by motion+audio energy), 4 karaoke caption styles, -14 LUFS loudness measured before/after, 9:16 reframe, sharpen upscale, cover frame, before/after GIF. Local, free, stdlib + ffmpeg only, no API keys.
 - [template-skill/](./template-skill/) - Starter template for building new skills.
 - [skill-installer/](./skill-installer/) - Helper scripts to install skills from curated lists or GitHub paths.
 - [skill-creator/](./skill-creator/) - Guidance for building effective Codex skills with progressive disclosure.
