@@ -138,6 +138,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [datadog-logs/](./datadog-logs/) - Filter Datadog logs from the shell via the Composio CLI, with JSON-friendly output and digest workflows.
 - [developer-growth-analysis/](./developer-growth-analysis/) - Analyze Codex chat history for coding patterns and learning gaps.
 - [lead-research-assistant/](./lead-research-assistant/) - Research leads and enrich records with firmographic data.
+- [local-business-leads](https://github.com/voygr-tech/local-business-leads/tree/main/plugins/local-business-leads/skills/local-business-leads) - External repo: VOYGR: Local Business Leads skill. Finds US local businesses by type and city and returns the owner's name, business email and phone number, plus open/closed status and hours; builds lead lists and fills in a CSV you bring. Uses VOYGR's hosted MCP server `https://api.voygr.tech/places/mcp` with OAuth sign-in.
 - [domain-name-brainstormer/](./domain-name-brainstormer/) - Brainstorm available domain names with criteria and checks.
 - [raffle-winner-picker/](./raffle-winner-picker/) - Randomly select winners with audit-friendly logs.
 - [langsmith-fetch/](./langsmith-fetch/) - Pull LangSmith project/test data for analysis.
