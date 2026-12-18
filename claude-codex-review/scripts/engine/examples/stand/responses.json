@@ -1,0 +1,298 @@
+[
+  {
+    "codex": {
+      "findings": [
+        {
+          "id": "Q1",
+          "verdict": "SUPPORT",
+          "finding": "The scope calls for four pockets on each stand.",
+          "evidence": [
+            {
+              "kind": "quote",
+              "view": "D1P1",
+              "quote": "Each stand requires four display pockets."
+            }
+          ]
+        },
+        {
+          "id": "Q2",
+          "verdict": "SUPPORT",
+          "finding": "I read the small dimension on the full sheet as 16 mm.",
+          "evidence": [
+            {
+              "kind": "quote",
+              "view": "D1P1",
+              "quote": "Required edge gap: 16 mm."
+            },
+            {
+              "kind": "visual",
+              "description": "The small gap callout appears to read 16 mm.",
+              "view": "D2P1",
+              "box": [
+                63,
+                51,
+                16,
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Q3",
+          "verdict": "SUPPORT",
+          "finding": "3 × $240 = $720, leaving $30 before tax.",
+          "evidence": [
+            {
+              "kind": "quote",
+              "view": "D1P1",
+              "quote": "Quantity: 3 stands"
+            },
+            {
+              "kind": "quote",
+              "view": "D1P1",
+              "quote": "Quoted price: USD 240 per stand"
+            },
+            {
+              "kind": "quote",
+              "view": "D1P1",
+              "quote": "Production budget: USD 750"
+            }
+          ]
+        },
+        {
+          "id": "Q4",
+          "verdict": "UNCLEAR",
+          "finding": "The price is per stand. Assembly is never priced or included.",
+          "evidence": [
+            {
+              "kind": "quote",
+              "view": "D1P1",
+              "quote": "Quoted price: USD 240 per stand"
+            }
+          ]
+        }
+      ]
+    },
+    "claude": {
+      "findings": [
+        {
+          "id": "Q1",
+          "verdict": "SUPPORT",
+          "finding": "Revision B specifies four per unit.",
+          "evidence": [
+            {
+              "kind": "quote",
+              "view": "D1P1",
+              "quote": "Each stand requires four display pockets."
+            }
+          ]
+        },
+        {
+          "id": "Q2",
+          "verdict": "CONTRADICT",
+          "finding": "Detail A shows 14 mm. That is 2 mm below the brief.",
+          "evidence": [
+            {
+              "kind": "quote",
+              "view": "D1P1",
+              "quote": "Required edge gap: 16 mm."
+            },
+            {
+              "kind": "visual",
+              "description": "Detail A labels the gap as 14 mm.",
+              "view": "D2P1F1",
+              "box": [
+                16,
+                47,
+                46,
+                24
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Q3",
+          "verdict": "SUPPORT",
+          "finding": "The $720 production total is within the $750 cap.",
+          "evidence": [
+            {
+              "kind": "quote",
+              "view": "D1P1",
+              "quote": "Quantity: 3 stands"
+            },
+            {
+              "kind": "quote",
+              "view": "D1P1",
+              "quote": "Quoted price: USD 240 per stand"
+            },
+            {
+              "kind": "quote",
+              "view": "D1P1",
+              "quote": "Production budget: USD 750"
+            }
+          ]
+        },
+        {
+          "id": "Q4",
+          "verdict": "UNCLEAR",
+          "finding": "The scope mentions supply only. Ask for an explicit term.",
+          "evidence": [
+            {
+              "kind": "quote",
+              "view": "D1P1",
+              "quote": "Supply three freestanding information displays for the autumn fair."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "codex": {
+      "findings": [
+        {
+          "id": "Q1",
+          "verdict": "SUPPORT",
+          "finding": "The scope calls for four pockets on each stand.",
+          "evidence": [
+            {
+              "kind": "quote",
+              "view": "D1P1",
+              "quote": "Each stand requires four display pockets."
+            }
+          ]
+        },
+        {
+          "id": "Q2",
+          "verdict": "CONTRADICT",
+          "finding": "I misread the overview. The enlarged callout says 14 mm, 2 mm below the brief.",
+          "evidence": [
+            {
+              "kind": "quote",
+              "view": "D1P1",
+              "quote": "Required edge gap: 16 mm."
+            },
+            {
+              "kind": "visual",
+              "description": "Detail A labels the gap as 14 mm.",
+              "view": "D2P1F1",
+              "box": [
+                16,
+                47,
+                46,
+                24
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Q3",
+          "verdict": "SUPPORT",
+          "finding": "3 × $240 = $720, leaving $30 before tax.",
+          "evidence": [
+            {
+              "kind": "quote",
+              "view": "D1P1",
+              "quote": "Quantity: 3 stands"
+            },
+            {
+              "kind": "quote",
+              "view": "D1P1",
+              "quote": "Quoted price: USD 240 per stand"
+            },
+            {
+              "kind": "quote",
+              "view": "D1P1",
+              "quote": "Production budget: USD 750"
+            }
+          ]
+        },
+        {
+          "id": "Q4",
+          "verdict": "UNCLEAR",
+          "finding": "The price is per stand. Assembly is never priced or included.",
+          "evidence": [
+            {
+              "kind": "quote",
+              "view": "D1P1",
+              "quote": "Quoted price: USD 240 per stand"
+            }
+          ]
+        }
+      ]
+    },
+    "claude": {
+      "findings": [
+        {
+          "id": "Q1",
+          "verdict": "SUPPORT",
+          "finding": "Revision B specifies four per unit.",
+          "evidence": [
+            {
+              "kind": "quote",
+              "view": "D1P1",
+              "quote": "Each stand requires four display pockets."
+            }
+          ]
+        },
+        {
+          "id": "Q2",
+          "verdict": "CONTRADICT",
+          "finding": "The brief requires 16 mm. Detail A shows 14 mm. Confirm the revision before ordering.",
+          "evidence": [
+            {
+              "kind": "quote",
+              "view": "D1P1",
+              "quote": "Required edge gap: 16 mm."
+            },
+            {
+              "kind": "visual",
+              "description": "Detail A labels the gap as 14 mm.",
+              "view": "D2P1F1",
+              "box": [
+                16,
+                47,
+                46,
+                24
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Q3",
+          "verdict": "SUPPORT",
+          "finding": "The $720 production total is within the $750 cap.",
+          "evidence": [
+            {
+              "kind": "quote",
+              "view": "D1P1",
+              "quote": "Quantity: 3 stands"
+            },
+            {
+              "kind": "quote",
+              "view": "D1P1",
+              "quote": "Quoted price: USD 240 per stand"
+            },
+            {
+              "kind": "quote",
+              "view": "D1P1",
+              "quote": "Production budget: USD 750"
+            }
+          ]
+        },
+        {
+          "id": "Q4",
+          "verdict": "UNCLEAR",
+          "finding": "The scope mentions supply only. Ask for an explicit term.",
+          "evidence": [
+            {
+              "kind": "quote",
+              "view": "D1P1",
+              "quote": "Supply three freestanding information displays for the autumn fair."
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

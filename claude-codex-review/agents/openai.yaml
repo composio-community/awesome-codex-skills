@@ -1,0 +1,4 @@
+interface:
+  display_name: "Claude + Codex Review"
+  short_description: "Compare Claude and Codex answers with source evidence"
+  default_prompt: "Use $claude-codex-review to compare the selected files with Claude and Codex and show where they agree, disagree or lack evidence."
