@@ -152,6 +152,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [slack-gif-creator/](./slack-gif-creator/) - Generate GIFs for Slack with captions and styling.
 - [theme-factory/](./theme-factory/) - Create reusable theme tokens and palettes.
 - [video-downloader/](./video-downloader/) - Download and prepare videos for offline review.
+- [scenepond](https://github.com/lingozhi/scenepond-mcp) - External repo: progressive CLI, MCP server, and 4 Codex skills (`scenepond`, `landing-page-media-generator`, `ai-short-drama-director`, `ecommerce-sku-studio`) for generating voiced AI videos (Seedance 2.5, HappyWan 45s lip-sync), 2K/4K web hero visuals, and geometry-preserving e-commerce SKU scenes with `--dry-run` schema validation. Install: `npx skills add lingozhi/scenepond-mcp -a codex -g -y`
 - [template-skill/](./template-skill/) - Starter template for building new skills.
 - [skill-installer/](./skill-installer/) - Helper scripts to install skills from curated lists or GitHub paths.
 - [skill-creator/](./skill-creator/) - Guidance for building effective Codex skills with progressive disclosure.
