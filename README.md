@@ -143,6 +143,8 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [langsmith-fetch/](./langsmith-fetch/) - Pull LangSmith project/test data for analysis.
 - [helium-mcp/](./helium-mcp/) - Search real-time news with bias scoring, get live market data, ML options pricing, and balanced news synthesis via MCP.
 
+- [alphasift/](./alphasift/) - Multi-market read-only stock screener (CN/US/HK/JP/KR/TW/IN) with 12 YAML strategies, 15 STDIO MCP tools, and public T+N paper tracking.
+
 ### Meta & Utilities
 
 - [brand-guidelines/](./brand-guidelines/) - Apply OpenAI/Codex brand colors and typography to artifacts.
