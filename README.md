@@ -99,7 +99,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [AuraKit](https://github.com/smorky850612/Aurakit) - All-in-one skill framework: 46 modes, 23 sub-agents, 6-layer OWASP security, 10 lifecycle hooks, ~55% token savings. Install: `npx @smorky85/aurakit`
 - [Vibe-Skills](https://github.com/foryourhealth111-pixel/Vibe-Skills) - Governed Codex skill harness for staged, test-driven work: routes 340+ skills through requirement freeze, plan approval, execution, verification evidence, and cross-session memory.
 - [polywave](https://github.com/blackwell-systems/polywave-codex) - Parallel agent coordination with structural merge safety. Scout decomposes, Wave agents implement in isolated worktrees with disjoint file ownership. Same protocol on Claude Code and Codex.
-- [redhand](https://github.com/crocs/redhand) - Zero-dependency anti-cheat verification skill, CLI, and stdio MCP server (~30ms) that catches test tampering, `@ts-ignore`/`as any` muzzling, hollow stubs, broken caller imports/arities, phantom dependencies, and leaked secrets before claiming work is done (works with or without Git). Install: `npx redhand install --target codex`
+- [redhand](https://github.com/crocs/redhand) - Zero-dependency anti-cheat verification skill, CLI, and stdio MCP server that catches test tampering, `@ts-ignore`/`as any` muzzling, hollow stubs, broken caller imports/arities, phantom dependencies, and leaked secrets before claiming work is done (works with or without Git). [Windows CLI medians](https://github.com/crocs/redhand/blob/v1.4.0/bench/README.md#local-latency) for one edit were 284 ms in a 53-file project and 429 ms in a 1,022-file workspace. Install: `npx redhand install --target codex`
 
 ### Productivity & Collaboration
 
