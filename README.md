@@ -142,6 +142,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [raffle-winner-picker/](./raffle-winner-picker/) - Randomly select winners with audit-friendly logs.
 - [langsmith-fetch/](./langsmith-fetch/) - Pull LangSmith project/test data for analysis.
 - [helium-mcp/](./helium-mcp/) - Search real-time news with bias scoring, get live market data, ML options pricing, and balanced news synthesis via MCP.
+- [health-vietnam](https://github.com/healthvietnam/healthvietnam.com) - External repo: 5 `SKILL.md` clinical & nutrition skills (`medical-qa-research`, `lab-result-interpreter`, `nutrition-and-diet-planner`, `maternal-and-family-wellness`, `sea-multilingual-health-navigator`), zero-auth Remote MCP (`https://healthvietnam.com/mcp`, 12 read-only tools, 60 clinical calculators & 52 health quiz methodologies), 60 browser-private web calculators, 52 health quizzes, and a 15-language medical directory (CC BY 4.0, educational reference only). Install: `npx skills add healthvietnam/healthvietnam.com`
 
 ### Meta & Utilities
 
