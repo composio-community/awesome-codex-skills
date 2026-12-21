@@ -142,6 +142,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [raffle-winner-picker/](./raffle-winner-picker/) - Randomly select winners with audit-friendly logs.
 - [langsmith-fetch/](./langsmith-fetch/) - Pull LangSmith project/test data for analysis.
 - [helium-mcp/](./helium-mcp/) - Search real-time news with bias scoring, get live market data, ML options pricing, and balanced news synthesis via MCP.
+- [beBee Jobs & Salaries](https://github.com/jcamara-oink/bebee-mcp-docs) - External repo: portable Agent Plugins 1.0.0 skill and remote MCP server (13 read-only tools, no auth) for salary benchmarks, city purchasing power, skill premiums, and jobs across 99 countries.
 
 ### Meta & Utilities
 
