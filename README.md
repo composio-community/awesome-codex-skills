@@ -115,6 +115,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [notion-research-documentation/](./notion-research-documentation/) - Synthesize multiple Notion sources into briefs, comparisons, or reports with citations.
 - [notion-spec-to-implementation/](./notion-spec-to-implementation/) - Turn Notion specs into implementation plans, tasks, and progress tracking.
 - [support-ticket-triage/](./support-ticket-triage/) - Triage customer support tickets with categories, priority, next actions, and draft replies.
+- [foliyo](https://github.com/jooliperbush/foliyo-mcp/tree/main/skills/foliyo) - Publish reports, proposals and presentations made with Codex as branded client pages through Foliyo's hosted MCP server, update the same link, and check whether it was opened. Install: `python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py --repo jooliperbush/foliyo-mcp --path skills/foliyo --name foliyo`
 - [file-organizer/](./file-organizer/) - Organize, rename, and tidy files to keep workspaces clean.
 - [paperjsx/](./paperjsx/) - Generate PPTX presentations, DOCX documents, XLSX spreadsheets, and PDF invoices/reports/charts from structured JSON. Runs locally via `@paperjsx/mcp-server` — no API key, no network calls.
 - [skill-share/](./skill-share/) - Share skills and reusable instructions across teammates.
