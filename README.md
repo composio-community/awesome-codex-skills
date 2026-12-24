@@ -90,6 +90,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [create-plan/](./create-plan/) - Quickly draft concise execution plans for coding tasks.
 - [deploy-pipeline/](./deploy-pipeline/) - End-to-end Stripe → Supabase → Vercel release pipelines with verify and rollback.
 - [Emdash Skills](https://github.com/megabytespace/claude-skills) - 14-category autonomous product-building OS: CF Workers + Hono + Angular + D1 + Stripe. One-line prompts to deployed SaaS with 94 reference docs, 18 agents, and Codex-native `.agents/skills/` support.
+- [fencectl-security](https://github.com/pineandpeat/fencectl/tree/main/skills/fencectl-security) - Local-first security control plane (3.9 MB static Go binary) for Codex CLI and 11 other AI coding agents: POSIX/Bash AST shell guardrails, repo config/hook/Unicode poisoning scanner, MCP tool-poisoning & SHA-256 rug-pull proxy, and git diff-gate. Install: `python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py --repo pineandpeat/fencectl --path skills/fencectl-security --name fencectl-security`
 - [gh-address-comments/](./gh-address-comments/) - Address review or issue comments on the open GitHub PR for the current branch using `gh`.
 - [gh-fix-ci/](./gh-fix-ci/) - Inspect failing GitHub Actions checks, summarize failures, and propose fixes.
 - [mcp-builder/](./mcp-builder/) - Build and evaluate MCP servers with best practices and an evaluation harness.
