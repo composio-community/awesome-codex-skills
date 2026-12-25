@@ -155,6 +155,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [template-skill/](./template-skill/) - Starter template for building new skills.
 - [skill-installer/](./skill-installer/) - Helper scripts to install skills from curated lists or GitHub paths.
 - [skill-creator/](./skill-creator/) - Guidance for building effective Codex skills with progressive disclosure.
+- [bump-tools-mcp](https://github.com/BumpIntoPresent/bump-tools-mcp) - External repo: 8 modular Agent Skills (`npx skills add BumpIntoPresent/bump-tools-mcp`) and remote Streamable HTTP MCP server (`https://tools.bump.fm/api/mcp`) covering 36 free non-AI audio mastering, LUFS, cover art, stem prep, royalty CSV audit, Spotify bot forensics, DJ/stage rig, tuner, MIDI, and hardware tools.
 
 ## Using Skills in Codex
 
