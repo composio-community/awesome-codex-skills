@@ -100,6 +100,8 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [Vibe-Skills](https://github.com/foryourhealth111-pixel/Vibe-Skills) - Governed Codex skill harness for staged, test-driven work: routes 340+ skills through requirement freeze, plan approval, execution, verification evidence, and cross-session memory.
 - [polywave](https://github.com/blackwell-systems/polywave-codex) - Parallel agent coordination with structural merge safety. Scout decomposes, Wave agents implement in isolated worktrees with disjoint file ownership. Same protocol on Claude Code and Codex.
 
+- [ScrollDirector](https://github.com/sajadp/ScrollDirector/tree/main/skills/scrolldirector) - Turn existing MP4 footage into responsive scroll-driven websites with an editable timeline, mobile cuts, and playback checks. Install: `python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py --repo sajadp/ScrollDirector --path skills/scrolldirector --name scrolldirector`
+
 ### Productivity & Collaboration
 
 - [connect/](./connect/) - Connect Codex to 1000+ apps via the Composio CLI for real actions (Slack, GitHub, Notion, etc.).
