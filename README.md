@@ -142,6 +142,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [raffle-winner-picker/](./raffle-winner-picker/) - Randomly select winners with audit-friendly logs.
 - [langsmith-fetch/](./langsmith-fetch/) - Pull LangSmith project/test data for analysis.
 - [helium-mcp/](./helium-mcp/) - Search real-time news with bias scoring, get live market data, ML options pricing, and balanced news synthesis via MCP.
+- [NeuLume OCR Skills](https://github.com/neulume/neulume-ocr-mcp/tree/main/skills) - Seven Agent Skills (`batch-ocr`, `image-ocr`, `screenshot-to-excel`, `subtitle-extractor`, `url-ocr`, `video-ocr`, `video-text-search`) for video hard-subtitle OCR with SRT/WebVTT export and timestamp search, plus batch image/screenshot OCR (up to 1,000 files, JSONL/XLSX export) via the local stdio MCP server `uvx neulume-ocr-mcp`. Does not parse PDFs or transcribe audio.
 
 ### Meta & Utilities
 
