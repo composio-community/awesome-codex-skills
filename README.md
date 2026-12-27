@@ -155,6 +155,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [template-skill/](./template-skill/) - Starter template for building new skills.
 - [skill-installer/](./skill-installer/) - Helper scripts to install skills from curated lists or GitHub paths.
 - [skill-creator/](./skill-creator/) - Guidance for building effective Codex skills with progressive disclosure.
+- [rankinpublic-agents](https://github.com/sonnet35/rankinpublic-agents) - Submit startups and SaaS products to RankInPublic via its keyless Agent API (`POST https://rankinpublic.xyz/api/agent/submit`, `/llms.txt`) for instant listing and free dofollow backlinks.
 
 ## Using Skills in Codex
 
