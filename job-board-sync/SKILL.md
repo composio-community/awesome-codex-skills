@@ -13,7 +13,7 @@ First inspect the existing importer, its storage schema and the provider contrac
 - A complete snapshot can establish membership only in its exact scope. Compare source, country, filters, refresh marker, pagination and unique record count before using it for reconciliation.
 - An ordered change feed can explicitly remove an ad. Map each event type using the source contract. An exclusion may need to be hidden even though the employer is still hiring.
 
-For example, [The Jobs API change feed](https://thejobsapi.com/docs/changes) uses a sequence checkpoint per country. Keep an opaque cursor opaque when another provider uses one.
+For example, The [Jobs API](https://thejobsapi.com/docs/changes) change feed uses a sequence checkpoint per country. Keep an opaque cursor opaque when another provider uses one.
 
 ## Implement the smallest safe change
 
