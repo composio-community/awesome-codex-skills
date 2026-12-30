@@ -138,6 +138,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [datadog-logs/](./datadog-logs/) - Filter Datadog logs from the shell via the Composio CLI, with JSON-friendly output and digest workflows.
 - [developer-growth-analysis/](./developer-growth-analysis/) - Analyze Codex chat history for coding patterns and learning gaps.
 - [lead-research-assistant/](./lead-research-assistant/) - Research leads and enrich records with firmographic data.
+- [automatio-web-research](https://github.com/automatio-co/agent-skills/tree/main/skills/automatio-web-research) - Hand web research to a separate Automatio agent and get back its written answer, plus web search, page reading and screenshots (needs an Automatio API key). Install: `python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py --repo automatio-co/agent-skills --path skills/automatio-web-research --name automatio-web-research`
 - [domain-name-brainstormer/](./domain-name-brainstormer/) - Brainstorm available domain names with criteria and checks.
 - [raffle-winner-picker/](./raffle-winner-picker/) - Randomly select winners with audit-friendly logs.
 - [langsmith-fetch/](./langsmith-fetch/) - Pull LangSmith project/test data for analysis.
