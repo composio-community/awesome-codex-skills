@@ -99,6 +99,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [AuraKit](https://github.com/smorky850612/Aurakit) - All-in-one skill framework: 46 modes, 23 sub-agents, 6-layer OWASP security, 10 lifecycle hooks, ~55% token savings. Install: `npx @smorky85/aurakit`
 - [Vibe-Skills](https://github.com/foryourhealth111-pixel/Vibe-Skills) - Governed Codex skill harness for staged, test-driven work: routes 340+ skills through requirement freeze, plan approval, execution, verification evidence, and cross-session memory.
 - [polywave](https://github.com/blackwell-systems/polywave-codex) - Parallel agent coordination with structural merge safety. Scout decomposes, Wave agents implement in isolated worktrees with disjoint file ownership. Same protocol on Claude Code and Codex.
+- [chinese-llm-coding-kit](https://github.com/liubinwork-ux/chinese-llm-coding-kit/tree/main/skills/chinese-llm-coding-kit) - Zero-dependency CLI and Agent Skill for configuring 16 Chinese LLMs (DeepSeek V4 Pro/Flash, Qwen4 Max, Kimi K3.1 Pro, GLM-5.4, MiniMax M4) across Codex CLI (`wire_api = "responses"`), Claude Code, Oh My Pi, OpenCode, Cursor, and Cline, with terminal cost estimation and live TTFT benchmarking. Install: `python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py --repo liubinwork-ux/chinese-llm-coding-kit --path skills/chinese-llm-coding-kit --name chinese-llm-coding-kit`
 
 ### Productivity & Collaboration
 
