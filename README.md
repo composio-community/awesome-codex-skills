@@ -155,6 +155,7 @@ Codex skills are modular instruction bundles that tell Codex how to execute a ta
 - [template-skill/](./template-skill/) - Starter template for building new skills.
 - [skill-installer/](./skill-installer/) - Helper scripts to install skills from curated lists or GitHub paths.
 - [skill-creator/](./skill-creator/) - Guidance for building effective Codex skills with progressive disclosure.
+- [everylandmark](https://github.com/AlbertAZ1992/every-landmark/tree/community/skills/everylandmark) - Discover city landmarks and compile editable dual-LOD low-poly 3D GLB models (`near.glb` & `far.glb`) with a zero-dependency Node.js 22 builder and rights-review ledger (includes 42 reviewed models across 31 cities).
 
 ## Using Skills in Codex
 
